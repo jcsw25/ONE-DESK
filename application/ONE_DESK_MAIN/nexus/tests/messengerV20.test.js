@@ -1,0 +1,7 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const root=path.join(__dirname,'..');
+const {createCheckins}=require('../hermesMessaging');
+test('check-ins disabled initially and no model call without explicit approval',async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ld-v20-'));let called=0;try{const c=createCheckins({storageDirectory:dir,execute:async()=>{called++;},timerEnabled:false});assert.equal(c.state().enabled,false);await c.tick();assert.equal(called,0);assert.equal(c.state().dailyCount,0);c.stop();}finally{fs.rmSync(dir,{recursive:true,force:true});}});
+test('unknown specialists or Hale cannot enable scheduled check-ins',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ld-v20-'));try{const c=createCheckins({storageDirectory:dir,timerEnabled:false});assert.throws(()=>c.configure({enabled:true,agentNames:['Hale'],intervalHours:4,maxDaily:1}));assert.equal(c.state().enabled,false);c.stop();}finally{fs.rmSync(dir,{recursive:true,force:true});}});
+test('team room uses existing real Hermes queue and private Messenger preserves direct archive',()=>{const src=fs.readFileSync(path.join(root,'public','messaging.js'),'utf8'),backend=fs.readFileSync(path.join(root,'socialHub.js'),'utf8');assert.match(src,/\/api\/community\/chat/);assert.match(src,/\/api\/luna-messenger\//);assert.match(backend,/modelOrigin:\'hermes-observed\'/);assert.match(backend,/introDone/);assert.match(backend,/Hale is excluded/);});

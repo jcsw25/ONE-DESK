@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><script>if(!new URLSearchParams(location.search).has('embed')&&!new URLSearchParams(location.search).has('archive'))location.replace('/one-desk.html#agents');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f9f9">
+  <title>ONE DESK · Messages</title>
+  <link rel="stylesheet" href="/mission-control.css?v=7">
+  <link rel="stylesheet" href="/messaging.css?v=42&build=58">
+  <script src="/hermes-readiness-v57.js?v=57" defer></script>
+  <script src="/messaging.js?v=57&build=58" defer></script>
+<link rel="stylesheet" href="/core-ui-v706.css?v=706"><script defer src="/core-ui-v706.js?v=706"></script>
+<link rel="stylesheet" href="/one-desk-trading-v800.css?v=800"><script defer src="/one-desk-nav-v800.js?v=800"></script>
+<link rel="stylesheet" href="/luna-design-v24.css?v=24">
+<link rel="stylesheet" href="/one-desk-embedded-v840.css?v=851"><script>if(new URLSearchParams(location.search).get('embed')==='one-desk')document.documentElement.classList.add('od840-embed');</script></head>
+<body data-luna-ui="v24" class="msg-page">
+<a class="skip-link" href="#main">Skip to messages</a>
+<header class="st-header">
+  <a href="/mission-control.html" class="st-brand"><span class="st-brand-symbol" aria-hidden="true">✧</span><span>ONE<span class="st-brand-light"> DESK</span></span></a>
+  <div class="st-header-right"><span class="msg-mode-label">MESSAGES</span><span class="st-owner-pill">Local · Paper only</span></div>
+</header>
+<div class="st-layout">
+  <aside class="st-sidebar" aria-label="Main navigation"><div class="st-sidebar-caption">CORE WORKSPACES</div><a class="st-nav" href="/mission-control.html" ><span aria-hidden="true">◫</span> Overview</a><a class="st-nav" href="/institutional-intelligence-v70.html" ><span aria-hidden="true">◈</span> Research</a><a class="st-nav" href="/hourly-meeting-room.html" ><span aria-hidden="true">◷</span> Committee</a><a class="st-nav" href="/institutional-execution-v705.html" ><span aria-hidden="true">◎</span> Execution</a><a class="st-nav" href="/derivatives-terminal-v704.html" ><span aria-hidden="true">▥</span> Trading</a><a class="st-nav st-active" href="/messaging.html" aria-current="page"><span aria-hidden="true">✉</span> Messages</a><a class="st-nav" href="/community.html" ><span aria-hidden="true">◇</span> Community</a><a class="st-nav" href="/integration-center.html" ><span aria-hidden="true">⬡</span> System</a><details class="ld706-advanced"><summary>Advanced &amp; archives</summary><div class="ld706-advanced-list"><a class="st-nav" href="/trading-terminal-v691.html">Spot paper terminal</a><a class="st-nav" href="/research-pipeline-v61.html">Research pipeline</a><a class="st-nav" href="/institutional-intelligence-v70.html#forecast">Forecast &amp; methodology</a><a class="st-nav" href="/grey-performance-v69.html">Grey performance auditor</a><a class="st-nav" href="/proactive-agents-v64.html">Agent initiative</a><a class="st-nav" href="/strategy-lab.html">Strategy laboratory</a><a class="st-nav" href="/trade-integrity-v703.html">Original research-to-trade bridge</a><a class="st-nav" href="/knowledge.html">Evidence library</a><a class="st-nav" href="/trading-desk-v63.html">Original trading desk</a><a class="st-nav" href="/messaging-legacy.html">Legacy archive</a></div></details><div class="st-sidebar-foot"><span>RESEARCH MODE</span><strong>Live brokerage OFF · paper simulation available</strong><small>Private chats are stored on this computer</small></div>
+  </aside>
+  <main id="main" class="msg-main">
+    <div class="msg-titlebar">
+      <div><h1>Messages</h1></div>
+      <div class="msg-title-links"><button type="button" class="msg-council-link" id="msgDesktopAlerts">Notifications</button><a class="msg-council-link" href="/api/luna-messenger/export" download title="Download a backup of all Hermes conversations">Export chats</a></div>
+    </div>
+    <div class="msg-workspace">
+      <section class="msg-inbox" aria-labelledby="msgInboxTitle">
+        <div class="msg-inbox-header"><div><span class="msg-section-eyebrow"></span><h2 id="msgInboxTitle">Conversations <small id="msgCount"></small></h2></div><button id="msgNewGroup" class="msg-new-group" type="button" title="Create your own group and choose the agents">＋ New group</button></div>
+        <label class="msg-search"><span aria-hidden="true">⌕</span><span class="msg-sr-only">Search agents</span><input id="msgSearch" type="search" autocomplete="off" placeholder="Search conversations…"></label>
+        <div class="msg-filterline"><span id="msgListSummary">All specialists · scroll to browse</span><button id="msgShowAll" class="msg-show-all" type="button">Show all</button></div>
+        <div id="msgContactList" class="msg-contact-list" role="group" aria-label="Research agents and Quant Desk pilots, scroll to browse" tabindex="0"><p class="msg-empty-hint">Loading agents…</p></div>
+        <div class="msg-notice" id="msgUnreadNote" role="status">Messages are private to this local application.</div>
+      </section>
+      <section class="msg-chat" aria-labelledby="msgChatName">
+        <header class="msg-chat-header">
+          <div class="msg-chat-identity"><button id="msgBack" class="msg-back" type="button" aria-label="Back to conversations">←</button><span id="msgChatAvatar" class="msg-avatar msg-avatar-large" aria-hidden="true">✧</span><div><h2 id="msgChatName">Select a conversation</h2><p id="msgChatRole">Select a colleague or the team room.</p></div></div>
+          <div class="msg-chat-status"><a class="msg-sync" id="msgProfileLink" href="#" hidden aria-label="Open agent social profile">Profile ↗</a><button type="button" class="msg-sync" id="msgEditGroup" hidden title="Rename group or add/remove agents">✎ Members</button><button type="button" class="msg-sync" id="msgCheckinOpen" title="Owner-approved periodic agent updates">◷ Updates</button><button id="msgSync" class="msg-sync" type="button" title="Reload saved conversation" aria-label="Reload saved conversation">↻ Sync</button><span id="msgModelState" class="msg-model-pill" data-state="unknown">Checking Hermes…</span><small></small></div>
+        </header>
+        <div id="msgMessages" class="msg-messages" role="log" aria-live="polite" aria-label="Conversation"><div class="msg-welcome"><h3>Choose a chat</h3><p>Select an agent or create a group.</p></div></div>
+        <div class="msg-composer-area">
+          <div id="msgActivity" class="msg-activity" role="status" aria-live="polite"></div>
+          <div id="msgFiles" class="msg-file-chips" aria-live="polite"></div>
+          <form id="msgForm" class="msg-form">
+            <input id="msgFileInput" type="file" accept="image/png,image/jpeg,image/webp,.txt,.md,.csv,.json,.log,.js,.ts,.py,.html,.css,.xml,.yaml,.yml" multiple hidden>
+            <button type="button" id="msgAttach" class="msg-attach" title="Add photos or text files" aria-label="Add photos or files">＋</button>
+            <label class="msg-sr-only" for="msgText">Message to agent</label>
+            <textarea id="msgText" rows="2" maxlength="6000" placeholder="Write a message…"></textarea>
+            <div class="msg-actions"><button type="button" id="msgStop" class="msg-stop" disabled>Stop</button><button id="msgSend" type="submit" disabled>Send <span aria-hidden="true">↗</span></button></div>
+          </form>
+          <div class="msg-composer-note"><span>↵ Enter to send · Shift+Enter for new line</span><span>Photos & files · 3 max · 2 MB per photo · Images sent to your model provider · Actual replies require an attached Hermes gateway</span></div>
+        </div>
+      </section>
+    </div>
+    <dialog id="msgGroupDialog" class="msg-settings-dialog msg-group-dialog"><form id="msgGroupForm"><h2 id="msgGroupDialogTitle">Create a new group</h2><p>Select members. Chats stay separate; Hale is excluded.</p><label>Group name <input id="msgGroupName" maxlength="80" required placeholder="e.g. Macro research committee"></label><label>Find agents <input id="msgGroupMemberSearch" placeholder="Search by name or specialty" autocomplete="off"></label><div class="msg-member-top"><strong id="msgGroupMemberCount">0 selected · Hale excluded</strong><span>Choose 1–31</span></div><div id="msgGroupMembers" class="msg-member-list" aria-label="Choose group members"></div><div class="dialog-buttons"><button type="submit" id="msgGroupSave">Save group</button><button type="button" onclick="document.getElementById('msgGroupDialog').close()">Cancel</button></div><small>Sending a message requests a response from each member and may use API credits.</small></form></dialog>
+    <dialog id="msgCheckinDialog" class="msg-settings-dialog"><form method="dialog"><h2>Scheduled updates</h2><p>Allow an agent to send periodic messages while this app and Hermes are running. Uses paid model requests. Off by default.</p><label>Agent <select id="msgCheckinAgent"></select></label><label>Frequency <select id="msgCheckinHours"><option value="4">Every 4 hours</option><option value="6">Every 6 hours</option><option value="12">Every 12 hours</option><option value="24">Every 24 hours</option></select></label><label>Daily limit <select id="msgCheckinDaily"><option value="1">1 request</option><option value="2">2 requests</option><option value="4">4 requests</option></select></label><div class="dialog-buttons"><button id="msgCheckinDisable" value="cancel" type="button">Disable</button><button id="msgCheckinEnable" value="cancel" type="button">Enable check-ins</button><button value="cancel">Close</button></div><small id="msgCheckinStatus">Off by default on each launch. No delivery when ONE DESK or Hermes is offline.</small></form></dialog>
+  </main>
+</div>
+
+<a href="/research-missions-v52.html" style="position:fixed;right:15px;bottom:15px;z-index:1000;background:#182a3b;color:#ebd2aa;padding:10px 14px;border:1px solid #987d59;border-radius:8px;text-decoration:none;font:600 12px system-ui;box-shadow:0 3px 18px #09111b">Research Missions v5.1 ↗</a></body>
+</html>

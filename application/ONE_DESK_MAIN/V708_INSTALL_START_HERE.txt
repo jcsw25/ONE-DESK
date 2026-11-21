@@ -1,0 +1,12 @@
+LUNA DESK v7.0.8 - Institutional Alpha Validation
+
+This is a complete cumulative application built from v7.0.7.
+NO NEW PAPER ACCOUNTS. NO REAL MONEY ORDERS. NO AUTO-HERMES SPENDING.
+
+1. Keep v7.0.7 unchanged as a backup.
+2. Run VERIFY_V708_RELEASE.bat.
+3. Stop old/new servers, back up ledgers, run IMPORT_V708_HISTORY.bat.
+4. Run START_LUNADESK_HERMES.bat.
+5. Run RUN_WINDOWS_V708_ACCEPTANCE.bat (read-only).
+6. Open http://127.0.0.1:3020/alpha-validation-v708.html
+7. Read V708_IMPLEMENTATION_AND_ACCEPTANCE.md for limitations and pending gates.

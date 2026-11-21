@@ -1,0 +1,13 @@
+ONE DESK v9.0.0 — PROJECT GENESIS
+
+Complete cumulative ONE DESK application. Previous v8.5.2 features and dark-teal identity preserved.
+1. Extract to a new folder. Keep your existing installation and private history backed up.
+2. Run VERIFY_V900_RELEASE.bat.
+3. For previous history, run IMPORT_V900_HISTORY.bat after stopping both servers, review DRY RUN first.
+4. Run START_ONE_DESK_V900.bat, then open http://127.0.0.1:3020/one-desk.html#operations.
+5. Open Evolution Center → PROJECT GENESIS. No paid model calls start merely by visiting the page.
+6. Run RUN_WINDOWS_V900_ACCEPTANCE.bat for read-only actual-localhost verification.
+
+IMPORTANT: Git worktrees are not OS security sandboxes. Model-modified JavaScript test execution must be separately authorised. Source commits are review candidates, NOT automatically installed into the running app. No real money or live brokerage execution.
+
+Read OD_GENESIS_015_WINDOWS_START_HERE.md and OD_GENESIS_015_IMPLEMENTATION_AND_ACCEPTANCE.md for the evidence and limitations.

@@ -1,0 +1,4 @@
+Luna Desk ONE DESK v8.0.0 — Start here.
+Read LAUNCH_ME_FIRST.txt. The CURRENT entry is START_ONE_DESK_V800.bat and
+http://127.0.0.1:3020/one-desk.html
+Old historical runbooks remain in versioned files; they do not define the v8.0.0 install path.

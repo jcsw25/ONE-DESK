@@ -1,0 +1,12 @@
+{
+  "gd03_original_archive": "JARVIS_GD03_DIRECTIVE_022_DEVELOPMENT_CANDIDATE_FULL_APPLICATION.zip",
+  "gd03_original_sha256": "b652fa21cc74ab063549acbd3ad18532e77057a35b20a74817f09d53802977ee",
+  "gd02_original_sha256": "33868e823a21193b4bd07abfda08ac3f4027dc19ea9e2fa8a41f1d7013afa9ca",
+  "release": "JARVIS GD03 DEVELOPMENT CANDIDATE",
+  "manifest_file_count": 903,
+  "status": "GitHub-ready source import; not deployed or live accepted",
+  "owner_private_data_included": false,
+  "github_pushed": false,
+  "original_immutable_backup_included": true,
+  "historical_git_bundles_included": true
+}

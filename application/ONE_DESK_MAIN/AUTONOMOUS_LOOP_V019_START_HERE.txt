@@ -1,0 +1,71 @@
+ONE DESK / JARVIS — AUTONOMOUS BACKED-UP DEVELOPMENT LOOP 019
+20 NOVEMBER 2026  |  DEVELOPMENT PREVIEW — WINDOWS/HERMES ACCEPTANCE PENDING
+
+WHAT CHANGED
+The new JARVIS > Autonomous Development Loop section can, after ONE EXPLICIT
+bounded authorization, orchestrate the Directive 018 Strategic Intelligence
+model and the existing Genesis engineering model. It starts strategic cycles,
+prepares evidence-linked master prompts and separate model reviews, then
+commissions LOW-risk frontend changes into detached Git worktrees. An OPTIONAL,
+separately disclosed backend scope allows LOW/MEDIUM-risk nonfinancial source
+patch proposals, but execution of generated JS tests remains approval-gated.
+
+THE BASELINE IS PHYSICALLY BACKED UP
+An exact, immutable copy of the *original* Directive 018 full application ZIP
+is adjacent to ONE_DESK_MAIN:
+  ONE_DESK_DIRECTIVE_018_IMMUTABLE_BASELINE.zip
+Its expected SHA-256 is recorded inside:
+  ONE_DESK_MAIN\BASELINE_V018_BACKUP_SHA256.json
+Activation refuses to run if the archive is missing or modified.
+New edits are never applied to the current main application or the backup ZIP;
+Genesis performs source writes in isolated detached Git worktrees only.
+
+HOW TO LAUNCH
+1. Close any other ONE DESK Node server / Windows Task Scheduler instance.
+2. Download and EXTRACT the complete new ZIP into a new folder.
+3. Keep your old V018 and Mini 017 installations safe.
+4. Double-click VERIFY_JARVIS_AUTOLOOP_019.bat; it checks source and backup.
+5. Double-click START_ONE_DESK_JARVIS_AUTOLOOP_019.bat.
+6. Allow the pinned npm ci dependency installation if it is missing and you
+   authorize network access. Requires Node 22+ and Git for Windows.
+7. Open http://127.0.0.1:3020/one-desk.html#messenger.
+8. Locate the Autonomous Development Loop section near the top of JARVIS.
+9. Choose finite model-call limits, coding tasks and 24h or shorter expiry.
+   OPTIONAL: select nonfinancial backend source proposals; these are write-only
+   until you approve AI-modified code execution.
+10. Check the explicit authorisation box and click:
+      Authorise + start full loop
+    Confirm the potential model charges. This activates three existing bounded
+    owner mandates and starts a timed 60-second execution loop. The FIRST
+    action is queued immediately; check the status and Genesis task list.
+11. Keep your computer awake with the local server running, or optionally
+    install INSTALL_JARVIS_BACKGROUND_V019.ps1 (logon-only startup). No provider
+    credentials are included in the downloadable archive. A genuinely working
+    Hermes connection is required for paid model responses and code generation.
+
+IMPORTANT LIMITATIONS — DO NOT MISTAKE FOR PRODUCTION AUTONOMY
+* This preview has only been tested with MOCK / FIXTURE model responses.
+  Real connected Hermes + Windows acceptance must be performed on your PC.
+* Without model/provider access, it will record a blocker, not invent new code.
+* There is NO OS sandbox for AI-modified JavaScript. The first code candidate
+  may pause at TEST_APPROVAL_REQUIRED or VERIFY_PENDING pending owner review.
+* There is NO automatic merge into your running ONE DESK, staging deployment,
+  ZIP release or financial/trading modification. All code changes remain in
+  detached Git worktrees with real source diffs and traced model receipts.
+* On restart, all model and autonomous mandates PAUSE, to avoid duplicate
+  potentially billed dispatches. Reauthorize after reviewing the last state.
+* Original Agent Messenger, existing animated Hourly Meeting Room and trading
+  accounts are preserved without changing their source engines or layouts.
+
+PROGRESS & ROLLBACK
+Under JARVIS inspect development tasks and actual changed-file counts.
+Use the existing Genesis/Evolution controls to review candidate diffs, approve
+untrusted-code execution only after security review, and verify source commits.
+Press "Pause everything" to stop all model/coding mandates.
+To roll back, stop the server and launch the untouched old V018 installation.
+DO NOT overwrite existing account data, logs, chat or paper trading journals.
+With both servers stopped and external backup made, follow IMPORT_V900_HISTORY
+instructions if you want to import prior personal conversation/history records.
+
+Evidence: OD_DIRECTIVE_019_IMPLEMENTATION_AND_ACCEPTANCE.md
+          OD_DIRECTIVE_019_ARCHITECTURE.md

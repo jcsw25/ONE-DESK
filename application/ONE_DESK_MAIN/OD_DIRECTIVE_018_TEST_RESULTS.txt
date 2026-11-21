@@ -1,0 +1,15 @@
+20 NOVEMBER 2026 — OD-DIRECTIVE-018 OFFLINE VALIDATION
+
+Full Node test suite: 1,102 PASS / 1,107 TOTAL.
+Five baseline historical failures remain, not introduced by Directive 018.
+not ok 64 - nexus/tests/liveDesktopReadiness.test.js
+not ok 71 - nexus/tests/messaging.test.js
+not ok 105 - nexus/tests/researchHandoffsViewer.v14.test.js
+not ok 123 - nexus/tests/step5ServerPatch.v14.test.js
+not ok 124 - nexus/tests/step6bInstaller.v14.test.js
+
+New Directive 018 strategic tests: 9 PASS / 9 TOTAL.
+Focused tests including prior Genesis, Jarvis and Mini017: 31 PASS / 31 TOTAL (prior to the last 2 new low-risk mandate cases).
+Source integration audit: PASS.
+NOT TESTED: Actual Windows, Hermes model receipts, real unknown defect repair, OS-isolated generated-code execution, automatic production release.
+TESTS ARE OFFLINE FIXTURES — NOT GENUINE HERMES MODEL RESPONSES.

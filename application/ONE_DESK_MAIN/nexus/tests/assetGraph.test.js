@@ -1,0 +1,33 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const now=Date.parse('2026-11-16'),record={id:'data-facts',status:'available',fetchedAt:now,source:'https://data.sec.gov/fixture',rawRef:'fixture'};
+const row=(val,instant=false)=>({val,end:'2026-09-30',...(instant?{}:{start:'2026-07-01'}),filed:'2026-11-01',form:'10-Q',accn:'source-accession'});
+const fixture=()=>({facts:{'us-gaap':Object.fromEntries(Object.entries({RevenueFromContractWithCustomerExcludingAssessedTax:[100,false],NetIncomeLoss:[10,false],OperatingIncomeLoss:[20,false],InterestExpense:[2,false],NetCashProvidedByUsedInOperatingActivities:[30,false],PaymentsToAcquirePropertyPlantAndEquipment:[10,false],StockholdersEquity:[100,true],LongTermDebtCurrent:[5,true],LongTermDebtNoncurrent:[10,true],ShortTermBorrowings:[0,true]}).map(([tag,[value,instant]])=>[tag,{units:{USD:[row(value,instant)]}}]))}});
+test('financial values and ratios retain source periods, units and formula inputs',()=>{const g=require('../assetGraph').build({record,rawFacts:fixture(),now});assert.equal(g.metrics.netMarginPct.value,10);assert.equal(g.metrics.freeCashFlow.value,20);assert.equal(g.metrics.totalDebt.value,15);assert.equal(g.metrics.debtToEquity.value,.15);assert.equal(g.metrics.interestCoverageOperatingIncome.value,10);assert.equal(g.metrics.revenue.asOf,'2026-09-30');assert.equal(g.metrics.revenue.sourceId,record.id);assert.equal(g.relationships.status,'unknown');});
+test('missing debt is unknown; mismatched periods cannot produce ratios; unavailable sources cannot become facts',()=>{const f=fixture();delete f.facts['us-gaap'].ShortTermBorrowings;f.facts['us-gaap'].NetIncomeLoss.units.USD[0].start='2026-01-01';const g=require('../assetGraph').build({record,rawFacts:f,now});assert.equal(g.metrics.totalDebt.status,'unknown');assert.equal(g.metrics.netMarginPct.status,'unknown');assert.equal(require('../assetGraph').build({record:{...record,status:'unavailable'},rawFacts:f,now}).metrics.revenue.status,'unknown');});
+test('quarter and annual periods are not mixed and future filings are ignored',()=>{const f=fixture(),rows=f.facts['us-gaap'].RevenueFromContractWithCustomerExcludingAssessedTax.units.USD;rows.push({...row(1000),start:'2026-01-01'},{...row(999),filed:'2030-01-01'},{...row(80),start:'2026-04-01',end:'2026-06-30'});const g=require('../assetGraph').build({record,rawFacts:f,now});assert.equal(g.metrics.revenue.value,100);assert.equal(g.metrics.revenueChangePct.status,'unknown');});
+test('year-over-year percentages use matching annual/quarter periods, never an adjacent quarter',()=>{
+ const f=fixture(),rows=f.facts['us-gaap'].RevenueFromContractWithCustomerExcludingAssessedTax.units.USD;
+ rows.push({...row(500),start:'2025-01-01',end:'2025-12-31',filed:'2026-02-15',form:'10-K'});
+ rows.push({...row(75),start:'2025-07-01',end:'2025-09-30',filed:'2025-11-01'});
+ rows.push({...row(90),start:'2026-04-01',end:'2026-06-30',filed:'2026-08-01'});
+ const g=require('../assetGraph').build({record,rawFacts:f,now});
+ assert.equal(g.metrics.revenue.value,100);
+ assert.equal(g.metrics.revenuePrevious.value,75);
+ assert.equal(g.metrics.revenueChangePct.comparisonType,'year_over_year');
+ assert.equal(g.metrics.revenueChangePct.comparisonPeriod,'2025-09-30');
+ assert.ok(Math.abs(g.metrics.revenueChangePct.value-(100/75-1)*100)<1e-6);
+});
+test('annual and instant changes require the corresponding prior-year end date',()=>{
+ const f=fixture();const earnings=f.facts['us-gaap'].NetIncomeLoss.units.USD;
+ earnings[0]={...row(180),start:'2025-10-01',end:'2026-09-30',form:'10-K'};
+ earnings.push({...row(90),start:'2024-10-01',end:'2025-09-30',form:'10-K',filed:'2025-11-15'});
+ const equity=f.facts['us-gaap'].StockholdersEquity.units.USD;
+ equity.push({...row(50,true),end:'2025-09-30',filed:'2025-11-01'});
+ equity.push({...row(60,true),end:'2026-06-30',filed:'2026-08-01'});
+ const g=require('../assetGraph').build({record,rawFacts:f,now});
+ assert.equal(g.metrics.netIncomeChangePct.value,100);
+ assert.equal(g.metrics.equityPrevious.value,50);
+ assert.equal(g.metrics.equityChangePct.value,100);
+});
+module.exports={fixture,record,now};

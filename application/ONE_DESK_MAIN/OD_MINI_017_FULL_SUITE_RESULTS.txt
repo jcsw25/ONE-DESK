@@ -1,0 +1,15 @@
+20 NOV 2026 — OFFLINE NODE TEST RESULTS
+Full suite: 1,093 passed / 1,098 total; five PRE-EXISTING failures. No new failures.
+
+not ok 63 - nexus/tests/liveDesktopReadiness.test.js
+not ok 70 - nexus/tests/messaging.test.js
+not ok 104 - nexus/tests/researchHandoffsViewer.v14.test.js
+not ok 122 - nexus/tests/step5ServerPatch.v14.test.js
+not ok 123 - nexus/tests/step6bInstaller.v14.test.js
+1..1098
+# tests 1098
+# pass 1093
+# fail 5
+# duration_ms 8559.297585
+
+Genuine Windows / Hermes not tested.

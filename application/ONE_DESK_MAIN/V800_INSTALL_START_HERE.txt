@@ -1,0 +1,18 @@
+LUNA DESK 8.0 — ONE DESK
+========================
+
+This is a full cumulative application, not a patch.
+Install in a NEW folder. Preserve your v7.0.9 application and financial history.
+
+1. VERIFY_V800_RELEASE.bat    - source hashes + selected offline tests.
+2. IMPORT_V800_HISTORY.bat    - explicit dry-run and copy-only missing-file import (both apps stopped).
+3. START_ONE_DESK_V800.bat    - Node 22+, port 3020, locked deps with explicit consent, localhost launch.
+4. RUN_WINDOWS_V800_ACCEPTANCE.bat  - read-only operational checks after app starts.
+5. Browser: http://127.0.0.1:3020/one-desk.html
+
+Five primary workspaces: Command Center / Research & Committee / Trading Desk / Performance & Intelligence / System & Operations.
+
+Everything financial is FICTIONAL. Both paper accounts are independent.
+No actual Hermes call, broker operation, or real market verification is claimed by the release build.
+
+Read V800_IMPLEMENTATION_AND_ACCEPTANCE.md and V800_WINDOWS_INSTALL_ROLLBACK.md before activation.

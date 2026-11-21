@@ -1,0 +1,33 @@
+{
+  "release": "ONE DESK v8.5.0",
+  "directive": "OD-EVOLUTION-014",
+  "classification": "IMPLEMENTED / OFFLINE TESTED; GENERAL CODE AUTONOMY PARTIAL; LIVE WINDOWS/HERMES PENDING",
+  "baseline": "ONE DESK v8.4.0",
+  "selected_tests": {
+    "passed": 138,
+    "total": 138,
+    "failed": 0
+  },
+  "all_tests": {
+    "passed": 1047,
+    "total": 1052,
+    "failed": 5,
+    "names": [
+      "nexus/tests/liveDesktopReadiness.test.js",
+      "nexus/tests/messaging.test.js",
+      "nexus/tests/researchHandoffsViewer.v14.test.js",
+      "nexus/tests/step5ServerPatch.v14.test.js",
+      "nexus/tests/step6bInstaller.v14.test.js"
+    ]
+  },
+  "static_audit": "PASS",
+  "controlled_git_fix": "OFFLINE TESTED; see scripts/evolution-isolated-acceptance.js",
+  "model_patch_integration": "MOCK ADAPTER TESTED; REAL HERMES PENDING",
+  "desktop_mobile": "Chromium injected-layout fixture, not running server",
+  "windows": "PENDING",
+  "financial_ledgers": "UNMODIFIED BY EVOLUTION ENGINE",
+  "production_autodeploy": "DISABLED",
+  "quant_research_autonomy": "EXISTING V830 MODULES PRESERVED",
+  "actual_empirical_improvement": "NOT ESTABLISHED",
+  "measured_utc": "2026-11-19T23:57:29.490305+00:00"
+}

@@ -1,0 +1,37 @@
+ONE DESK / JARVIS — DIRECTIVE 018 STRATEGIC DEVELOPMENT ENGINE PREVIEW
+20 NOVEMBER 2026 — NOT A FULLY AUTONOMOUS OR PRODUCTION-CERTIFIED RELEASE
+
+WHAT IS NEW
+The JARVIS Messenger has a new Strategic Intelligence / Master Prompt Engine section.
+A genuine enabled Hermes model can generate five evidence-backed architectural recommendations, select an improvement, write a complete master prompt, request a separate critical AI review, and present a final implementation directive.
+Following owner approval, JARVIS can submit the full directive to the existing real Genesis Git coding agent. A separate, capped low-risk frontend coding mandate can optionally authorise automatic task queuing if an active Genesis mandate exists. Genesis can modify actual source in isolated worktrees, execute approved tests, and create review-only candidate commits.
+
+WHAT THIS BUILD HAS NOT PROVEN
+There has been NO real paid Hermes model invocation or fully autonomous unknown-code bug repair in this isolated build environment. Node/Express and connected Hermes were not available for genuine Windows acceptance. Git worktrees are NOT OS sandboxes. The system will stop for separate owner approval before executing model-modified JavaScript tests. No automatic production merge, continuous cloud operation, or genuine learned code-improvement benchmark is established.
+
+INSTALLATION (separate new folder)
+1. Close all previous ONE DESK servers and stop an existing background task if enabled.
+2. Extract the whole ZIP to a NEW, separate folder. Never overwrite your working installation.
+3. Keep a backup of the previous ONE_DESK_MAIN with its private history.
+4. Run VERIFY_JARVIS_DIRECTIVE_018.bat then START_ONE_DESK_JARVIS_018.bat.
+5. Open ONE DESK > JARVIS on the left. The separate Agent Messenger and Hourly Meeting Room remain unchanged.
+6. In Jarvis's new Strategic Intelligence panel, authorise a bounded MODEL call mandate (for example six calls over 24 hours). This costs real Hermes/model usage where connected. Model identity and monetary billing must be confirmed with your provider; an agent name is not the provider model ID.
+7. Click 'Start strategic review', then 'Run next model step' three times: strategic recommendations, comprehensive master prompt, independent review. It does NOT invent fake answers if the model is unavailable.
+8. Read the final master prompt, approve, then choose Create coding task and Queue approved coding agent. You must separately authorise a bounded GENESIS engineering mandate in the existing Evolution/Genesis controls first. Genesis code execution remains protected.
+9. Optional: activate limited low-risk frontend coding autonomy. This is separately owner authorised, one-task default, 24-hour expiry, requires an active Genesis mandate and DOES NOT bypass model-modified code test approval.
+10. Optional: enable the existing INSTALL_JARVIS_BACKGROUND_V016.ps1 task after separately reviewing the source. This runs only while the machine is on and your Windows user session is available; it is NOT cloud hosting.
+
+HISTORY IMPORT
+The ZIP contains NO personal trading journals, private chat history or credentials.
+With BOTH servers stopped, preserve an independent backup, and use IMPORT_V900_HISTORY.bat from the NEW folder to selectively copy missing history from the prior ONE_DESK_MAIN. Review its dry-run. Do not run multiple installations simultaneously.
+
+VERIFY AND ROLLBACK
+The new ZIP has a source SHA-256 manifest. VERIFY_JARVIS_DIRECTIVE_018.bat checks the source files and focused tests. To roll back, close the new server and start the untouched previous ONE DESK installation; do not overwrite older journals.
+
+TECHNICAL EVIDENCE
+OD_DIRECTIVE_018_IMPLEMENTATION_AND_ACCEPTANCE.md
+OD_DIRECTIVE_018_ARCHITECTURE.md
+OD_DIRECTIVE_018_TEST_RESULTS.txt
+OD_DIRECTIVE_018_HISTORY.bundle
+
+SECURITY: PAPER ACCOUNTS ONLY. Jarvis cannot place broker orders, change trading risk limits or auto-deploy production code.

@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),os=require('os'),path=require('path');
+test('independent challenge, answer and review gate Owner decisions; decisions and outcomes survive restart',()=>{
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'solar-cards-'));let now=Date.parse('2026-11-16T04:00:00Z');const graph=()=>({assetClass:'Stock',metrics:{revenue:{id:'metric-1',asset:'TSLA',name:'revenue',status:'sourced',value:100,unit:'USD',asOf:'2026-09-30',source:'https://example.test',sourceId:'source-1',fetchedAt:now}}});
+ const guard={authenticate:t=>t==='owner',permission(){},append(){},read:()=>null};
+ try{const store=require('../recommendations').create({directory,graph,guard,now:()=>now});const input={action:'watch',horizonDays:14,confidence:40,confidenceReason:'Evidence is limited',thesis:'Watch for confirmation; this is an opinion.',risks:['Missing price and debt context'],changesMind:'Obtain fresh price and complete debt data',evidenceIds:['metric-1'],unverifiedClaims:[]};const c=store.draft('Elon','TSLA',input);
+ assert.throws(()=>store.decide(c.id,'owner','Approved','Reason'),/not Ready/);assert.throws(()=>store.challenge(c.id,'Elon',{text:'Self review'}),/different/);
+ store.challenge(c.id,'Dalio',{text:'Why is watch appropriate with missing debt?',requiresMoreResearch:false});store.answer(c.id,'Elon',{text:'Watch requests monitoring rather than immediate investment.'});store.review(c.id,'Dalio',{resolved:true,reason:'The limited watch conclusion preserves the gaps.'});assert.equal(store.snapshot()[0].status,'Ready for Owner');assert.throws(()=>store.decide(c.id,'agent','Approved','Reason'),/authentication/);store.decide(c.id,'owner','Approved','Monitor only');store.outcome(c.id,'owner',{note:'No trade placed; review later',evidenceIds:[]});assert.equal(require('../recommendations').create({directory,graph,guard}).snapshot()[0].outcomes.length,1);
+ const unverified=store.draft('Elon','TSLA',{...input,unverifiedClaims:['Unsupported event']});store.challenge(unverified.id,'Dalio',{text:'Unresolved event',requiresMoreResearch:false});store.answer(unverified.id,'Elon',{text:'No source yet'});store.review(unverified.id,'Dalio',{resolved:true,reason:'Attempted closure'});assert.equal(store.snapshot().find(x=>x.id===unverified.id).status,'Research required');
+ assert.throws(()=>store.draft('Elon','TSLA',{...input,risks:[]}),/Risks/);
+ }finally{fs.rmSync(directory,{recursive:true,force:true});}
+});

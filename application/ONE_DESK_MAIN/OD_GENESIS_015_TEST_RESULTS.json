@@ -1,0 +1,17 @@
+{
+  "release": "ONE DESK v9.0.0 PROJECT GENESIS",
+  "baseline": "ONE DESK v8.5.2",
+  "date": "2026-11-20",
+  "fullSuite": {"command":"node --test nexus/tests/*.test.js", "tests":1083, "pass":1078, "fail":5, "cancelled":0, "skipped":0, "result":"PARTIAL_PASS_WITH_FIVE_HISTORICAL_FAILURES", "evidence":"OD_GENESIS_015_EVIDENCE/full_suite_v900.log"},
+  "newTests": {"testCount":14,"passed":14,"models":"FIXTURE_MODEL_ONLY","modifiedSource":"DISPOSABLE_ISOLATED_GIT_REPOSITORY"},
+  "selectedTests": {"tests":45,"passed":45,"evidence":"OD_GENESIS_015_EVIDENCE/selected_v900.log"},
+  "browserFixtures": {"desktop":"PASS_API_FIXTURES_ONLY","mobile":"PASS_API_FIXTURES_ONLY", "screenshots":["OD_GENESIS_015_EVIDENCE/desktop_operations_fixture.png","OD_GENESIS_015_EVIDENCE/mobile_operations_fixture.png"]},
+  "genuineHermesDevelopmentTest":"PENDING",
+  "windowsLocalAppAcceptance":"PENDING",
+  "heldoutLearningImprovement":"INCONCLUSIVE",
+  "autonomousRealDefectRepair":"NOT_TESTED",
+  "parallelEngineering":"NOT_TESTED",
+  "osIsolation":"NOT_IMPLEMENTED",
+  "productionAutodeploy":"DISABLED",
+  "liveBrokerAuthority":"DISABLED"
+}

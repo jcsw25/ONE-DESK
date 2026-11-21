@@ -1,0 +1,13 @@
+{
+  "name": "one-desk",
+  "version": "9.0.0",
+  "description": "ONE DESK \u2014 local multi-agent investment research and decision support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "ws": "^8.17.0"
+  }
+}

@@ -1,0 +1,16 @@
+ONE DESK v8.5.2 — CEO PAPER ORDERS + LIVE DIMON CHAT
+================================================
+This is a COMPLETE cumulative v8.5.2 application. No real-money exchange execution.
+
+1. Keep and back up your previous installation (including both separate fictional account ledgers).
+2. Extract this full ZIP into a new folder. Do not overwrite the previous application.
+3. Run VERIFY_V852_RELEASE.bat. Confirm all hashes and tests pass.
+4. Stop all older servers. Run IMPORT_V852_HISTORY.bat with a DRY RUN first; only missing files are imported.
+5. Run START_ONE_DESK_V852.bat (Node.js 22+). Open http://127.0.0.1:3020/one-desk.html#trading.
+6. To get live Dimon feedback: select an OPEN derivatives paper position and click Ask Dimon, approve ONE potentially paid Hermes request. Wait for the completed real reply in the desk conversation. This is an advisory chat, not an order.
+7. To use the board order process: ensure the research committee is complete, create or select a Mode B candidate from the board, ask Dimon once for precise paper terms, and separately authorise the resulting fictional order. Meridian and Circuit NO LONGER require separate paid model approvals. Deterministic risk, liquidity, fees and ledger checks can still block execution.
+8. Run RUN_WINDOWS_V852_ACCEPTANCE.bat with the server running; script is read-only and NEVER sends paid requests or orders.
+9. If Hermes isn't connected, preserve the exact on-screen error and startup logs. Offline fixture tests cannot establish live Hermes.
+
+Manual trades remain OWNER MANUAL. New board trades are AGENT DIMON ORDER. The two $100,000 paper accounts remain financially separate.
+ROLLBACK: stop v8.5.2, restart the untouched previous installation; do not overwrite its journals with post-migration files.

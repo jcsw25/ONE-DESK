@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>ONE DESK · Legacy Chats</title>
+  <link rel="stylesheet" href="/mission-control.css?v=7">
+  <link rel="stylesheet" href="/messaging-legacy.css?v=1">
+  <script src="/messaging-legacy.js?v=1" defer></script>
+</head>
+<body class="msg-page">
+<a class="skip-link" href="#main">Skip to messages</a>
+<header class="st-header">
+  <a href="/mission-control.html" class="st-brand"><span class="st-brand-symbol" aria-hidden="true">✧</span><span>Luna<span class="st-brand-light">Desk</span><small>INTELLIGENCE SYSTEM</small></span></a>
+  <div class="st-header-right"><span class="msg-mode-label">RESEARCH COMMUNICATIONS</span><span class="st-owner-pill">LOCAL WORKSPACE</span></div>
+</header>
+<div class="st-layout">
+  <aside class="st-sidebar" aria-label="Main navigation">
+    <div class="st-sidebar-caption">WORKSPACE</div>
+    <a class="st-nav" href="/mission-control.html"><span aria-hidden="true">◈</span> Mission Control</a>
+    <a class="st-nav st-active" href="/messaging.html" aria-current="page"><span aria-hidden="true">✉</span> Messaging</a><a class="st-nav" href="/hourly-meeting-room.html"><span>◷</span> Hourly Meeting</a>
+    <a class="st-nav" href="/investments.html"><span aria-hidden="true">▤</span> Investments</a>
+    <a class="st-nav" href="/desk.html"><span aria-hidden="true">◇</span> Market Desk</a>
+    <a class="st-nav" href="/community.html"><span aria-hidden="true">◎</span> Investment Council</a>
+    <a class="st-nav" href="/research.html"><span aria-hidden="true">⌁</span> Research Lab</a>
+    <div class="st-sidebar-caption st-space">RESEARCH &amp; OVERSIGHT</div>
+    <a class="st-nav" href="/pipeline.html"><span aria-hidden="true">▥</span> Data Sources</a>
+    <a class="st-nav" href="/knowledge.html"><span aria-hidden="true">⌕</span> Evidence Library</a>
+    <a class="st-nav" href="/requests.html"><span aria-hidden="true">▧</span> Owner Requests</a>
+    <a class="st-nav" href="/mission-control.html#security"><span aria-hidden="true">⬡</span> Security</a>
+    <div class="st-sidebar-foot"><span>RESEARCH MODE</span><strong>Trading disabled</strong><small>Private chats are stored on this computer</small></div>
+  </aside>
+  <main id="main" class="msg-main">
+    <div class="msg-titlebar">
+      <div><p class="msg-kicker">DIRECT LINE / AGENT COMMUNICATIONS</p><h1>Messaging<span class="msg-dot">.</span></h1><p>Talk one-to-one with your research team. Conversations stay separate from Council meetings.</p></div>
+      <a class="msg-council-link" href="/community.html">◎ Open group council ↗</a>
+    </div>
+    <div class="msg-workspace">
+      <section class="msg-inbox" aria-labelledby="msgInboxTitle">
+        <div class="msg-inbox-header"><div><span class="msg-section-eyebrow">YOUR INBOX</span><h2 id="msgInboxTitle">Conversations <small id="msgCount"></small></h2></div><span class="msg-orbit" aria-hidden="true">✧</span></div>
+        <label class="msg-search"><span aria-hidden="true">⌕</span><span class="msg-sr-only">Search agents</span><input id="msgSearch" type="search" autocomplete="off" placeholder="Search agents or specialties…"></label>
+        <div class="msg-filterline"><span>YOUR RESEARCH TEAM</span><span>PRIVATE CHANNELS</span></div>
+        <div id="msgContactList" class="msg-contact-list" role="group" aria-label="Agents"><p class="msg-empty-hint">Loading agents…</p></div>
+        <div class="msg-inbox-foot"><span class="msg-shield" aria-hidden="true">◇</span><p>Saved locally on this computer. Anyone who can access ONE DESK's local files may read these chats.</p></div>
+      </section>
+      <section class="msg-chat" aria-labelledby="msgChatName">
+        <header class="msg-chat-header">
+          <div class="msg-chat-identity"><button id="msgBack" class="msg-back" type="button" aria-label="Back to conversations">←</button><span id="msgChatAvatar" class="msg-avatar msg-avatar-large" aria-hidden="true">✧</span><div><h2 id="msgChatName">Select a conversation</h2><p id="msgChatRole">Choose an agent from your research team.</p></div></div>
+          <div class="msg-chat-status"><span id="msgModelState" class="msg-model-pill" data-state="unknown">Checking AI model…</span><small>RESEARCH ONLY · TRADING OFF</small></div>
+        </header>
+        <div id="msgMessages" class="msg-messages" role="log" aria-live="polite" aria-label="Conversation"><div class="msg-welcome"><span>✧</span><h3>Your research desk, one conversation away.</h3><p>Choose a specialist to ask questions, discuss ideas, and review their research. Replies come from your installed local model, not a simulated chat.</p></div></div>
+        <div class="msg-composer-area">
+          <div id="msgActivity" class="msg-activity" role="status" aria-live="polite">Select an agent to begin.</div>
+          <form id="msgForm" class="msg-form">
+            <label class="msg-sr-only" for="msgText">Message to agent</label>
+            <textarea id="msgText" rows="2" maxlength="6000" placeholder="Select an agent to send a message…" disabled></textarea>
+            <div class="msg-actions"><button type="button" id="msgStop" class="msg-stop" disabled>Stop</button><button id="msgSend" type="submit" disabled>Send <span aria-hidden="true">↗</span></button></div>
+          </form>
+          <div class="msg-composer-note"><span>Enter to send · Shift+Enter for a new line</span><span>File attachments: planned for a later update</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

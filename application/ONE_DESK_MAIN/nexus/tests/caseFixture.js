@@ -1,0 +1,10 @@
+'use strict';
+const now=Date.now();
+const history={symbol:'BTC-USD',last:100,average:110,momentum:-8,rms:2,observedAt:now-86400000,source:'https://example.com/fixture-history',limitation:'Synthetic test observations, not live market data'};
+const quote={price:100,at:now,source:'https://example.com/fixture-quote'};
+const thesis={direction:'SHORT',confidence:55,horizonDays:7,thesis:'Price below its average and negative momentum support a conditional short continuation hypothesis.',catalyst:'Continued technical weakness, not a verified fundamental event.',counterargument:'A sharp rebound can reverse a crowded downward trend.',invalidation:'A recovery above the average would weaken the short thesis.',evidenceIds:['P1','Q1']};
+const challenge={challengedClaim:thesis.thesis,question:'Does the technical trend establish a supply decline, or only price weakness?',evidenceIds:['P1']};
+const reply={answer:'Only price weakness is observed; there is no supplied evidence that supply declined.',revision:'Retain a modest-confidence technical short, with no causal supply claim.',direction:'SHORT',confidence:55,unresolvedQuestions:['Whether the downward trend persists after costs'],evidenceIds:['P1','Q1']};
+const plan={outcome:'proposal',blocker:'',symbol:'BTC-USD',...thesis,marginUsd:100,leverage:10,takeProfit:95,stopLoss:102};
+const audit={supported:true,answersChallenge:true,reason:'The reply rejects unsupported supply causation; the short is explicitly a modest-confidence momentum hypothesis.',issues:[]};
+module.exports={history,quote,thesis,challenge,reply,plan,audit,context:{sessionId:'isolated-evaluation',research:{decisions:[history]},assignedTask:{id:'fixture',objective:'Evaluate a synthetic price-only case'}}};

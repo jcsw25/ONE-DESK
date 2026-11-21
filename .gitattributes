@@ -1,0 +1,11 @@
+# Docs can have normalized text, but original immutable release bytes MUST NOT change.
+*.md text eol=lf
+*.txt text
+*.png -text
+*.pdf -text
+*.docx -text
+*.xlsx -text
+*.zip -text
+*.bundle -text
+# Keep original cumulative application bytes exactly for SHA256 release verification.
+application/** -text

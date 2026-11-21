@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luna Desk · Research Lab</title>
+<link rel="stylesheet" href="/solar/styles.css">
+<script src="/solar/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Luna Desk home"><span class="sun" aria-hidden="true"></span>Luna Desk</a>
+  <nav aria-label="Workspace"><a aria-current="page" href="/">Research Lab</a><a href="/index.html">Signal Terminal ↗</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div><p class="eyebrow">CRYPTO SPOT RESEARCH</p><h1>Strategy validation</h1>
+    <p id="period">Loading historical results…</p></div>
+    <span class="status"><i></i> Historical simulation</span>
+  </div>
+  <p id="terminal-status" class="terminal-status">Checking signal service…</p>
+  <section id="market-monitor" class="panel" hidden aria-labelledby="market-monitor-title">
+    <h2 id="market-monitor-title">Spot market monitor</h2>
+    <p>Coinbase Exchange · read-only · USD</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Market</th><th>Last price</th><th>Bid–ask spread</th><th>Last trade UTC</th><th>Feed state</th></tr></thead>
+      <tbody id="public-quotes"></tbody>
+    </table></div>
+  </section>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div id="workspace" hidden>
+    <section class="decision" aria-labelledby="decision-title">
+      <div><p class="eyebrow">PRIMARY TEST · CONSENSUS VS MOMENTUM</p><h2 id="decision-title"></h2><p id="decision-context"></p></div>
+      <dl><div><dt>ANNUALIZED LOG-GROWTH DIFFERENCE</dt><dd id="delta"></dd></div>
+      <div><dt>95% PAIRED INTERVAL</dt><dd id="interval"></dd></div></dl>
+    </section>
+    <section class="panel" aria-labelledby="chart-title">
+      <div class="panel-head">
+        <div><h2 id="chart-title">Equity comparison</h2><p>Portfolio value from 100 USDT · net of simulated costs</p></div>
+        <div class="controls">
+          <label>Market <select id="market"></select></label>
+          <label>Cost per side <select id="cost"></select></label>
+          <label>Strategy <select id="strategy"></select></label>
+        </div>
+      </div>
+      <dl class="metrics" id="metrics"></dl>
+      <canvas id="curve" role="img" aria-label="Historical equity comparison"></canvas>
+      <div id="legend" class="legend"></div>
+    </section>
+    <section class="panel" aria-labelledby="table-title">
+      <div class="panel-head"><div><h2 id="table-title">Strategy comparison</h2><p id="comparison-context"></p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Strategy</th><th scope="col">Net return</th><th scope="col">Max drawdown</th><th scope="col">Sharpe</th><th scope="col">Exposure</th><th scope="col">Trades</th><th scope="col">Win rate</th></tr></thead>
+        <tbody id="comparison"></tbody>
+      </table></div>
+    </section>
+    <section class="panel" aria-labelledby="trade-title">
+      <div class="panel-head"><div><h2 id="trade-title">Simulated trades</h2><p id="trade-context"></p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Entry date</th><th scope="col">Exit date</th><th scope="col">Net return</th></tr></thead>
+        <tbody id="trades"></tbody>
+      </table></div>
+    </section>
+    <section class="panel" aria-labelledby="stress-title">
+      <h2 id="stress-title">Portfolio cost and delay stress</h2>
+      <p>One shared account · maximum 25% target per asset · January–October 2026 UTC</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Execution delay</th><th>Cost per side</th><th>Momentum net</th><th>Consensus net</th><th>Momentum drawdown</th></tr></thead>
+        <tbody id="portfolio-stress"></tbody>
+      </table></div>
+    </section>
+    <details class="panel methods"><summary>Method and limitations</summary>
+      <p id="method"></p><p id="passive-method"></p>
+      <p>Four liquid assets from a single venue, with a shared market history. Daily open fills and flat costs are assumptions. The evaluation has no funding, order-book impact, stock data, or live execution.</p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

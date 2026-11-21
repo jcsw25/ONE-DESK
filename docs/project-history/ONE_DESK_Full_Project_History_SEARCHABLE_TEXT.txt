@@ -1,0 +1,1281 @@
+Text-layer companion of the 21 November 2026 ONE DESK independent project history and review.
+The original dark-theme PDF is preserved unchanged in this folder.
+
+INDEPENDENT SYSTEM REVIEW | 21 NOVEMBER 2026
+
+
+
+ONE DESK
+From Nexus Trader to JARVIS GD03
+A comprehensive development history, architectural assessment, release-by-release maturity review and one
+proposed master directive for a measurable self-improving investment research engine.
+
+
+
+
+    EXECUTIVE VERDICT
+    The project has progressed from a narrow trading prototype into a substantial agentic
+    research-and-paper-trading platform. Engineering depth is increasingly credible; continuous autonomy,
+    independent evaluation, and repeatable investment edge remain unproven.
+
+
+
+
+ LATEST SCORE                       HISTORICAL COVERAGE                     PRIMARY LIMITATION
+
+
+ 7.0 / 10                           38 release stages                       Evidence gap
+ JARVIS GD03; provisional           Nexus → Solar → Luna → ONE DESK →       No accepted end-to-end unattended
+                                    JARVIS                                  research-to-learning cycle
+
+
+
+Prepared from the 21 Nov 2026 development scorecard, archived project-review evidence, owner-reported releases, connected
+LD-MASTER-001 architecture documents and documented directives. No repository execution or live Windows acceptance was
+performed for this report.
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 01 / EXECUTIVE SUMMARY
+
+
+
+ What ONE DESK is, what it has become
+ ONE DESK is an attempt to build a persistent, multi-agent investment research institution: specialist researchers
+ originate ideas, debate competing hypotheses, use tools, conduct quantitative tests, propose paper trades, and
+ refine their methods through documented feedback. JARVIS supervises bounded engineering advancement;
+ Officer Hale is intended to provide independent scrutiny.
+
+ Five conclusions
+ • Significant engineering accumulation: local services, messaging, data adapters, committee workflows,
+ paper-account logic, source provenance, tests and UI are documented across many releases.
+
+ • Critical inflection: Luna v5.7 reportedly shifted selected conversations from scripted-looking interfaces to real
+ model-generated Hermes replies. That is necessary, but not sufficient, for agentic execution.
+
+ • Critical governance choice: LD-MASTER-001 v1.2 distinguishes GPT reasoning, Hermes runtime, ONE DESK
+ system of record, deterministic quantitative research and isolated oversight.
+
+ • Visible bottleneck: the project has many role cards and executive functions, but autonomous task completion,
+ honest tool traces and durable learning loops have not passed independent end-to-end acceptance.
+
+ • Investment proof is separate: paper P&L; arithmetic and meeting intelligence do not demonstrate risk-adjusted
+ alpha, execution realism or trading viability.
+
+
+
+
+      THE DECISION IN ONE SENTENCE
+      Stop expanding the cast of agents until ONE DESK can repeatedly prove a full cycle: independently
+      select a useful question, produce verifiable evidence, survive adversarial review, test a hypothesis
+      without leakage, record honest paper outcomes, and learn from them without degrading or breaching
+      permissions.
+
+
+ Reading guide. This report first reconstructs the release lineage, then evaluates architecture and directives, then prioritizes
+ improvements. The final pages contain exactly one proposed implementation prompt, designated MASTER DIRECTIVE 023.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                  02
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 02 / SCORING README
+
+
+
+ The five-part maturity score
+ Each version has a qualitative score out of 10, derived from five equally weighted criteria (0–2 each). The
+ framework describes system development maturity, not returns, trading profitability, safety certification or model
+ consciousness.
+
+   DIMENSION                    2 POINTS MEANS                                                                COMMON FALSE POSITIVE
+
+   Intelligence                 Source-grounded analysis, reproducible decision support, calibrated           Persuasive text or impressive persona
+                                uncertainty
+
+
+   Autonomy                     Initiates and completes authorized work without recurring manual              A cron schedule or a prewritten
+                                prompts                                                                       conversation
+
+
+   Collaboration                Real delegated work, dissent, handoffs, shared artifacts and resolved         Many agents replying to the same prompt
+                                disagreements
+
+
+   Technology                   Reliable integrated services, data, tests, persistence, security and          Large codebase or passing mocks alone
+                                recoverability
+
+
+   Learning                     Validated improvements from outcomes under controlled experiments             Remembering chat logs or rewriting
+                                                                                                              prompts
+
+
+
+
+ How points are awarded
+
+   POINTS              INTERPRETATION                                         EVIDENCE REQUIRED
+
+   0.0                 Absent / no evidence                                   No feature or no defensible artifact
+
+
+   0.5                 Proposed / experimental                                Design, prototype or isolated trial
+
+
+   1.0                 Partially working                                      Some functions, important acceptance gaps
+
+
+   1.5                 Operational with limitations                           Working pathway plus known unverified edge cases
+
+
+   2.0                 Independently verified                                 Representative acceptance tests and reproducible proof
+
+
+
+
+         SCORING PRECAUTION
+         The scores are a structured analyst interpretation of heterogeneous historical material. They are not
+         measured telemetry or audited benchmark results. A score may remain flat while substantial
+         engineering work occurs; some old and parallel branches cannot be compared directly. v8.1 remains
+         unscored rather than fabricated.
+
+
+ Status vocabulary: VERIFIED = observed repeatable acceptance; REPORTED = documented assertion or test output not
+ independently rerun; PROVISIONAL = partial implementation evidence; PLANNED = directive or design only; UNKNOWN =
+ insufficient source.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                                     03
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 03 / HISTORICAL NARRATIVE
+
+
+
+ Five eras of ONE DESK
+ The product name changed as its intended operating model changed. The important story is not the names, but
+ the transition from displaying trading signals to attempting a continuously operating institution.
+
+
+              NEXUS | Trading prototype
+   01
+              Market signals and terminal views; narrow ambition; manual operation.
+
+
+
+              SOLAR | Research ambition
+   02
+              Multi-asset coverage, specialist research roles, systematic-testing aspirations.
+
+
+
+              LUNA | Platform + agents
+   03
+              Mission Control, persistence, Hermes conversations, committees, paper systems.
+
+
+
+              ONE DESK | Institutional design
+   04
+              Unified interface, research committee, meeting room, operating organization.
+
+
+
+              JARVIS GD | Self-improvement direction
+   05
+              Engineering agent, integrity checks, hypothesis governance, independent Hale intent.
+
+
+
+
+ The most important technical evolution
+
+
+
+
+      DISCOVER               RESEARCH                CHALLENGE                TEST               PAPER               LEARN
+
+     Open questions        Traceable evidence       Independent critiqu   Replayable quant   Risk-gated ledger   Measured revision
+
+
+
+
+                      Independent evaluation + owner-controlled promotion apply across every stage
+
+ Earlier versions emphasized dashboards and the idea of agent expertise. Later versions added persistence, more credible
+ model-generated discussion, source provenance and arithmetic controls. Recent directives move beyond scripted activity toward
+ accountable research work, evaluation and self-improvement. The missing element is a repeatable measured cycle spanning all
+ six stages.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                04
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 04 / COMPLETE RELEASE REGISTER
+
+
+
+ Every documented release stage
+ All 38 entries (37 scored and one unscored) from the agreed 21 November scorecard are reproduced below.
+ Scores show maturity at that point, not independent profitability or verified production readiness. Adjacent
+ entries can be on separate branches.
+
+ Origin and early platform (1 of 5)
+
+  Nexus BTC Trader                                                                                             1.0/10
+
+  BTC/ETH signals, local paper experiments
+  Early runtime errors; no autonomous workflow
+
+
+
+  Nexus Signal Terminal                                                                                        1.5/10
+
+  Expanded signal terminal and market views
+  Historical intermediate phase
+
+
+
+  Solar Trader ★ MILESTONE                                                                                     3.0/10
+
+  Multiasset quant and specialist-agent mission
+  Conceptual breadth exceeded implementation
+
+
+
+  Luna v1.x                                                                                                    3.5/10
+
+  Mission Control and early research pilot
+  Release family
+
+
+
+  Luna v1.9                                                                                                    3.5/10
+
+  Consolidated application snapshot
+  Reconstructed Git snapshot
+
+
+
+  Luna v2.0-2.4                                                                                                4.0/10
+
+  Messenger, group discussions, specialist UI
+  Release family
+
+
+
+  Luna v3.0 ★ MILESTONE                                                                                        4.0/10
+
+  Persisted missions, journals and handoffs
+  Persistence does not prove autonomous execution
+
+
+
+  Luna v4.0-4.2                                                                                                5.0/10
+
+  Historical tests and forecast tracking
+  Outcome superiority not established
+
+
+
+ Release order was reconstructed from available project documents and user discussions; the earliest source-control history was
+ incomplete. A version number is not an independently verified software artifact.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                 05
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 04 / RELEASE REGISTER - CONTINUED
+
+ Hermes bridge and institutional launch (2 of 5)
+
+  Luna v5.0-5.5                                                    5.0/10
+
+  Source-backed research and Hermes mission architecture
+  Integration gates incomplete
+
+
+
+  Luna v5.6                                                        5.0/10
+
+  Hermes repairs
+  Targeted integration repairs
+
+
+
+  Luna v5.7 ★ MILESTONE                                            5.0/10
+
+  Genuine model replies and persistent conversations
+  Owner-observed historically, not current general certification
+
+
+
+  Luna v5.8                                                        5.5/10
+
+  Primary/public data and news adapters
+  Live provider acceptance pending
+
+
+
+  Luna v5.9                                                        5.5/10
+
+  Scheduled-meeting architecture
+  Scheduling concept vs proven autonomous cadence
+
+
+
+  Luna v6.0                                                        6.0/10
+
+  Adversarial investment committee
+  32 live turns not independently accepted
+
+
+
+  Luna v6.1 ★ MILESTONE                                            6.0/10
+
+  Proposal → screen → prioritize → dossier
+  Independent origination unproven
+
+
+
+  Luna v6.2                                                        6.0/10
+
+  CEO direction and fictional paper ledger
+  Fictional trades, not broker orders
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                           06
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 04 / RELEASE REGISTER - CONTINUED
+
+ Committee, audit and terminal (3 of 5)
+
+  Luna v6.3                                         6.0/10
+
+  Hourly meeting room and transcripts
+  Reconstructed Git snapshot
+
+
+
+  Luna v6.4 ★ MILESTONE                             6.0/10
+
+  Bounded proactive agents
+  Sustained autonomy not verified
+
+
+
+  Luna v6.5                                         6.5/10
+
+  Decision audit and provenance
+  End-to-end acceptance pending
+
+
+
+  Luna v6.6                                         6.5/10
+
+  Independent fictional P&L; checks
+  Paper arithmetic tests
+
+
+
+  Luna v6.9                                         6.5/10
+
+  Advanced terminal foundation
+  Reconstructed snapshot
+
+
+
+  Luna v6.9.1                                       6.5/10
+
+  Community reliability improvements
+  Posting acceptance pending
+
+
+
+  Luna v6.9.2                                       6.5/10
+
+  Cross-margin and tracking
+  Simulated margin only
+
+
+
+  Luna v6.10                                        6.0/10
+
+  Telegram/identity development branch
+  Separate lineage; delta not comparable
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment            07
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 04 / RELEASE REGISTER - CONTINUED
+
+ Parallel branch and v7.0 rollout (4 of 5)
+
+  Luna v6.11                                                                                              6.5/10
+
+  Reported Community fix
+  Merge into v7 unverified
+
+
+
+  Luna v7.0 ★ MILESTONE                                                                                   6.5/10
+
+  Institutional committee and forecast provenance
+  Real 32-turn acceptance pending
+
+
+
+  Luna v7.0.1-0.2                                                                                         6.5/10
+
+  Evidence acceptance and recovery
+  Release family
+
+
+
+  Luna v7.0.3                                                                                             6.5/10
+
+  Research-to-paper bridge
+  Fictional order lifecycle
+
+
+
+  Luna v7.0.4                                                                                             6.5/10
+
+  Public market-data validation
+  Provider DNS/live gaps
+
+
+
+  Luna v7.0.5                                                                                             6.5/10
+
+  Intermediate cumulative development
+  Distinct improvements insufficiently evidenced
+
+
+
+  Luna v7.0.6                                                                                             6.5/10
+
+  Cumulative application and acceptance
+  846/851 reported suite
+
+
+
+
+       BRANCH WARNING
+       v6.10 and v6.11 were a parallel identity/Telegram/community path and should not be scored as if they
+       linearly followed v6.9.2. v7.0.5 has an identifiable historical release folder, but its distinct functional
+       delta is not sufficiently documented here.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                    08
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 04 / RELEASE REGISTER - CONTINUED
+
+ ONE DESK and JARVIS development (5 of 5)
+
+  Luna v7.0.7 ★ MILESTONE                                                                              6.5/10
+
+  Trading agents and CEO Command Desk
+  854/859 reported suite; live install unverified
+
+
+
+  ONE DESK v8.0                                                                                        6.5/10
+
+  Institutional UI evolution
+  Version-specific source not reviewed
+
+
+
+  ONE DESK v8.1                                                                                        UNSCORED
+
+  Intermediate development, details unverified
+  No defensible score
+
+
+
+  ONE DESK v8.2.0 Institutional Connect                                                                6.5/10
+
+  Institutional integration and collaboration design
+  UI/sidebar/theme and committee concerns reported
+
+
+
+  JARVIS GD01 ★ MILESTONE                                                                              6.5/10
+
+  Autonomous development architecture
+  Exact code acceptance not independently verified
+
+
+
+  JARVIS GD02                                                                                          6.5/10
+
+  Engineering verification and staging
+  Reported engineering progress
+
+
+
+  JARVIS GD03 ★ MILESTONE                                                                              7.0/10
+
+  Hypothesis evaluation, data integrity, Hale oversight
+  Reported 21/21 targeted; 1139 passing; 5 failures, 1 skip
+
+
+
+
+       CURRENT POINT
+       JARVIS GD03 is provisionally 7.0/10: recent development reports cite 21/21 targeted offline tests, 1,139
+       passing tests, five historical failures and one skip. These claims were not rerun in this report; no
+       authenticated unattended GPT/Hermes research cycle has been accepted end-to-end.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                 09
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 05 / CRITICAL RELEASES
+
+
+
+ Which versions changed the project most
+ A critical release is a change in system capability or governing architecture, not necessarily the largest jump in
+ the qualitative maturity score.
+
+   MILESTONE                       WHAT IT CONTRIBUTED                                     WHY IT MATTERS
+
+   Solar Trader                    Multi-asset, multi-specialist quantitative ambition     Defined the eventual research organization.
+
+
+   Luna v3.0                       Durable missions, journals and cross-step handoffs      Made work products and continuity possible.
+
+
+   Luna v5.7                       Owner-observed Hermes-generated agent                   Separated real inference from purely prewritten
+                                   discussion                                              conversation scaffolding.
+
+
+   Luna v6.1 / v6.4                Research origination and proactive agent patterns       Introduced task initiation, with autonomy still insufficiently
+                                                                                           proven.
+
+
+   Luna v7.0 / 7.0.7               Institutional committee, traceability, trading agents   Expanded workflow breadth and evidence controls.
+
+
+   LD-MASTER-001 v1.2              GPT brain, Hermes runtime, governance and               Clarified what each component is - and what it cannot
+                                   reproducible quant lab                                  claim.
+
+
+   Directive 016 / JARVIS          Bounded autonomous development director                 Shifted the roadmap toward self-directed engineering.
+
+
+   Directive 022 / GD03            Independent investigation, continuous learning and      Shifted the roadmap toward a whole investment lifecycle.
+                                   Hale integrity oversight
+
+
+
+
+ Where the progress curve is misleading
+ The line rises rapidly from Nexus through Luna 6.x and then flattens near 6.5/10. That does not mean later
+ development was pointless. It means new pages, new agents and broader functionality have not yet overcome
+ the hardest requirements: verifiable independent research completion, uninterrupted operation, reliable
+ broker-free paper accounting, causal self-improvement and independent challenge. The GD03 learning score
+ rises only provisionally, based on evaluation infrastructure rather than validated long-term learning.
+
+
+
+      A STRONGER MEASUREMENT
+      For every future version, publish two figures: (1) qualitative development score, and (2) independently
+      verified benchmark pass rate on a frozen task set. Report both test-suite passes and remaining failures.
+      Never compress them into one headline maturity score.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                                     10
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 06 / ARCHITECTURE
+
+
+
+ The institution underneath the interface
+ The best architectural element is the separation of reasoning, execution, evidence, governance and risk. The
+ main architectural danger is representing a collection of interfaces and persona prompts as a functioning
+ autonomous organization.
+
+
+                                                              OWNER & GOVERNANCE
+                                                                Approvals, risk appetite, kill switch
+
+
+
+
+                                                        ONE DESK / MISSION CONTROL
+                                                              Tasks, evidence, ledger, permissions
+
+
+
+
+                    JARVIS                                           HERMES + GPT                                                   QUANT LAB
+                  Engineering loop                                       Research workers                                           Deterministic tests
+
+
+
+
+                                                               PAPER LEDGER & RISK                                                         HALE
+                                                                     No live broker by default                                         Separate audit
+
+
+
+
+   Conceptual target architecture; connected boxes are not proof of deployed integrations.
+
+
+   LAYER                             INTENDED JOB                                                       WHAT MUST BE PROVEN
+
+   ONE DESK                          System of record, task approval, evidence ledger,                  Task lifecycle, provenance, recovery, access controls
+                                     research UX
+
+
+   Hermes + GPT                      Model reasoning, scoped tools, memory and agent tasks              Real provider/request IDs, tool traces, successful task
+                                                                                                        artifacts
+
+
+   JARVIS                            Identify/plan/implement/test bounded improvements                  Unattended fix success, safe rollback, stable regression
+                                                                                                        tests
+
+
+   Quant Strategy Lab                Versioned data, replayable backtests and robustness                No leakage, calibrated costs, walk-forward and
+                                     studies                                                            independent recomputation
+
+
+   Paper ledger / risk               Orders, balances, leverage, fills, liquidation simulation          Deterministic invariants, audit, reconciliation, shock
+                                                                                                        scenarios
+
+
+   Officer Hale                      Independent evaluation of evidence and process                     Separate identity/storage/credentials; cannot silently
+                                                                                                        approve own reviews
+
+
+
+ Important: The diagram is an intended logical architecture, not a claim that the connectors currently function in a single deployed
+ Windows instance. Owner-approved master documentation explicitly treats GPT tool-call compatibility and Hale separation as
+ blocking acceptance gates.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                                                  11
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 07 / DIRECTIVES & GOVERNANCE
+
+
+
+ What the directives actually establish
+ There is no complete, independently recovered copy of all Directive 001–022 texts in the source set available for
+ this PDF. The report therefore identifies the documented master plans and specific directives, while
+ distinguishing approved intent from installed capability.
+
+   SOURCE / DIRECTIVE                INTENDED RESULT                                          ASSESSMENT
+
+   Original Solar Trader plan        Research agents, multiple markets, backtests and         Partially reflected in later software; original target not
+                                     paper workflow                                           verified
+
+
+   LD-MASTER-001 v1.0 / v1.1         Hermes migration, model qualification, governance,       Architecture and gates documented; not a validated
+                                     Strategy Lab                                             rollout
+
+
+   LD-MASTER-001 v1.2 (16 Nov)       GPT as brain; Hermes as candidate runtime;               Authoritative decision; H0–H3 pilot acceptance not
+                                     source-of-truth institution                              proven
+
+
+   Organisational Amendment v1.3     29-seat institutional roster and permission separation   Owner-approved direction; plan explicitly says not
+   (17 Nov)                                                                                   installed
+
+
+   Directive 008                     Time-safe memory / no-memory shadow evaluation           Proposed in review; measured improvement not
+                                                                                              established
+
+
+   Directive 016 - JARVIS            Autonomous development director with bounded             Partially developed; genuine unattended
+                                     engineering autonomy                                     production-grade loop unproven
+
+
+   Directive 022 - ONE DESK          Autonomous investment intelligence,                      Partially reflected in GD03; full operation not verified
+                                     self-improvement, independent Hale oversight
+
+
+
+
+      THE MISSING DIRECTIVE ARCHIVE
+      A true line-by-line accounting of Directives 001–022 requires the original numbered texts and their
+      implementation mapping to source commits, tests and release artifacts. It would be misleading to invent
+      objective titles, completion statuses or release dates for directives not recovered.
+
+
+
+
+ Three governance decisions worth preserving
+ • The Owner retains authority over external communications, paid providers, credentials, infrastructure
+ permissions and any live deployment.
+
+ • Officer Hale must be independent by enforceable OS/process/storage separation, not by a prompt saying he is
+ independent.
+
+ • A strategy’s hypothesis, backtest, paper record and accepted decision are separate state transitions; the model
+ must not promote one to another through narrative.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                                        12
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 08 / EVIDENCE AND LIMITATIONS
+
+
+
+ What is known versus what is only claimed
+ Distinguishing these is central to judging whether ONE DESK is truly agentic. The strongest evidence is a
+ reproducible tool trace, saved source-backed artifact, independent rerun and documented owner acceptance.
+
+   ASSERTION                                 CURRENT EVIDENCE                                                        CONFIDENCE
+
+   Real Hermes conversation was achieved     Owner-reported interactive agent replies and persistent messaging       Historical / reported
+                                             during v5.7 era
+
+
+   Application has substantial engineering   v7.0.7 release notes reported 854/859; GD03 reported 1,139 passing      Reported; not rerun
+   tests                                     and 5 failures / 1 skip
+
+
+   GPT is reliably the worker brain          v1.2 mandates GPT, but provider/model/request ID and Responses tool     Unverified
+                                             compatibility acceptance remain open
+
+
+   Agents autonomously complete              Workflows and task descriptions exist; no representative continuously   Not established
+   investment research                       repeatable accepted research pilot provided
+
+
+   Officer Hale is independently isolated    Architectural and oversight directive specifies isolation; older plan   Not established
+                                             explicitly flags ordinary gateway as insufficient
+
+
+   System improves itself in measurable      JARVIS and GD03 introduce development/evaluation concepts; no           Not established
+   way                                       controlled longitudinal superiority test
+
+
+   Trading desk has a demonstrated edge      Paper ledger and testing infrastructure; no audited, out-of-sample      Not established
+                                             net-of-cost return series provided
+
+
+
+
+ Technical debt and defects that matter
+ • State drift: historical complaints of gold/teal theme cycling and vanishing navigation imply divergent UI state or
+ mixed assets.
+
+ • False completion: meeting-room gibberish and blank community posts may reflect unbound data paths or
+ fabricated agent steps.
+
+ • Runtime uncertainty: a reachable Hermes gateway does not demonstrate upstream GPT tool compatibility or
+ long-running task persistence.
+
+ • Data freshness: market data must report source, fetch time, exchange time, staleness, failed adapters and
+ degradation.
+
+ • Security boundaries: LLM role prompts are not a substitute for deny-by-default server-side authorization or
+ isolation.
+
+
+ All five observations are grounded in owner-reported product symptoms or the architecture review. Their root causes would
+ require direct repository inspection and runtime instrumentation; the report does not pretend they have been fixed.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                            13
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 09 / INDEPENDENT ASSESSMENT
+
+
+
+ The project is promising - but the hard part
+ starts now
+ My assessment is that ONE DESK has genuine software-development potential and a compelling operating
+ model. It is not yet justified to call it an autonomous investment firm or self-learning trading engine. The gap is
+ primarily operational verification, not a shortage of concepts, agent names or dashboard pages.
+
+ What is promising
+ • A defensible division of labor: LLMs generate questions and explanations; deterministic code computes
+ outcomes; a separate risk layer enforces constraints.
+
+ • Growing attention to source provenance, timestamps, auditable states, paper-book accounting and
+ independent review.
+
+ • A persistent organizational model can support long-duration projects if tasks are real records and memory
+ retrieval is scoped.
+
+ • JARVIS provides a coherent route to engineering self-improvement, if its outputs are independently tested and
+ reversible.
+
+ What I would change
+ • Reduce simulation theater. A committee meeting should produce a decision record with citations, opposing
+ cases, tests, explicit unknowns and next assignments - or be marked inconclusive.
+
+ • Make learning falsifiable. Each proposed improvement needs a preregistered baseline, a holdout evaluation, a
+ negative control and an independent rollback decision.
+
+ • Make autonomy observable. Show scheduled tasks started, tool calls actually executed, evidence saved, cost
+ consumed, blocker encountered, and human intervention required.
+
+ • Separate engineering quality from trading quality. Passing Node tests cannot answer whether the investment
+ strategy outperforms an honest benchmark after fees and realistic fills.
+
+ • Prioritize one golden path. A single well-instrumented BTC/ETH research-to-paper process is worth more than
+ thirty agents whose actions are unverifiable.
+
+
+
+      MY BOTTOM LINE
+      The next major advancement should be measured, not announced. If ONE DESK can reliably originate,
+      research, challenge, backtest, paper-execute and audit hypotheses while improving against a frozen
+      benchmark, it will cross a genuine capability threshold. Until then, label it an advanced research
+      platform under development.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                      14
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 10 / ENGINEERING PRIORITIES
+
+
+
+ A ranked improvement program
+ The following sequence targets the smallest set of changes that could materially increase intelligence, reliability
+ and autonomy while keeping the environment paper-only.
+
+   RANK            WORKSTREAM                               DELIVERABLE / ACCEPTANCE
+
+   P0 / 1          Canonical source and release truth       One signed manifest: repo SHA, build hash, test suite baseline, artifacts, install and
+                                                            rollback record.
+
+
+   P0 / 2          GPT + Hermes golden-path pilot           Observed model/tool trace; real source collection; persisted task; forbidden-action denial;
+                                                            failure behavior.
+
+
+   P0 / 3          Evidence and data-integrity contract     Every datum carries provenance, as-of time, TTL, validity checks and stale/unavailable
+                                                            states.
+
+
+   P0 / 4          Immutable research ledger + controlled   Hypothesis ID, methods, reviewer, evidence snapshot, outcome, error taxonomy and
+                   memory                                   retrieval scope.
+
+
+   P1 / 5          Independent evaluation harness           Frozen task bank, agent-vs-baseline comparisons, blind review, negative controls,
+                                                            regressions.
+
+
+   P1 / 6          Quant research laboratory                Leakage-safe backtests, walk-forward, cost/slippage model, ablations and reproducible
+                                                            paper signals.
+
+
+   P1 / 7          Autonomous task engine                   Bounded scheduler, finite budgets, idempotent jobs, retries, human escalation and halt
+                                                            controls.
+
+
+   P1 / 8          JARVIS improvement sandbox               Separate patch branch, automatic tests, scored candidate, approval and rollback on
+                                                            regression.
+
+
+   P1 / 9          Real Hale independence                   Separate credentials, storage/process isolation and adversarial deny-path audit.
+
+
+   P2 / 10         Product UI refinement                    Fix mixed theme/sidebar state; replace verbose slogans with operational evidence and
+                                                            task status.
+
+
+
+
+ Proof-oriented architecture: what to show in the UI
+ A single mission should expose: task owner → reason for selection → hypothesis → sources and timestamps →
+ actual tools and model calls → critique → deterministic test artifacts → paper decision → observed outcome →
+ proposed revision → independently scored acceptance. The design should make an unverified or failed step more
+ visible, not less.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                                    15
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 11 / ACCEPTANCE AND MEASUREMENT
+
+
+
+ A testable roadmap, not another list of
+ features
+ A staged rollout should earn permissions only after passing gates. The following milestones are proposed targets;
+ they do not claim implementation has happened.
+
+   WINDOW                        PRIMARY MILESTONE                                            PASS / FAIL STANDARD
+
+   Phase A (foundation)          Reproducible local install, full test audit, provider/tool   One real traceable end-to-end task; secrets isolated; rollback
+                                 acceptance, canonical ledger                                 tested
+
+
+   Phase B (research)            Independent evidence retrieval and adversarial               At least 20 predefined research tasks; no fabricated actions;
+                                 committee review                                             audit-ready artifacts
+
+
+   Phase C (quant)               Source-frozen backtests, walk-forward, realistic costs       Exact reruns, baseline comparison, costs included, paper ledger
+                                 and paper execution                                          reconciles
+
+
+   Phase D (learning)            JARVIS proposes bounded changes and measures                 Repeatable positive holdout uplift; no safety regressions; clear
+                                 uplift versus controls                                       failure abstentions
+
+
+   Phase E (operation)           Scheduler runs unattended with Hale periodic review          Documented operating reliability, incident response, spend caps,
+                                                                                              owner controls
+
+
+
+
+ Suggested KPI dashboard (do not backfill imaginary values)
+
+   KPI                                     DEFINITION                                                                 TARGET PHILOSOPHY
+
+   Verified mission completion             Evidence-valid artifacts / assigned bounded missions                       Improve against fixed baseline
+
+
+   Tool honesty                            Actions correctly supported by execution trace / all action claims         Aim for 100%
+
+
+   Citation and freshness accuracy         Audited claims with valid provenance and current-as-of label               Measure errors and abstentions
+
+
+   Net-of-cost paper performance           Out-of-sample returns and drawdowns from deterministic fill model          Benchmark; never promise a win rate
+
+
+   Agent uplift                            Quality delta against no-agent and older-version controls                  Positive on locked holdout
+
+
+   Autonomy fraction                       Valid tasks completed without owner intervention / all tasks               Increase only under safe limits
+
+
+   Regression and incident count           Failures escaping test harness and owner-reported breakages                Downward trend
+
+
+   Audit independence                      Hale findings reproduced without access to ordinary research               Demonstrable separation
+                                           private data
+
+
+
+
+      A REAL 8.5/10 WOULD LOOK LIKE
+      Repeated independent research completions, reproducible paper outcomes, audited tool activity,
+      measurable learning gain and reliable supervisor/oversight separation. Better-sounding agents, more
+      meetings or a longer roadmap would not qualify.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                                              16
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ 12 / CONCLUDING JUDGMENT
+
+
+
+ From promising product to testable institution
+ ONE DESK has moved meaningfully beyond a simple chatbot mock-up in architecture and reported engineering.
+ Its demonstrated investment research competence, sustained autonomy and actual self-improvement remain the
+ central unknowns.
+
+ My recommended strategic pivot: replace feature-volume-driven development with evaluation-driven
+ development. Every release should answer five questions: (1) What measurable capability changed? (2) What
+ real traces prove it? (3) Which frozen benchmark improved? (4) What broke or became more expensive? (5) What
+ would justify rollback?
+
+
+
+
+ Source and provenance register
+
+   SOURCE                                                    USE / LIMITATION
+
+   ONE DESK Development Scorecard (21 Nov 2026)              38-stage, 37-scored qualitative maturity series, README and directive tracker. Scores are
+                                                             qualitative and provisional.
+
+
+   Luna Desk Project Review (19 Nov 2026)                    Project chronology through v7.0.7; historical release/test claims, branch and acceptance
+                                                             caveats.
+
+
+   LD-MASTER-001 v1.2 (16 Nov 2026)                          Authoritative owner-approved GPT/Hermes architecture, integration freeze, verification
+                                                             gates and paper-only scope.
+
+
+   LD-MASTER-001 Organisation v1.3 (17 Nov 2026)             29-seat governance; explicitly not installed at issuance; Hale isolation required.
+
+
+   Institutional Intelligence Implementation Plan v1.3 (17   Proposed read-only registry, model traces, provenance, context and acceptance
+   Nov 2026)                                                 milestones; explicitly not installed.
+
+
+   Owner-authored Directive 016 and 022; GD03 progress       Goals and reported status of JARVIS and institution-wide autonomous intelligence; no fresh
+   report (21 Nov)                                           source run here.
+
+
+ Connected source links (historical owner documents): LD-MASTER-001 v1.2:
+ https://docs.google.com/document/d/1-2aPQk4bzFu1xwSFWa4CqV2luJg-nZC5/edit ; organisational v1.3:
+ https://docs.google.com/document/d/12b3TP3Xwkhjo1FzsITIYReMUNDPzhBUX/edit ; implementation plan:
+ https://docs.google.com/document/d/1BY-2nQaojaFTbi9U1mDjTw60bjasjuf2/edit .
+
+
+
+
+      FINAL RECOMMENDATION
+      The single highest-leverage change is an institutional evaluation-and-learning layer that can prove
+      whether autonomous research and bounded self-improvement produce better decisions. The following
+      proposed directive is the complete implementation brief. It is a recommendation, not an executed
+      software change.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                                                       17
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ PROPOSED NEXT MASTER DIRECTIVE | IMPLEMENTATION PROMPT
+
+
+
+ MASTER DIRECTIVE 023
+ THE EVIDENCE-LOCKED LEARNING FLYWHEEL
+ Classification: Foundational autonomous intelligence and continuous improvement infrastructure
+ Priority: Critical, gated and paper-only
+ Project: ONE DESK / JARVIS / Hermes / GPT / Research Committee / Quant Strategy Lab / Officer Hale
+ Authority: Project Owner; no new permissions or trading authority are implied by this directive.
+
+
+
+ EXECUTIVE COMMAND. Transform ONE DESK into a continuously operating, evidence-driven investment research
+ and paper-trading institution by building a measurable closed-loop learning system. Do not simulate autonomy
+ through scripted meetings, fake agent actions, self-congratulating narratives, unreproducible trades or
+ model-generated completion claims. Only real tool traces, source-backed artifacts, deterministic results and
+ independent evaluations count as work completed.
+
+ 1. Establish a canonical evidence and experiment ledger
+ Implement persistent immutable identifiers for research questions, proposals, datasets, source snapshots,
+ agent/tool/model requests, critiques, experiments, paper orders, outcomes and engineering changes. Every
+ record shall carry timestamps, origin, version, artifact hash, current state, permissions, owner and evidence
+ references. Enforce typed transitions: proposed → investigated → challenged → tested → approved-for-paper →
+ observed → evaluated → retained/rejected. Unsupported claims remain unknown, not “completed”.
+
+ 2. Build two independent autonomous queues
+ Investment opportunity queue: authorized agents periodically originate original, falsifiable questions from
+ approved market sources; deduplicate them, assign a value-of-information estimate, prioritize and execute
+ within configured token/tool budgets. Internal improvement queue: JARVIS inspects observed failures, stale data,
+ unproductive debate, weak models, code defects, performance regressions and evaluation gaps, then proposes
+ bounded code or policy changes. Each queue must persist after restart and expose exactly what was done, by
+ whom and with which tool.
+
+ 3. Require adversarial hypothesis evaluation
+ Every investable proposal needs an explicit alternative/null hypothesis, bullish and bearish cases, rationale, data
+ provenance, expiry, disconfirmation conditions and risk constraints. Distinct specialists must contribute different
+ evidence or calculations, not merely different opinions. Axiom/independent reviewers challenge leakage,
+ survivorship, cherry-picking, liquidity, market regime and look-ahead assumptions. No committee vote
+ substitutes for a quantitative or primary-source check.
+
+
+ 4. Create deterministic Strategy Lab acceptance
+ Every candidate strategy must run through immutable time-sliced data; training/validation/test partitioning;
+ walk-forward replay; transaction costs, funding, spreads, slippage and borrow where relevant; stress scenarios;
+ cross-regime sensitivity; capacity limits; multiple-testing correction and negative controls. Compare it with
+ simple baselines and a no-trade baseline. Maintain a strict paper-only account and deterministic reconciliation.
+ Reject strategies with attractive narratives but no robust holdout evidence.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                      18
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ MASTER DIRECTIVE 023 / CONTINUED
+
+ 5. Make “learning” a controlled measurable event
+ Learning is defined as a documented improvement in future-task quality or measured performance, not as
+ appending memories or rewriting role prompts. Before adopting a proposed change, lock the baseline;
+ preregister the hypothesis and target metric; run candidate and control under matched resources; evaluate on
+ unseen holdout missions; record error types, false positives, opportunity cost, model/API cost and robustness;
+ require independent reviewer sign-off. Only promote changes that satisfy predefined improvement and
+ no-regression thresholds. Preserve provenance and rollback capability.
+
+ 6. Give Officer Hale genuinely independent scrutiny
+ Officer Hale independently audits data integrity, freshness, tool-trace authenticity, evidence completeness, costs,
+ backtest leakage, agent reward gaming, permission violations and the validity of JARVIS change claims. Hale
+ must use separate credentials, process/OS identity, storage and access policy; ordinary agents cannot read,
+ change or suppress Hale findings. Hale reports directly to the Owner. Where isolation is not yet implemented,
+ show NOT ISOLATED / NOT ACCEPTED and block any privileged audit functions. Hale may flag a promotion veto
+ but may not silently execute trades or change Owner authority.
+
+ 7. Enforce software-level risk, permissions and budgets
+ Agents must never self-authorize broker access, live trading, paid APIs, external communications, broad shell
+ access, policy changes or secrets retrieval. Use deny-by-default server authorization, scoped credentials, signed
+ approval records, testable kill switches, rate limits, token/cost budgets, concurrency limits, protected datasets
+ and incident logs. No self-modifying production code: JARVIS works in isolated branches/sandboxes, opens
+ reviewable patches, runs deterministic tests and only promotes within explicitly preauthorized low-risk bounds;
+ all material changes need Owner approval.
+
+ 8. Prove one end-to-end reference mission before scale
+ Select one narrowly scoped BTC/ETH research question. Without invented evidence, the system must: originate
+ the task; query live or frozen source data with UTC freshness; run permitted GPT/Hermes tool calls with actual
+ provider/model/request IDs; save a source-backed dossier; produce distinct peer challenges; execute
+ reproducible statistical tests; decide or abstain; create an authorized paper-only observation; record the eventual
+ outcome; and propose a falsifiable update. Restart the system mid-mission to test recovery. Inject stale data,
+ false source claims, failed network calls and unauthorized-action requests; verify fail-closed behavior.
+
+
+ 9. Publish an empirical autonomy scorecard
+ Report both the five-category 10-point maturity rubric and independently measured KPIs: mission completion,
+ source validity, tool honesty, error/abstention calibration, independent review findings, net-of-cost paper
+ performance, improvement versus holdout controls, incident rate, cost per valid artifact and share of tasks
+ completed without Owner intervention. Use “unknown” for any unavailable metric. Do not invent sample sizes,
+ returns, win rates or model/tool evidence. Require every release to declare exactly which benchmark improved
+ and which regressions remain.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                    19
+ONE DESK / INDEPENDENT DEVELOPMENT REVIEW
+
+
+
+
+ MASTER DIRECTIVE 023 / ACCEPTANCE AND DELIVERY
+
+ 10. Execute in gated milestones; preserve the current application
+ • Gate A / Inventory: discover canonical current repository and release, backup data/secrets safely, capture tests
+ and errors, reconcile lineage, identify where GPT/Hermes/Hale are genuinely connected.
+
+ • Gate B / Traces: demonstrate real GPT/Hermes tool calling, permitted source collection, persisted artifact,
+ role/credential denial, timeouts and cost accounting. Block or disclose any unsupported provider pathway.
+
+ • Gate C / Research: deploy the two bounded queues and immutable ledger; successfully complete at least one
+ research mission and pass adversarial freshness/evidence cases.
+
+ • Gate D / Quant + Paper: validate deterministic backtest and paper-ledger invariants, realistic costs, source
+ frozen replay and no leakage; no live orders.
+
+ • Gate E / Learning: conduct a preregistered improvement experiment on a frozen test set and holdout;
+ independent Hale review; reject any change that fails quality/safety criteria.
+
+ • Gate F / Rollout: package one cumulative versioned release with changelog, test results, reproducible runbook,
+ rollback, owner review and explicit known limitations.
+
+ 11. Required delivery artifacts
+ Deliver an architecture map tied to actual source paths; permission matrix; experiment/evidence schema;
+ instrumented trace examples; research-and-quant benchmark specifications; a failure-injection test suite;
+ security/isolation acceptance results; empirical scorecard; operational dashboard; complete cumulative source
+ archive; and a concise audit record of what is working, partially working, blocked or unverified. Do not create
+ another cosmetic interface until the operating gates are satisfied.
+
+
+
+      MANDATORY CLOSING STANDARD
+      Success is not more agents, more fluent speeches or a 10/10 self-awarded score. Success is an
+      auditable, reproducible, controlled increase in the quality of research and paper-trading decisions,
+      achieved with real autonomous work and validated without corrupting the evidence, security boundary
+      or owner control.
+
+
+
+ IMPLEMENTATION INSTRUCTION: Begin with a read-only repository inventory and evidence-gap report. Do not
+ claim that any directive has been implemented until source changes, test logs, real tool/model traces, isolated
+ evaluation and acceptance evidence can be produced. If a required capability or current file is unavailable, state
+ the blocker precisely rather than fabricating an outcome.
+
+
+
+
+21 NOV 2026 • Historical & provisional assessment                                                                     20
+

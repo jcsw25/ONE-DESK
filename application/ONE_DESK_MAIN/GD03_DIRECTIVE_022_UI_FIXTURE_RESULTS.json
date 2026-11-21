@@ -1,0 +1,11 @@
+{
+  "fixtureSource": "actual ONE DESK HTML and new v022.js, with injected mock API data",
+  "result": "PASS_FIXTURE_ONLY",
+  "researchPanel": true,
+  "hypothesesPanel": true,
+  "halePanel": true,
+  "noTradePanel": true,
+  "javaScriptErrors": 0,
+  "actualRunningWindowsBackend": false,
+  "actualHermesCall": false
+}

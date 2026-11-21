@@ -1,0 +1,60 @@
+'use strict';
+/** Directive 018 offline-contract tests: mock responses are explicitly fixtures,
+ * never evidence of an authentic Hermes session or autonomously solved real defect. */
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
+const S=require('../institution/jarvisStrategyV018');
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+function env(){const root=fs.mkdtempSync(path.join(os.tmpdir(),'od-strategic-'));
+ fs.mkdirSync(path.join(root,'nexus','public'),{recursive:true});
+ fs.mkdirSync(path.join(root,'nexus','institution'),{recursive:true});
+ const text='ONE DESK: true autonomy not yet demonstrated. Stage 018 lacks sandbox validation and source-to-research feedback.';
+ fs.writeFileSync(path.join(root,'OD_GENESIS_015_ARCHITECTURE.md'),text);
+ fs.writeFileSync(path.join(root,'nexus/public/one-desk.html'),'<html>Research Committee</html>');
+ let now=Date.parse('2026-11-20T02:00:00Z'),calls=[];
+ const genesis={enabled:false,tasks:[],status(){return {enabled:this.enabled,tasks:this.tasks,osSandbox:false};},propose(a){calls.push(['propose',a]);const t={id:'genesis-real-proposed-task',state:'PROPOSED',...a};this.tasks.push(t);return t;},approve(id,a){calls.push(['approve',id,a]);this.tasks.find(x=>x.id===id).state='QUEUED';}};
+ const model=async(name,prompt,ctx)=>{calls.push(['model',name,ctx]);let response;
+  if(ctx.role==='DISCOVERY')response={chosenIndex:0,selectionRationale:'Fixture preference only',recommendations:Array.from({length:5},(_,i)=>({title:'Recommendation '+i,problem:'An observed architecture defect',sourceRefs:['OD_GENESIS_015_ARCHITECTURE.md'],alternative:'Maintain current',solution:'Implement evidence checks',acceptance:['Fixture evaluation'],risk:'LOW',priority:95-i,expectedBenefit:'Better evaluation',allowedPaths:['nexus/public/one-desk.html']}))};
+  else if(ctx.role==='PROMPT')response={masterPrompt:'Detailed directive. '.repeat(100),acceptanceCriteria:['Source linked records'],preserve:['Original accounts'],implementationScope:['nexus/public/one-desk.html']};
+  else if(ctx.role==='REVIEW')response={decision:'REVISE',findings:[{severity:'MEDIUM',issue:'Missing explicit acceptance',suggestion:'Add independent test'}],revisionNotes:'Requires genuine real tests',revisedPrompt:'Reviewed directive. '.repeat(110)};
+  else response={message:'Unexpected'};
+  return {content:JSON.stringify(response),receiptId:'fixture-receipt-'+calls.length,modelEvidence:{model:'fixture-model-only'}};
+ };
+ const directory=path.join(root,'nexus/data/jarvis-strategy-v018');
+ const make=(adapter=model)=>S.create({root,directory,genesis,model:adapter,now:()=>now,autoTimer:false});
+ return {root,genesis,calls,make,now:v=>now=v,close:()=>fs.rmSync(root,{recursive:true,force:true})};
+}
+test('no model calls or auto coding without explicit standing strategic mandate',async()=>{const e=env();try{const s=e.make();const c=s.initCycle();assert.equal(c.phase,'RESEARCHING');await assert.rejects(()=>s.advance(c.id),/MANDATE_REQUIRED/);assert.equal(e.calls.length,0);s.stop();}finally{e.close();}});
+test('five evidence-grounded recommendations, master prompt, separate model review and durable task',async()=>{const e=env();try{const s=e.make();const c=s.initCycle();assert.equal(s.status().mandateActive,false);s.mandate({enabled:true,approval:'AUTHORISE JARVIS STRATEGIC MODEL CALLS',expiresAt:new Date(Date.parse('2026-11-20T12:00:00Z')).toISOString(),maxCalls:4});
+ let t=await s.advance(c.id);assert.equal(t.recommendations.length,5);assert.equal(t.phase,'MASTER_PROMPT_DRAFTED');assert.equal(t.selected.sourceRefs[0],'OD_GENESIS_015_ARCHITECTURE.md');
+ t=await s.advance(c.id);assert.equal(t.phase,'INDEPENDENT_REVIEW');assert.ok(t.draft.masterPrompt.length>800);
+ t=await s.advance(c.id);assert.equal(t.phase,'AWAITING_APPROVAL');assert.equal(t.review.decision,'REVISE');assert.ok(t.finalPromptHash);assert.equal(t.modelCalls.length,3);
+ assert.throws(()=>s.commission(c.id),/OWNER_APPROVAL/);assert.throws(()=>s.approve(c.id,{approval:'UNAUTHORIZED'}),/OWNER_DIRECTIVE_APPROVAL/);
+ s.approve(c.id,{approval:'APPROVE JARVIS DIRECTIVE '+c.id});t=s.commission(c.id);assert.equal(t.phase,'GENESIS_PROPOSED');
+ assert.equal(e.calls.filter(x=>x[0]==='propose').length,1);const props=e.calls.find(x=>x[0]==='propose')[1];assert.equal(props.origin,'JARVIS_STRATEGY');assert.ok(props.masterPrompt.startsWith('Reviewed directive'));assert.equal(props.tests.length,2);
+ assert.throws(()=>s.queue(c.id),/GENESIS_MANDATE_REQUIRED/);e.genesis.enabled=true;t=s.queue(c.id);assert.equal(t.phase,'DEVELOPMENT_QUEUED');assert.equal(t.genesisState,'QUEUED');
+ assert.equal(s.status().usage.callsUsed,3);s.stop();const second=e.make();assert.equal(second.status().mandateActive,false);assert.equal(second.detail(c.id).phase,'DEVELOPMENT_QUEUED');second.stop();
+ }finally{e.close();}});
+test('model cannot cite missing evidence, invent writable files, or fabricate success',async()=>{const e=env();try{const fake=async()=>({receiptId:'fixture',content:JSON.stringify({chosenIndex:0,recommendations:Array.from({length:5},()=>({title:'Fake',problem:'Fake',solution:'Fake',sourceRefs:['nonexistent.md'],acceptance:['pass'],priority:80,expectedBenefit:'Fake'}))})});const s=e.make(fake);const c=s.initCycle();s.mandate({enabled:true,approval:'AUTHORISE JARVIS STRATEGIC MODEL CALLS',expiresAt:'2026-11-20T10:00:00Z',maxCalls:1});const x=await s.advance(c.id);assert.equal(x.phase,'NEEDS_REVIEW');assert.match(x.blocker,/UNGROUNDED/);assert.equal(x.recommendations.length,0);s.stop();}finally{e.close();}});
+test('unknown paid dispatch is never silently retried on process restart',async()=>{const e=env();try{const s=e.make(async()=>{throw Error('network timeout - provider may have charged')});const c=s.initCycle();s.mandate({enabled:true,approval:'AUTHORISE JARVIS STRATEGIC MODEL CALLS',expiresAt:'2026-11-20T10:00:00Z',maxCalls:3});const t=await s.advance(c.id);assert.equal(t.phase,'NEEDS_REVIEW');assert.equal(s.status().usage.callsUsed,1);s.stop();const next=e.make();assert.equal(next.detail(c.id).phase,'NEEDS_REVIEW');assert.equal(next.status().mandateActive,false);next.stop();}finally{e.close();}});
+test('mandates enforce expiry and call budgets, and can be paused independently of Genesis',async()=>{const e=env();try{const s=e.make();assert.throws(()=>s.mandate({enabled:true,approval:'WRONG',expiresAt:'2026-11-20T10:00:00Z',maxCalls:3}),/EXPLICIT_BOUNDED/);
+ s.mandate({enabled:true,approval:'AUTHORISE JARVIS STRATEGIC MODEL CALLS',expiresAt:'2026-11-20T10:00:00Z',maxCalls:1});const c=s.initCycle();await s.advance(c.id);assert.equal(s.status().mandateActive,false);s.mandate({enabled:false});assert.equal(s.status().mandateActive,false);assert.equal(e.genesis.enabled,false);s.stop();}finally{e.close();}});
+test('no invented code outcome: model-backed chat returns only genuine receipt-backed response',async()=>{const e=env();try{const s=e.make(async()=>({content:'I can recommend a review; no code has been changed.',receiptId:'fixture-chat-receipt'}));s.mandate({enabled:true,approval:'AUTHORISE JARVIS STRATEGIC MODEL CALLS',expiresAt:'2026-11-20T10:00:00Z',maxCalls:2});const response=await s.chat('What should be improved?');assert.match(response.text,/no code/);assert.equal(response.receiptId,'fixture-chat-receipt');assert.equal(s.status().usage.callsUsed,1);s.stop();}finally{e.close();}});
+test('source-only UI preservation and code integration',()=>{const root=path.resolve(__dirname,'../..'),html=fs.readFileSync(path.join(root,'nexus/public/one-desk.html'),'utf8'),server=fs.readFileSync(path.join(root,'nexus/server.js'),'utf8');
+ for(const token of ['href="#agents"','href="#messenger"','researchMeeting','committeeFrame','j018Cycle','j018MasterPrompt','one-desk-jarvis-v018.js'])assert.ok(html.includes(token),token);
+ assert.match(server,/jarvisStrategyV018\.attach/);assert.match(server,/strategy:jarvisStrategyV018Service/);
+ assert.match(fs.readFileSync(path.join(root,'nexus/institution/genesisV900.js'),'utf8'),/masterPrompt:masterPrompt||null/);
+ assert.doesNotMatch(fs.readFileSync(path.join(root,'nexus/institution/jarvisStrategyV018.js'),'utf8'),/placeLiveOrder|broker\.sendOrder|privateKey/);
+});
+
+test('standing owner mandate automatically queues a reviewed LOW-risk frontend task, never executes untrusted code',async()=>{const e=env();try{const s=e.make();const c=s.initCycle();s.mandate({enabled:true,approval:'AUTHORISE JARVIS STRATEGIC MODEL CALLS',expiresAt:'2026-11-20T12:00:00Z',maxCalls:3});
+ for(let i=0;i<3;i++)await s.advance(c.id);e.genesis.enabled=true;
+ assert.equal((await s.tick()).status,'NO_AUTHORISED_AUTONOMOUS_MODEL_WORK');
+ s.engineeringMandate({enabled:true,approval:'AUTHORISE JARVIS LOW RISK CODING',expiresAt:'2026-11-20T12:00:00Z',maxTasks:1});
+ const action=await s.tick();assert.equal(action.status,'LOW_RISK_GENESIS_TASK_QUEUED');assert.equal(s.detail(c.id).phase,'DEVELOPMENT_QUEUED');assert.equal(s.status().engineeringMandate.tasksUsed,1);
+ assert.equal(e.calls.filter(x=>x[0]==='propose').length,1);assert.equal(e.calls.filter(x=>x[0]==='approve').length,1);
+ assert.equal((await s.tick()).status,'NO_AUTHORISED_AUTONOMOUS_MODEL_WORK');s.stop();
+ }finally{e.close();}});
+
+test('standing coding approval expires, never persists active after restart',()=>{const e=env();try{const s=e.make();assert.throws(()=>s.engineeringMandate({enabled:true,approval:'WRONG',expiresAt:'2026-11-20T12:00:00Z',maxTasks:1}),/MANDATE_REQUIRED/);
+ s.engineeringMandate({enabled:true,approval:'AUTHORISE JARVIS LOW RISK CODING',expiresAt:'2026-11-20T12:00:00Z',maxTasks:1});s.stop();const next=e.make();assert.equal(next.status().engineeringMandate.enabled,false);next.stop();}finally{e.close();}});

@@ -1,0 +1,29 @@
+/* ONE DESK PROJECT GENESIS: integrated Evolution Center, consistent dark-teal tokens. */
+.ld8 .od900{margin-top:20px;border-top:1px solid #31515d;padding-top:18px;color:#e8f7f7}
+.ld8 .od900-head,.ld8 .od900-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.ld8 .od900-head h3{color:#e6f8f7;margin:0;font-size:17px}
+.ld8 .od900-badge{background:#133e44;color:#76e7d4;border:1px solid #31766e;font-size:10px;padding:4px 7px;border-radius:7px;vertical-align:middle}
+.ld8 .od900-notice{font-size:12px;color:#a8c3cc;max-width:100ch}
+.ld8 .od900-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.ld8 .od900-overview>div{border:1px solid #305764;background:#112b36;border-radius:9px;padding:12px;min-width:0}
+.ld8 .od900-overview b{display:block;color:#86d8cf;font-size:11px;text-transform:uppercase}
+.ld8 .od900-overview p{overflow-wrap:anywhere;margin:5px 0 0;font-size:12px}
+.ld8 .od900-panels{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:12px}
+.ld8 .od900-panels>div{background:#102631;border:1px solid #294854;border-radius:10px;padding:14px;min-width:0}
+.ld8 .od900-panels h4{margin:0 0 12px;font-size:13px;color:#e7f3f5}
+.ld8 .od900-form{display:grid;gap:10px}
+.ld8 .od900-form label{display:grid;gap:5px;color:#b6d2d5;font-size:11px}
+.ld8 .od900-form input,.ld8 .od900-form textarea,.ld8 .od900-form select{width:100%;background:#0d212d;color:#edf8f8;border:1px solid #45626f;border-radius:7px;padding:9px;font:inherit;font-size:12px}
+.ld8 .od900-form textarea{min-height:95px;resize:vertical}
+.ld8 .od900-form .od900-check{display:flex;align-items:center;gap:9px}.ld8 .od900-check input{width:auto}
+.ld8 .od900 button{color:#bbf7ed;background:#154349;border:1px solid #367d79;border-radius:7px;padding:8px 11px;font-size:11px;cursor:pointer}
+.ld8 .od900 button:hover{background:#1f585d}.ld8 .od900 button:focus-visible{outline:2px solid #63dfca;outline-offset:2px}
+.ld8 .od900-task{border:1px solid #335666;border-radius:8px;padding:11px;margin-bottom:9px;overflow-wrap:anywhere}
+.ld8 .od900-task header{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.ld8 .od900-task small,.ld8 .od900-log small{display:block;color:#a4bfca;font-size:11px;margin-top:4px}
+.ld8 .od900-task p{font-size:11px;margin:7px 0;color:#b5d5dc}
+.ld8 .od900-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ld8 .od900-log{padding:8px 0;border-bottom:1px solid #2d4b56;font-size:12px}
+.ld8 .od900-feedback{margin-top:12px;font-size:12px;color:#b6d9d3}
+.ld8 .od900-feedback[data-error=true]{color:#ffaeb4}
+@media(max-width:1000px){.ld8 .od900-panels{grid-template-columns:1fr}}@media(max-width:670px){.ld8 .od900-overview{grid-template-columns:1fr}}

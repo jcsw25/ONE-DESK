@@ -1,0 +1,6 @@
+/* OD-MINI-017 — all original agent messages use the same authoritative Messenger iframe. */
+.ld8 #view-agents .messenger-frame-shell{min-height:640px}
+.ld8 #view-agents .messenger-frame-shell iframe{min-height:680px;height:calc(100dvh - 190px)}
+.ld8 #view-agents .pagehead .muted{margin:6px 0 0;font-size:12px}
+.ld8 #primaryNav a[href="#agents"] span{font-size:18px;line-height:1}
+@media(max-width:680px){.ld8 #view-agents .messenger-frame-shell iframe{height:80dvh;min-height:650px}}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Stylized fictional portrait of Quinn">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b263b"/><stop offset="1" stop-color="#080d17"/></linearGradient>
+      <radialGradient id="light" cx=".29" cy=".19" r=".8"><stop stop-color="#8ac5a2" stop-opacity=".29"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <linearGradient id="face" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#b88f75"/><stop offset=".52" stop-color="#b88f75"/><stop offset="1" stop-color="#4a2e2a"/></linearGradient>
+      <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#354b68"/><stop offset="1" stop-color="#0c1829"/></linearGradient>
+    </defs>
+    <rect width="256" height="256" rx="24" fill="url(#bg)"/><rect width="256" height="256" fill="url(#light)"/>
+    <circle cx="131" cy="110" r="88" fill="none" stroke="#8ac5a2" stroke-opacity=".21" stroke-width="1"/>
+    <path d="M22 236 L70 179 M193 55 L236 12" stroke="#8ac5a2" stroke-opacity=".24" stroke-width="1"/>
+    <ellipse cx="131" cy="245" rx="112" ry="19" fill="#000" opacity=".32"/>
+    <path d="M113 179 L107 205 Q130 223 151 203 L147 179" fill="#b88f75"/>
+    <path d="M37 255 Q42 213 84 199 L106 187 L130 207 L150 188 L176 198 Q220 209 222 255" fill="url(#jacket)"/><path d="M103 194 L128 226 L153 194 L146 256 L111 256 Z" fill="#d6e0e8"/><path d="M104 195 L127 232 L89 256 L79 204 Z" fill="#354b68" opacity=".9"/><path d="M151 193 L127 232 L167 256 L176 203 Z" fill="#354b68" opacity=".95"/><path d="M128 221 L123 240 L130 256 L137 239 Z" fill="#8ac5a2" opacity=".85"/>
+    <ellipse cx="81" cy="144" rx="12" ry="17" fill="#b88f75"/><ellipse cx="177" cy="144" rx="11" ry="17" fill="#b88f75"/>
+    <path d="M79 124 Q79 71 126 69 Q178 66 181 125 L175 162 Q166 191 129 198 Q92 191 83 160 Z" fill="url(#face)"/>
+    <path d="M85 122 Q93 95 103 91" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="10"/>
+    <path d="M73 122 Q67 66 120 51 Q185 43 184 112 Q171 77 160 76 Q125 82 84 109 Z" fill="#2a2330"/>
+    <path d="M97 129 Q111 123 121 129 M140 129 Q151 123 162 130" stroke="#2a2330" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="110" cy="141" rx="8" ry="4.1" fill="#efe5dd"/><ellipse cx="153" cy="141" rx="8" ry="4.1" fill="#efe5dd"/>
+    <circle cx="111" cy="140.5" r="3.5" fill="#28303b"/><circle cx="153" cy="140.5" r="3.5" fill="#28303b"/>
+    <path d="M132 138 Q130 152 126 160 Q132 163 139 161" fill="none" stroke="#62453c" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M114 168.0 Q131 175.0 145 168.0" stroke="#6a3d42" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+    <path d="M113 175 Q132 182 147 175" stroke="#fff" stroke-opacity=".12" stroke-width="1.6" fill="none"/>
+    
+    <rect x="14" y="14" width="36" height="3" rx="2" fill="#8ac5a2" opacity=".85"/>
+    <text x="17" y="39" fill="#ecf3fc" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" letter-spacing="2">QUINN</text>
+    <circle cx="229" cy="25" r="3" fill="#8ac5a2"/>
+  </svg>

@@ -1,0 +1,16 @@
+LUNA DESK v7.0.6 — UI FOCUS & FUNCTIONALITY / FULL APPLICATION
+
+This is a COMPLETE versioned release; not a patch. Keep your previous v7.0.5 folder as backup.
+
+1. Extract this entire ZIP into a NEW folder.
+2. Run VERIFY_V706_RELEASE.bat. It tests source hashes and focused offline regression tests.
+3. Stop both app servers. Back up your previous LunaDesk_MAIN and all runtime data.
+4. Run IMPORT_V706_HISTORY.bat, inspect the dry run and approve only if correct.
+5. Launch START_LUNADESK_HERMES.bat.
+6. Open http://127.0.0.1:3020/mission-control.html
+7. Main UI has 8 core links. Advanced/legacy workspaces remain under "Advanced & archives".
+8. Validate all primary navigation, core actions, both separate paper account summaries, chart refresh,
+   missing-provider messages, and that failed Create candidate no longer disables the button forever.
+
+No private owner runtime data or credentials are distributed. No live exchange execution.
+Read V706_UI_FOCUS_IMPLEMENTATION_AND_ACCEPTANCE.md for exact changes, known failures and pending Windows checks.

@@ -1,0 +1,21 @@
+ONE DESK v8.5.0 — OD-EVOLUTION-014
+=================================
+Complete cumulative release from verified ONE DESK v8.4.0 source.
+
+1. Keep your old ONE DESK v8.4 folder as a backup.
+2. Extract this archive into a NEW folder (do not overwrite the old installation).
+3. Run VERIFY_V850_RELEASE.bat (manifest, scripts, static audit, tests).
+4. If Git for Windows is installed, run BOOTSTRAP_EVOLUTION_GIT_V850.bat.
+5. With BOTH servers stopped, use IMPORT_V850_HISTORY.bat for optional
+   dry-run and missing-file-only history import. Verify both paper accounts.
+6. Run START_ONE_DESK_V850.bat. Open http://127.0.0.1:3020/one-desk.html
+7. Go to Tools & archives > System & Operations > Evolution Center.
+8. Run tests; create an explicitly bounded development mandate to permit
+   local work. The worker can never auto-deploy into the operating app.
+9. For a concrete zero-model-call code-fix demonstration:
+   node scripts\evolution-isolated-acceptance.js --run-isolated-demo
+
+Full details: OD_EVOLUTION_014_WINDOWS_START_HERE.md
+Developer limitations: real Hermes source patches, actual Windows startup,
+financial live environment and general-purpose self-editing NOT verified.
+Production trading is fictional; no live exchange execution.

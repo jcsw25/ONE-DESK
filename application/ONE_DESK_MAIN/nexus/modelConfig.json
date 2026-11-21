@@ -1,0 +1,1 @@
+{"model":"llama3.2:3b","note":"Compatibility-only default for legacy Ollama routes. Approved institutional AI is GPT via Hermes; no provider fallback is permitted."}

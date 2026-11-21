@@ -1,0 +1,25 @@
+ONE DESK / JARVIS — MINI UPDATE 017, 20 NOVEMBER 2026
+Restored Agent Messenger sidebar shortcut + additive source-backed Hourly Meeting Spotlight.
+
+IMPORTANT: EXPERIMENTAL DEVELOPMENT PREVIEW, NOT A FULLY AUTONOMOUS JARVIS RELEASE.
+
+Installation on Windows:
+1. Close the command windows running the older ONE DESK build. Stop any Windows background task that is running the old Jarvis server.
+2. Extract this COMPLETE ZIP to a new, separate folder. Do not overwrite the existing ONE_DESK_MAIN directory or the existing account-data files.
+3. From the new extracted ONE_DESK_MAIN, run VERIFY_ONE_DESK_MINI_017.bat, then START_ONE_DESK_MINI_017.bat.
+4. You should see SEPARATE shortcuts on the left: Agent Messenger and JARVIS. Agent Messenger reuses the original full Messenger service, not a new chat database.
+5. Open Hourly Meeting Room. The original room/seat animations should be intact. The Research Loop strip shows the actual approved dossier and real meeting phase; speech bubbles can be toggled ON/OFF.
+
+TO PRESERVE PREVIOUS AGENT CHATS AND MEETING HISTORY:
+- Keep the old ONE_DESK_MAIN folder as backup. The new ZIP deliberately contains NO owner-specific history.
+- With BOTH servers stopped, run IMPORT_V900_HISTORY.bat in the NEW folder, enter the FULL PATH of your old ONE_DESK_MAIN, review its dry-run, then approve only if appropriate. This uses missing-file-only import, with credential exclusions. Keep an independent backup first.
+- Do not manually merge live account ledgers or import the same records into running processes.
+
+NOTE ON HOURLY MEETINGS:
+- The user-authorised hourly scheduler and its real Hermes fees, daily caps, and approved dossier requirements are unchanged. A new visual strip is NOT an authorisation to make paid calls.
+- A meeting without an approved research dossier may be skipped. This update does not invent new autonomous research or simulated live speech.
+- If a Hermes message is partially streamed, its speech bubble is labeled LIVE DRAFT / UNVERIFIED. Only completed received model messages are labeled VERIFIED.
+
+Source proof: OD_MINI_017_IMPLEMENTATION_AND_ACCEPTANCE.md
+Test evidence: OD_MINI_017_FOCUSED_TEST_RESULTS.txt and OD_MINI_017_FULL_SUITE_RESULTS.txt
+No real exchange orders are enabled.

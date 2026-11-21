@@ -1,0 +1,21 @@
+LUNA DESK v7.0.5 - COMPLETE CUMULATIVE APPLICATION
+Directive 007: Institutional Execution Integration & Operational Validation
+
+STATUS: IMPLEMENTED + OFFLINE TESTED. LIVE WINDOWS/HERMES/PROVIDER VALIDATION PENDING.
+
+1. Extract this entire ZIP to a NEW folder (leave v7.0.4 untouched).
+2. Read V705_IMPLEMENTATION_AND_ACCEPTANCE.md and V705_WINDOWS_ACCEPTANCE_AND_ROLLBACK.md.
+3. Run VERIFY_V705_RELEASE.bat. Node.js 22+ required.
+4. Back up existing private runtime data. STOP both servers.
+5. Run IMPORT_V705_HISTORY.bat, review dry-run, explicitly approve copy-only migration.
+6. Run START_LUNADESK_HERMES.bat. Internet is needed to install Node dependencies and retrieve public quotes; model calls require explicit Owner spending consent.
+7. New workspace: http://127.0.0.1:3020/institutional-execution-v705.html
+8. Existing Mode A: http://127.0.0.1:3020/trading-terminal-v691.html
+9. Existing Mode B: http://127.0.0.1:3020/derivatives-terminal-v704.html
+10. Run RUN_WINDOWS_V705_ACCEPTANCE.bat for actual live read-only checks (no paid AI).
+
+The two accounts are independent fictional ledgers. Do not add the two starting balances to claim portfolio capital.
+Original v7.0.4 Hermes and paper account state is NOT included in this source ZIP.
+The new bridge requires separate Owner approvals for up to two PAID Hermes calls and for a hypothetical Mode B order.
+No exchange/broker order endpoint, private key, wallet signing or transfer capabilities exist in the new bridge.
+No promise of profit or exchange-equivalent fill/margin behavior is made.

@@ -1,0 +1,121 @@
+/* Luna Desk Stage 4.5 — shared institutional theme, no simulated metrics. */
+:root{color-scheme:dark;--st-bg:#090b11;--st-panel:#121724;--st-soft:#171d2c;--st-edge:#30384e;--st-ink:#eef2fd;--st-sub:#a9b5ca;--st-accent:#8594ff;--st-green:#7ce0b5;--st-warn:#f5c277;--st-red:#ed9ca5}
+body.st-unified{margin:0!important;padding:69px 0 0 218px!important;max-width:none!important;min-height:100vh!important;background:radial-gradient(ellipse 65% 35% at 73% -8%,#1c215088,transparent),var(--st-bg)!important;color:var(--st-ink)!important;font-family:Inter,"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:14px}
+body.st-unified *{box-sizing:border-box}
+body.st-unified a{color:#acbaff;text-decoration:none}
+body.st-unified a:hover{text-decoration:underline;color:#d8dfff}
+body.st-unified :is(button,input,select,textarea){font:inherit}
+body.st-unified :is(button,select,input,textarea){border:1px solid #39435f!important;border-radius:9px!important;background:#121a2b!important;color:var(--st-ink)!important;padding:9px 12px}
+body.st-unified :is(button,[type=submit]){cursor:pointer}
+body.st-unified :is(button,[type=submit]):hover:not(:disabled){background:#202a49!important;border-color:#8490d8!important}
+body.st-unified button:disabled{opacity:.55;cursor:not-allowed}
+body.st-unified :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid #b8bcff!important;outline-offset:3px!important}
+body.st-unified :is(h1,h2,h3,h4){color:var(--st-ink);letter-spacing:-.028em}
+body.st-unified h1{font-size:clamp(1.9rem,3vw,2.65rem);margin:7px 0 12px;line-height:1.1}
+body.st-unified h2{font-size:1.2rem;margin:0 0 12px}
+body.st-unified h3{font-size:1rem}
+body.st-unified p{color:var(--st-sub);line-height:1.65}
+body.st-unified :is(.panel,.decision,section.st-workbench-panel,.st-unified-card){background:linear-gradient(130deg,#151b28,#111620 80%)!important;border:1px solid var(--st-edge)!important;border-radius:14px!important;box-shadow:0 12px 32px #0002!important}
+body.st-unified .st-workbench-panel{padding:23px;min-width:0}
+body.st-unified .st-unified-header{position:fixed;inset:0 0 auto 0;z-index:210;height:69px;padding:0 25px;display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(105deg,#0c101a,#0d101b 72%,#101224);border-bottom:1px solid var(--st-edge)}
+body.st-unified .st-unified-brand{display:flex;align-items:center;gap:10px;white-space:nowrap;color:white;font-size:16px;font-weight:780;letter-spacing:-.035em}
+body.st-unified .st-unified-brand small{display:block;font-size:8px;letter-spacing:.24em;font-weight:730;color:#98a4bd;margin-top:1px}
+body.st-unified .st-unified-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#25284d;border:1px solid #6975c9;color:#dbddff;box-shadow:0 0 14px #7b76eb44;font-size:22px}
+body.st-unified .st-unified-actions{display:flex;align-items:center;gap:9px}
+body.st-unified .st-unified-actions a{font-size:11px;border-radius:8px;border:1px solid #303b55;padding:10px 14px;font-weight:700;color:#c7d0e7;background:#141a27;white-space:nowrap}
+body.st-unified .st-unified-actions a:hover{background:#202642;text-decoration:none}
+body.st-unified .st-unified-actions .st-unified-security{border-color:#454578;color:#c0c7ff}
+body.st-unified .st-unified-state{color:#a7e2c9!important}
+body.st-unified .st-unified-nav{position:fixed;left:0;top:69px;bottom:0;width:218px;z-index:190;display:flex;flex-direction:column;padding:20px 11px 12px;gap:5px;overflow-y:auto;background:linear-gradient(160deg,#0f131e,#0b0f17);border-right:1px solid #262f44}
+body.st-unified .st-unified-nav-label{color:#708198;letter-spacing:.16em;font-size:9px;font-weight:760;padding:0 10px;margin:3px 0 7px;line-height:1.5}
+body.st-unified .st-nav-second{margin-top:20px}
+body.st-unified .st-unified-link{display:flex;align-items:center;gap:12px;border-radius:9px;color:#b1bbd0;padding:10px 12px;font-size:12px;white-space:nowrap;line-height:1.2}
+body.st-unified .st-unified-link:hover{text-decoration:none;background:#1a2034}
+body.st-unified .st-unified-link.is-current{color:#e9eaff!important;background:linear-gradient(105deg,#37305d,#23233f);border:1px solid #6662a2;font-weight:750}
+body.st-unified .st-unified-symbol{font-size:18px;width:20px;text-align:center;color:#9ba6d6}
+body.st-unified .st-unified-foot{margin-top:auto;border:1px solid #2c3650;border-radius:10px;padding:13px 10px;background:#121927;display:flex;flex-direction:column;gap:6px}
+body.st-unified .st-unified-foot strong{font-size:10px;color:#b8a9ff;letter-spacing:.1em}
+body.st-unified .st-unified-foot span{color:#c2cddd;font-size:11px}
+body.st-unified .st-unified-skip{position:fixed;left:8px;top:-80px;z-index:250;padding:10px;background:#222b49}
+body.st-unified .st-unified-skip:focus{top:10px}
+body.st-unified > header.topbar{display:none!important}
+body.st-unified > header:not(.st-unified-header):not(.topbar){max-width:none;min-height:0;margin:0!important;padding:18px clamp(17px,3vw,38px) 8px!important;display:flex;flex-wrap:wrap;gap:10px;background:transparent;border:0}
+body.st-unified > header:not(.st-unified-header) > a{font-size:11px}
+body.st-unified > main,body.st-unified > .layout{max-width:1580px!important;margin:0 auto!important;padding:clamp(20px,2.6vw,36px)!important}
+body.st-unified main{min-width:0}
+body.st-unified table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:12px}
+body.st-unified :is(td,th){padding:12px!important;border-bottom:1px solid #30384e!important;vertical-align:top;overflow-wrap:anywhere}
+body.st-unified th{font-size:10px;text-transform:uppercase;color:#98a9c4;letter-spacing:.07em}
+body.st-unified tr:hover td{background:#1a23335c}
+body.st-unified details{border:1px solid #313b53;border-radius:9px;padding:12px;background:#131b2a}
+body.st-unified summary{cursor:pointer;font-weight:650;color:#cbd5f1}
+body.st-unified pre{overflow-x:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;color:#c8d4eb;font-size:12px}
+body.st-unified label{color:#bdc9e0}
+body.st-unified .st-workbench-hero{margin-bottom:22px;padding-left:20px;border-left:3px solid var(--st-accent)}
+body.st-unified .st-workbench-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9ca8ff;margin:0}
+body.st-unified .st-workbench-hero p{max-width:830px}
+body.st-unified .st-workbench-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.9fr);gap:18px}
+body.st-unified .st-workbench-stack{display:grid;align-content:start;gap:18px;min-width:0}
+body.st-unified .st-workbench-panel{margin:0!important}
+body.st-unified .st-panel-intro{font-size:12px;margin:0 0 18px}
+body.st-unified .st-panel-meta{font-size:11px;color:#8294b2;margin-bottom:14px}
+body.st-unified .st-scroll{max-width:100%;overflow:auto}
+body.st-unified #cards>article,body.st-unified #cards>section,body.st-unified #briefs>section{background:#171f30;border:1px solid #36405a;border-radius:11px;padding:15px;margin:12px 0}
+body.st-unified #cards :is(button,textarea){max-width:100%}
+body.st-unified #cards :is(a,button){overflow-wrap:anywhere}
+body.st-unified #status{font-size:12px;min-height:21px}
+body.st-unified #actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+body.st-unified #actions button{flex:1 1 200px}
+body.st-unified #records>div,body.st-unified #documents>div{border-bottom:1px solid #2e3851;padding:11px 0}
+body.st-unified #records{max-height:560px;overflow:auto}
+body.st-unified #sources{font-variant-numeric:tabular-nums}
+body.st-unified #optional{display:grid;gap:9px}
+body.st-unified #optional p{border-left:3px solid #525d98;padding:8px 11px;background:#171d2c}
+body.st-unified .layout{gap:18px!important}
+body.st-unified .layout > aside,body.st-unified .layout > main{background:linear-gradient(140deg,#151c2b,#111723)!important;border:1px solid #313b53!important;border-radius:14px!important;padding:21px!important}
+body.st-unified .layout > main{max-width:none!important;margin:0!important}
+body.st-unified #messages{background:#0d1320;border:1px solid #303950;border-radius:10px;min-height:340px}
+body.st-unified .message{background:#202941;border:1px solid #3b4664;max-width:90%}
+body.st-unified .message.human{background:#1a3534;border-color:#336457}
+body.st-unified #new-thread{background:#131a29}
+body.st-unified #compose{border-color:#3b4460;margin-top:18px}
+body.st-unified #participants{gap:8px}
+body.st-unified .boardroom{border:1px solid #3b4367;box-shadow:inset 0 0 80px #13113c80;background:radial-gradient(ellipse at center,#1b2440,#0b111b 70%)}
+body.st-unified .board-table{border-color:#526384;background:linear-gradient(130deg,#28374d,#1a273a)}
+body.st-unified .board-seat:focus-visible{outline:2px solid #b6baff}
+body.st-unified .office-wing,body.st-unified .agent-grid .stance{border-color:#3c4760}
+body.st-unified dialog.board-profile{width:min(870px,96vw);max-height:90vh;padding:26px!important;border:1px solid #6972a1!important;border-radius:16px!important;background:#111725!important;color:#edf2fb!important;box-shadow:0 25px 100px #000c;overflow:auto}
+body.st-unified dialog.board-profile::backdrop{background:#03060cdd;backdrop-filter:blur(7px)}
+body.st-unified dialog.board-profile > .st-profile-actions{display:flex;justify-content:flex-end;gap:10px;margin-bottom:14px}
+body.st-unified dialog.board-profile .st-profile-header{padding:15px 0 20px;border-bottom:1px solid #333e58;margin-bottom:16px}
+body.st-unified dialog.board-profile .st-profile-header h2{margin:4px 0;font-size:26px}
+body.st-unified .st-profile-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+body.st-unified .st-profile-tabs button{padding:9px 14px;font-size:12px}
+body.st-unified .st-profile-tabs button[aria-selected=true]{background:#343464!important;border-color:#8481da!important;color:#fff}
+body.st-unified .st-profile-tabpanel{padding:12px 5px;min-height:130px}
+body.st-unified .st-profile-tabpanel[hidden]{display:none!important}
+body.st-unified .st-profile-tabpanel section{padding:13px 15px;margin-bottom:10px;border:1px solid #303a51;border-radius:9px;background:#172032}
+body.st-unified .st-profile-tabpanel h3{margin:0 0 7px;font-size:13px;color:#cdd4ff}
+body.st-unified .st-profile-tabpanel p{margin:0;white-space:pre-line;font-size:12px;overflow-wrap:anywhere}
+body.st-unified .st-profile-tabpanel a{display:block;margin:10px 0}
+body.st-unified .agent-chat-dialog,body.st-unified .office-activity-dialog{background:#131b2b!important;border:1px solid #444e69!important;color:#e8edf9!important}
+body.st-unified .st-workbench-grid .st-wide{grid-column:1/-1}
+@media(max-width:1250px){body.st-unified .st-workbench-grid{grid-template-columns:1fr}}
+@media(max-width:980px){body.st-unified{padding-left:70px!important}body.st-unified .st-unified-nav{width:70px;padding:13px 9px}body.st-unified .st-unified-link{padding:11px;justify-content:center}body.st-unified .st-unified-link-label,body.st-unified .st-unified-nav-label,body.st-unified .st-unified-foot{display:none}body.st-unified .st-unified-symbol{font-size:20px}}
+@media(max-width:680px){body.st-unified{padding-left:0!important;padding-top:108px!important}body.st-unified .st-unified-header{height:65px;padding:0 10px}body.st-unified .st-unified-actions{gap:5px}body.st-unified .st-unified-actions a{font-size:10px;padding:8px}body.st-unified .st-unified-nav{top:65px;bottom:auto;width:100%;height:43px;flex-direction:row;overflow-x:auto;overflow-y:hidden;align-items:center;gap:2px;padding:2px 8px;border-bottom:1px solid #30384e}body.st-unified .st-unified-link{flex-shrink:0;min-width:40px}body.st-unified > main,body.st-unified > .layout{padding:14px!important}body.st-unified .layout{grid-template-columns:1fr!important}body.st-unified .st-workbench-panel{padding:16px!important}body.st-unified .st-unified-security{font-size:0!important}body.st-unified .st-unified-security::before{content:'⬡ Hale';font-size:11px}}
+@media(prefers-reduced-motion:reduce){body.st-unified *,body.st-unified *::after,body.st-unified *::before{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Stage 4.5 completion pass: keep security/status controls readable at phone widths.
+   The header is a two-row navigation system, never overlapped by the sidebar. */
+@media (max-width:680px) {
+ body.st-unified{padding-top:152px!important}
+ body.st-unified .st-unified-header{height:108px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:7px 11px!important}
+ body.st-unified .st-unified-brand{font-size:15px}
+ body.st-unified .st-unified-actions{width:100%;justify-content:flex-start;gap:8px}
+ body.st-unified .st-unified-actions a{padding:7px 9px!important;font-size:10px!important;line-height:1.3}
+ body.st-unified .st-unified-security::before{content:none!important}
+ body.st-unified .st-unified-nav{top:108px!important}
+}
+/* Keyboard-only focus visibility and accessible hit targets across workspaces. */
+body.st-unified :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #afb1ff;outline-offset:3px}
+body.st-unified .st-unified-link{min-height:42px}
+body.st-unified .st-profile-tabs button{min-height:40px}

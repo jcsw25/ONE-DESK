@@ -1,0 +1,107 @@
+/* Luna Desk Council Room v3 — actual transcript, source-anchored agenda, non-blocking playback.
+   This stylesheet intentionally comes after historical desk/solar UI layers. */
+body.st-unified .panel.notes:has(.luna-boardroom-v3),.panel.notes:has(.luna-boardroom-v3){
+  background:radial-gradient(ellipse at top right,#191c32,#0c111b 70%)!important;
+  border:1px solid #303c56!important;box-shadow:0 24px 65px #0004!important;padding:clamp(12px,2vw,26px)!important;
+}
+.meeting-playback-tools{margin:15px 0 8px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 15px;background:#111c2c;border:1px solid #33405a;border-radius:12px}
+#meeting-playback-status{color:#aec6da;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.02em}
+.meeting-playback-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.meeting-playback-controls button,.meeting-playback-controls select{font:600 12px system-ui,sans-serif;border:1px solid #4a5675;background:#202c41;color:#ebf2ff;border-radius:7px;padding:8px 10px;min-height:32px}
+.meeting-playback-controls button:hover,.meeting-playback-controls button:focus-visible{border-color:#a1abf2;background:#303657}
+.meeting-playback-controls label{display:inline-flex;align-items:center;gap:6px;color:#b5c4e0;font:500 12px system-ui}
+.luna-boardroom-v3{height:950px!important;min-height:950px!important;margin:16px 0 12px!important;position:relative!important;border:1px solid #3a4967!important;border-radius:20px!important;background:radial-gradient(ellipse at 50% 48%,#292943 0,#161c32 41%,#0d121f 80%)!important;box-shadow:inset 0 0 120px #0b0e1c,0 24px 50px #0008!important;overflow:hidden!important;isolation:isolate}
+.luna-boardroom-v3:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#4b518722 1px,transparent 1px),linear-gradient(0deg,#4b518722 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#0009,transparent 60%);opacity:.34}
+.luna-boardroom-v3:after{content:"";position:absolute;pointer-events:none;inset:10px;border:1px solid #6572a433;border-radius:14px}
+body.st-unified .luna-boardroom-v3 .board-table,.luna-boardroom-v3 .board-table{position:absolute!important;top:237px!important;bottom:160px!important;left:104px!important;right:104px!important;height:auto!important;max-height:none!important;min-width:0!important;background:linear-gradient(150deg,#21273b,#171f32 55%,#192839)!important;border:2px solid #596b8c!important;border-radius:84px!important;box-shadow:0 28px 35px #000c,0 0 0 6px #0b1425,0 0 0 8px #40486699,inset 0 0 55px #0a1429!important;padding:27px 36px!important;display:flex!important;flex-direction:column!important;gap:10px!important;justify-content:flex-start!important;z-index:1}
+.luna-table-head,.luna-table-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a6bed0;font:600 10px/1.4 system-ui;text-transform:uppercase;letter-spacing:.16em;min-width:0}
+.luna-table-mark{color:#7e96b4;font-size:9px;letter-spacing:.08em;white-space:nowrap}
+.luna-boardroom-v3 #meeting-topic{color:#f3f5ff!important;font:700 clamp(16px,1.8vw,21px)/1.24 system-ui;margin:3px 0 8px!important;letter-spacing:-.02em;max-height:60px;overflow:auto}
+.luna-table-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.35fr);gap:16px;min-height:0;flex:1;text-align:left}
+.luna-board-agenda,.luna-conversation-focus{min-width:0;min-height:0;padding:14px;border:1px solid #48547288;background:#101829a8;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.luna-board-agenda h4{color:#ced8ec;margin:0 0 9px;letter-spacing:.12em;font:700 11px system-ui;display:flex;justify-content:space-between}
+.luna-board-agenda h4 small{font-size:9px;color:#719d9d}
+.luna-boardroom-v3 .table-agenda{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:5px!important;overflow-y:auto!important;min-height:0;max-height:none!important;flex:1!important;margin:0!important;text-align:left}
+.luna-boardroom-v3 .table-agenda-item{border:1px solid #3c4561!important;background:#172239!important;border-radius:9px!important;padding:9px!important;display:grid!important;grid-template-columns:18px minmax(0,1fr);gap:3px 8px;align-items:start;text-align:left;color:#bac6df;cursor:pointer;align-self:stretch}
+.luna-boardroom-v3 .table-agenda-item em{grid-row:1/3;font-style:normal;font-weight:700;color:#8294b8}
+.luna-boardroom-v3 .table-agenda-item strong{font:700 11px/1.35 system-ui;color:#d9e4f4}
+.luna-boardroom-v3 .table-agenda-item small{font:400 10px/1.35 system-ui;color:#91a6c6;max-height:2.7em;overflow:hidden;margin:0;grid-column:2;overflow-wrap:anywhere}
+.luna-boardroom-v3 .table-agenda-item.active{border-color:#79d6c6!important;background:linear-gradient(120deg,#173e43,#172c42)!important;box-shadow:inset 3px 0 0 #78e4c6}
+.luna-boardroom-v3 .table-agenda-item.active strong{color:#c0ffeb}.luna-boardroom-v3 .table-agenda-item.completed em{color:#66c4a8}
+.luna-speaking-label{font:750 10px/1.4 system-ui;letter-spacing:.14em;color:#92a9c8;margin-bottom:8px}
+.luna-boardroom-v3 .speech-bubble{background:linear-gradient(140deg,#1d3047,#1b2338)!important;border:1px solid #5e7795!important;border-radius:14px!important;box-shadow:inset 0 0 25px #05152699,0 15px 22px #03081265!important;max-height:none!important;min-height:120px!important;flex:1!important;overflow-y:auto!important;padding:16px!important;overflow-wrap:anywhere}
+.luna-boardroom-v3 .speech-bubble strong{color:#96ead7!important;font:700 13px system-ui!important}
+.luna-boardroom-v3 .speech-bubble p{color:#e1e9fa!important;font:400 clamp(12px,1.2vw,14px)/1.62 system-ui!important;white-space:pre-line;margin:9px 0 0!important}
+.luna-agenda-anchor{margin-top:9px;padding:10px 12px;border-left:3px solid #78c9c0;background:#193041;border-radius:7px}
+.luna-agenda-anchor span{font:700 9px system-ui;letter-spacing:.16em;color:#8ad0c7}
+.luna-agenda-anchor p{margin:5px 0 0;color:#c9e5e8;font:500 11px/1.4 system-ui;overflow-wrap:anywhere}
+.luna-table-foot{margin-top:auto;border-top:1px solid #53637c66;padding-top:10px;font-size:9px;letter-spacing:.1em;color:#92cdbf}
+/* Seat nameplates: chairman above the table, executive leaders on the sides, research team aligned below. */
+.luna-boardroom-v3 .board-seat{position:absolute!important;z-index:4!important;border:1px solid #3a4b63!important;background:linear-gradient(155deg,#1a283a,#0e1524)!important;border-radius:12px!important;box-shadow:0 8px 20px #0009!important;padding:8px 3px 6px!important;display:flex;align-items:center;flex-direction:column;gap:2px;left:calc(6.5% + var(--seat)*14.8%)!important;width:11.5%!important;min-width:0!important;transition:border-color .28s,transform .28s,box-shadow .28s}
+.luna-boardroom-v3 .board-seat.north{top:118px!important;bottom:auto!important}
+.luna-boardroom-v3 .board-seat.south{bottom:23px!important;top:auto!important}
+.luna-boardroom-v3 .board-seat.west{left:5px!important;right:auto!important;top:450px!important;width:94px!important}
+.luna-boardroom-v3 .board-seat.east{left:auto!important;right:5px!important;top:450px!important;width:94px!important}
+.luna-boardroom-v3 .board-seat.chairman-seat{top:12px!important;left:calc(50% - 72px)!important;right:auto!important;bottom:auto!important;width:144px!important;border-color:#a3a0c8!important;background:linear-gradient(150deg,#343454,#141b31)!important;box-shadow:0 8px 33px #3f4d9470!important}
+.luna-boardroom-v3 .board-seat img{display:block!important;opacity:1!important;width:58px!important;height:60px!important;object-fit:cover!important;border:1px solid #6d789a!important;box-shadow:0 2px 16px #0005!important;border-radius:9px!important}
+.luna-boardroom-v3 .board-seat.chairman-seat img{width:62px!important;height:64px!important;border-color:#b2b7e7!important}
+.luna-boardroom-v3 .board-seat strong{color:#f1f5ff!important;font:700 12px/1.25 system-ui}
+.luna-boardroom-v3 .board-seat small{display:block!important;max-width:100%;color:#a1b0c7!important;font:500 9px/1.25 system-ui!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.luna-boardroom-v3 .seat-presence{font:500 9px/1.2 system-ui;color:#7ea69f!important;max-height:14px;overflow:hidden}
+.luna-boardroom-v3 .board-seat.speaking{border-color:#91efd0!important;box-shadow:0 0 0 1px #6de6bf,0 0 35px #27c49a66!important;transform:translateY(-4px)}
+.luna-boardroom-v3 .board-seat.speaking strong{color:#9cfbdf!important}
+.luna-boardroom-v3 .board-seat.listening:not(.speaking){border-color:#8db5ff!important}
+.boardroom-arrival .luna-boardroom-v3 .board-seat:not(.chairman-seat){animation:luna-seat-reveal 1.7s ease both;animation-delay:calc(var(--seat)*130ms)}
+.boardroom-arrival .luna-boardroom-v3 .chairman-seat{animation:luna-seat-reveal 2s ease both}
+@keyframes luna-seat-reveal{0%{opacity:.2;transform:translateY(9px);filter:grayscale(1)}70%{opacity:1;filter:grayscale(0)}100%{opacity:1;transform:none}}
+.luna-boardroom-v3 .board-seat:focus-visible{outline:3px solid #a6eddd;outline-offset:3px}
+/* No novelty motorbikes or 60-second road trips. The office remains a distinct visual metaphor. */
+.office-commuter,.office-motorbike{display:none!important}
+[data-office-mode=arriving] .office-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+[data-office-mode=arriving] .office-cubicle{height:125px!important}
+[data-office-mode=arriving] .office-work{display:block!important}
+[data-office-mode=arriving] .office-cubicle>.office-character{visibility:visible!important;transform:none!important}
+[data-office-mode=office] .luna-boardroom-v3 .board-seat img,[data-office-mode=arriving] .luna-boardroom-v3 .board-seat img{opacity:1!important}
+[data-office-mode=office] .luna-boardroom-v3{opacity:1!important}
+@media(max-width:900px){
+ .luna-boardroom-v3{height:1060px!important;min-height:1060px!important}
+ body.st-unified .luna-boardroom-v3 .board-table,.luna-boardroom-v3 .board-table{top:215px!important;bottom:125px!important;left:65px!important;right:65px!important;padding:20px 22px!important;border-radius:52px!important}
+ .luna-boardroom-v3 .board-seat{width:12.8%!important;left:calc(4.1% + var(--seat)*15.6%)!important}
+ .luna-boardroom-v3 .board-seat.west{left:2px!important;width:62px!important;top:470px!important}
+ .luna-boardroom-v3 .board-seat.east{right:2px!important;width:62px!important;top:470px!important}
+ .luna-boardroom-v3 .board-seat img{width:43px!important;height:45px!important}
+ .luna-boardroom-v3 .board-seat strong{font-size:10px}
+ .luna-boardroom-v3 .board-seat small{font-size:8px!important}
+ .luna-boardroom-v3 .board-seat.north{top:117px!important}
+ .luna-boardroom-v3 .board-seat.south{bottom:12px!important}
+ .luna-table-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,.8fr) minmax(0,1.25fr)}
+ .luna-board-agenda,.luna-conversation-focus{padding:10px}
+ .luna-table-head,.luna-table-foot{font-size:9px}
+}
+@media(max-width:560px){
+ .luna-boardroom-v3{height:1010px!important;min-height:1010px!important;margin:10px 0!important}
+ body.st-unified .luna-boardroom-v3 .board-table,.luna-boardroom-v3 .board-table{top:214px!important;bottom:116px!important;left:40px!important;right:40px!important;padding:14px 9px!important;border-radius:36px!important}
+ .luna-boardroom-v3 .board-seat{width:15%!important;left:calc(2% + var(--seat)*16%)!important;padding:5px 1px!important}
+ .luna-boardroom-v3 .board-seat img{width:30px!important;height:33px!important;border-radius:6px!important}
+ .luna-boardroom-v3 .board-seat strong{font-size:8px!important}
+ .luna-boardroom-v3 .board-seat small{display:none!important}
+ .luna-boardroom-v3 .seat-presence{font-size:7px!important}
+ .luna-boardroom-v3 .board-seat.north{top:130px!important}
+ .luna-boardroom-v3 .board-seat.south{bottom:12px!important}
+ .luna-boardroom-v3 .board-seat.west,.luna-boardroom-v3 .board-seat.east{top:455px!important;width:39px!important}
+ .luna-boardroom-v3 .board-seat.chairman-seat{left:calc(50% - 54px)!important;width:108px!important;top:8px!important}
+ .luna-boardroom-v3 .board-seat.chairman-seat img{width:44px!important;height:48px!important}
+ .luna-table-mark{display:none}
+ .luna-table-grid{gap:8px;grid-template-rows:minmax(0,.88fr) minmax(0,1.1fr)}
+ .luna-board-agenda,.luna-conversation-focus{padding:8px;border-radius:10px}
+ .luna-boardroom-v3 .table-agenda-item{padding:6px!important;gap:2px 4px;grid-template-columns:10px 1fr}
+ .luna-boardroom-v3 .table-agenda-item strong{font-size:9px}
+ .luna-boardroom-v3 .table-agenda-item small{font-size:9px}
+ .luna-boardroom-v3 .speech-bubble{padding:10px!important;min-height:110px!important}
+ .luna-boardroom-v3 .speech-bubble p{font-size:11px!important;line-height:1.45!important}
+ .luna-boardroom-v3 #meeting-topic{font-size:14px;line-height:1.25}
+ .luna-agenda-anchor{padding:7px 9px}
+ .meeting-playback-tools{padding:9px;gap:8px}
+ .meeting-playback-controls button{font-size:11px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.boardroom-arrival .luna-boardroom-v3 .board-seat,.luna-boardroom-v3 .board-seat{animation:none!important;transition:none!important}}

@@ -1,0 +1,2 @@
+PASS: required application files, JS syntax, integration routes and GPT-only legacy policy gate.
+NOT TESTED: real Windows startup, Hermes model calls, third-party charts, private data migration or broker integration. Trading OFF.

@@ -1,0 +1,47 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const str={type:'string',minLength:1,maxLength:1400},list={type:'array',items:str,minItems:1,maxItems:6};
+const proposal={type:'object',properties:{action:{enum:require('./recommendations').actions},horizonDays:{type:'integer',minimum:3,maximum:28},confidence:{type:'number',minimum:0,maximum:100},confidenceReason:str,thesis:str,risks:list,changesMind:str,evidenceIds:{type:'array',items:{type:'string'},minItems:1,maxItems:8},unverifiedClaims:{type:'array',items:str,maxItems:10},probabilityUpPct:{type:'number',minimum:0,maximum:100}},required:['action','horizonDays','confidence','confidenceReason','thesis','risks','changesMind','evidenceIds','unverifiedClaims'],additionalProperties:false};
+function create({directory=path.join(__dirname,'data','investments'),pipeline,guard=null,exclusive=async fn=>({ran:true,value:await fn()}),canWork=()=>false,model='qwen2.5:7b',request=fetch,now=Date.now}={}){
+ fs.mkdirSync(directory,{recursive:true});const graphsFile=path.join(directory,'graphs.json'),workerFile=path.join(directory,'worker.json');let graphs=fs.existsSync(graphsFile)?JSON.parse(fs.readFileSync(graphsFile,'utf8')):{},worker=fs.existsSync(workerFile)?JSON.parse(fs.readFileSync(workerFile,'utf8')):{attempts:[],nextAt:0},busy=false,lastError=null;
+ const cards=require('./recommendations').create({directory,graph:asset=>graphs[asset],guard,now});
+ function refresh(){const records=pipeline.lookup({});const assets=[...new Set(['TSLA',...records.filter(r=>r.kind==='facts').map(r=>r.asset)])];for(const asset of assets){const record=records.find(r=>r.kind==='facts'&&r.asset===asset);let rawFacts=null;try{if(record?.id&&record.status==='available')rawFacts=JSON.parse(pipeline.raw(record.id).raw);if(asset==='TSLA'&&rawFacts&&Number(rawFacts.cik)!==1318605)throw Error('TSLA issuer CIK mismatch');graphs[asset]=require('./assetGraph').build({asset,record,rawFacts,records,now:now(),guard});}catch(e){graphs[asset]=require('./assetGraph').build({asset,records,now:now(),guard});graphs[asset].error=e.message;}}require('./persistJSON').write(graphsFile,graphs);cards.invalidateExpiredReadiness();cards.observeMatured();return graphs;}
+ async function ask(agent,stage,schema,input){guard?.permission(agent,'infer');let error;
+  for(let attempt=0;attempt<2;attempt++){const entry={id:crypto.randomUUID(),at:now(),agent,stage,attempt:attempt+1,model};worker.attempts.push(entry);require('./persistJSON').write(workerFile,worker);
+   try{guard?.append('inference',agent,'shared',{stage:'recommendation_'+stage,attempt:attempt+1,model,recipients:require('./boardProfiles').map(p=>p.name)});
+    const response=await request('http://127.0.0.1:11434/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(90000),body:JSON.stringify({model,stream:false,format:schema,messages:[{role:'system',content:require('./honestyRules').block()+`You are ${agent}. Stage: ${stage}. Work only this investment case, over 3–28 days. Use supplied numeric metric IDs for key evidence. Your thesis and risk interpretation are opinions, not established causal facts. Do not invent events, relations, prices or sources. Keep missing data unknown. Respond directly to the supplied challenge when present. No order can be placed. For a draft choose buy/hold/sell/avoid/watch; watch is valid when evidence is thin. Confidence is subjective, not calibrated accuracy. Optionally provide probabilityUpPct ONLY if you can explicitly support a directional 3–28 day forecast; do not convert confidence into probability. Separate any unsupported factual claims in unverifiedClaims; they block readiness. For review set resolved false if unanswered concerns remain. Return only the requested JSON.`},{role:'user',content:JSON.stringify({input,...(error?{repair:error}:{})})}],options:{temperature:0,num_ctx:8192,num_predict:1600}})});
+    if(!response.ok)throw Error('Ollama HTTP '+response.status);const raw=(await response.json()).message?.content;entry.raw=raw;const output=JSON.parse(raw);require('./caseWorkflow').validateShape(output,schema);entry.status='returned';entry.output=output;require('./persistJSON').write(workerFile,worker);return output;
+   }catch(e){error=e.message;entry.status='unavailable';entry.error=error;require('./persistJSON').write(workerFile,worker);}
+  }throw Error(stage+' unavailable after one repair: '+error);
+ }
+ async function tick(){if(busy||!canWork()||now()<worker.nextAt)return;busy=true;try{const execution=await exclusive(async()=>{
+   refresh();cards.invalidateExpiredReadiness();cards.reopenOnEvidence();const graph=graphs.TSLA,metrics=Object.values(graph.metrics).filter(m=>m.status==='sourced');if(!metrics.length){worker.nextAt=now()+300000;return;}
+   const open=cards.snapshot().find(c=>['Draft','Under debate'].includes(c.status));
+   if(!open){if(cards.snapshot().some(c=>c.asset==='TSLA'&&now()-c.createdAt<86400000)){worker.nextAt=now()+300000;return;}
+    const evidence=metrics.filter(m=>!m.name.endsWith('Previous')&&!m.name.endsWith('ChangePct')).map(({id,name,value,unit,asOf,start,source,sourceId})=>({id,name,value,unit,asOf,start,source,sourceId}));const output=await ask('Elon','draft',proposal,{asset:'TSLA',evidence,unknown:Object.values(graph.metrics).filter(m=>m.status==='unknown').map(m=>({name:m.name,reason:m.reason})),news:graph.news.slice(0,4),relationshipStatus:graph.relationships.status});if(output.evidenceIds.some(id=>!metrics.some(m=>m.id===id)))throw Error('Draft references a metric not supplied');cards.draft('Elon','TSLA',output);
+   }else if(!open.challenge){const output=await ask('Dalio','challenge',{type:'object',properties:{text:str,requiresMoreResearch:{type:'boolean'}},required:['text','requiresMoreResearch'],additionalProperties:false},{card:open,evidence:open.keyEvidence});cards.challenge(open.id,'Dalio',output);guard?.message({sender:'Dalio',to:open.author,text:output.text});}
+   else if(!open.answer){const output=await ask(open.author,'answer',{type:'object',properties:{text:str,revision:proposal},required:['text','revision'],additionalProperties:false},{card:open,challenge:open.challenge,evidence:metrics.map(({id,name,value,unit,asOf})=>({id,name,value,unit,asOf}))});cards.answer(open.id,open.author,output);guard?.message({sender:open.author,to:open.challenge.agent,text:output.text});}
+   else if(!open.challenge.review){const output=await ask(open.challenge.agent,'review',{type:'object',properties:{resolved:{type:'boolean'},reason:str},required:['resolved','reason'],additionalProperties:false},{card:open,answer:open.answer});cards.review(open.id,open.challenge.agent,output);}
+   // A reviewer rejection moves the case to Research required until materially new
+   // evidence appears; it does not generate another approval attempt or trade.
+   worker.nextAt=now()+60000;lastError=null;
+  },'Elon');if(!execution.ran)worker.nextAt=now()+10000;
+ }catch(e){lastError=e.message;worker.nextAt=now()+300000;}finally{busy=false;worker.lastError=lastError;require('./persistJSON').write(workerFile,worker);}}
+ const snapshot=()=>({graphs,cards:cards.snapshot(),performance:cards.performance(),discussion:cards.discussion(),worker:{busy,nextAt:worker.nextAt,lastError:worker.lastError||lastError,recentAttempts:worker.attempts.slice(-8).map(({raw,output,...entry})=>entry)},trading:'OFF',paperExecution:'OFF'});
+ return {refresh,tick,snapshot,cards,graph:asset=>graphs[asset]||null};
+}
+function ownerToken(req){
+ const header=req?.headers?.authorization;
+ const match=typeof header==='string'?/^Bearer ([^\s]+)$/.exec(header):null;
+ return match?match[1]:null;
+}
+let active;function attach(app,meetings,pipeline){const guard=require('./governance').current();active=create({pipeline,guard,exclusive:meetings.forumExclusive,canWork:()=>{const s=meetings.state();return s.agents.connected&&!s.agents.busy&&!s.agents.interactivePending&&!(require('./privateChat').activeCount?.()||0);},model:pipeline.config().briefModel||meetings.state().agents.model});
+ active.refresh();pipeline.subscribe(()=>{try{active.refresh();void active.tick();}catch(e){guard.append('workbench_error','System','owner',{error:e.message});}});
+ app.use('/api/investments',(req,res,next)=>{res.setHeader('Cache-Control','no-store');if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||!['localhost','127.0.0.1','[::1]'].includes(req.hostname))return res.sendStatus(403);next();});
+ app.get('/api/investments',(_req,res)=>res.json(active.snapshot()));
+ app.get('/api/investments/assets/:asset',(req,res)=>{const graph=active.graph(req.params.asset);graph?res.json(graph):res.sendStatus(404);});
+ app.post('/api/governance/recommendations/:id/decision',(req,res)=>{const token=ownerToken(req);if(!token)return res.status(401).json({error:'Owner Bearer token required'});try{res.json(active.cards.decide(req.params.id,token,req.body?.decision,req.body?.reason));}catch(e){res.status(/authentication/.test(e.message)?401:400).json({error:e.message});}});
+ app.post('/api/governance/recommendations/:id/outcome',(req,res)=>{const token=ownerToken(req);if(!token)return res.status(401).json({error:'Owner Bearer token required'});try{res.json(active.cards.outcome(req.params.id,token,req.body));}catch(e){res.status(/authentication/.test(e.message)?401:400).json({error:e.message});}});
+ return active;
+}
+module.exports={create,attach,current:()=>active,ownerToken};

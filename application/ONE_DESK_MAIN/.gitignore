@@ -1,0 +1,19 @@
+# Private / mutable runtime data: never commit, upload or merge automatically.
+**/.owner/
+**/data/
+**/node_modules/
+**/.env
+**/credentials.json
+**/api_keys*
+**/*secret*
+**/*token*
+UPDATE_INBOX/
+UPDATE_BACKUPS/
+*.log
+*.tmp
+*.bak
+
+.local/
+
+# Local operational reports; never embed private acceptance logs in the release.
+logs/

@@ -1,0 +1,26 @@
+/* Step 6B read-only research records; matches Mission Control's dark visual system. */
+.st-handoffs{margin:0 0 15px;padding:20px;scroll-margin-top:20px}
+.st-handoffs-disclaimer{font-size:12px;line-height:1.55;color:#c3cadd;margin:0 0 16px;padding:12px 14px;background:#1a2230;border-left:3px solid #aa94f0;border-radius:6px}
+.st-handoffs-details{margin:13px 0}.st-handoffs-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.st-handoffs-fact{border:1px solid #323b56;background:#101726;border-radius:9px;padding:11px;min-width:0}
+.st-handoffs-fact small{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#9aa8c5;margin-bottom:5px}
+.st-handoffs-fact strong{display:block;font-size:11px;color:#e4e5f5;overflow-wrap:anywhere;line-height:1.4}
+.st-handoffs-topic{font-size:12px;line-height:1.6;color:#d9def2;margin:14px 0 8px}
+.st-handoffs-verdict{font-size:12px;color:#bcaaff;font-weight:700;line-height:1.5;margin:7px 0}
+.st-handoffs-footnote{font-size:10px;color:#98a8c2;line-height:1.55;margin:4px 0 17px}
+.st-handoffs-stages{display:grid;gap:10px}
+.st-handoff-stage{border:1px solid #313952;border-radius:10px;background:#101725;min-width:0;overflow:hidden}
+.st-handoff-stage[open]{border-color:#6b6096}
+.st-handoff-summary{display:flex;align-items:center;gap:12px;padding:15px;cursor:pointer;list-style:none;outline-offset:-3px}
+.st-handoff-summary::-webkit-details-marker{display:none}.st-handoff-summary:focus-visible{outline:2px solid #bcaaff}
+.st-handoff-summary:after{content:'+';color:#ac9aff;margin-left:auto;font-size:19px}.st-handoff-stage[open] .st-handoff-summary:after{content:'−'}
+.st-handoff-number{font-size:10px;display:grid;place-items:center;min-width:32px;height:32px;background:#292345;color:#c8b8ff;border-radius:8px}
+.st-handoff-name{font-size:13px;font-weight:720;color:#ecedff}.st-handoff-time{margin-left:auto;color:#9aa8c0;font-size:10px;white-space:nowrap}
+.st-handoff-content{border-top:1px solid #2d3650;padding:17px}
+.st-handoff-trace{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st-handoff-trace-item{min-width:0}.st-handoff-trace-item small{display:block;color:#a6b3d0;font-size:9px;letter-spacing:.04em;margin-bottom:5px}
+.st-handoff-trace-item code{font-size:10px;color:#d2c5fc;overflow-wrap:anywhere}
+.st-handoff-evidence{font-size:10px;color:#9ca9c0;line-height:1.5;margin:13px 0}
+.st-handoff-text{border:1px solid #343b51;background:#0b101b;border-radius:8px;color:#dce2f2;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:650px;overflow-y:auto;padding:18px;margin:0}
+@media(max-width:850px){.st-handoffs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.st-handoff-trace{grid-template-columns:repeat(2,minmax(0,1fr))}.st-handoff-summary{flex-wrap:wrap}.st-handoff-time{margin-left:0}}
+@media(max-width:510px){.st-handoffs-meta{grid-template-columns:1fr}.st-handoffs{padding:14px}.st-handoff-time{width:100%}}

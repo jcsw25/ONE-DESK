@@ -1,0 +1,10 @@
+ONE DESK 8.4.0 — UNIFIED RESEARCH INTERFACE
+
+1. Keep your previous release and back up private data.
+2. Run VERIFY_V840_RELEASE.bat.
+3. Run IMPORT_V840_HISTORY.bat (dry run then consent) with both servers stopped.
+4. Run START_ONE_DESK_V840.bat, open http://127.0.0.1:3020/one-desk.html.
+5. Run RUN_WINDOWS_V840_ACCEPTANCE.bat in another terminal.
+6. Follow V840_WINDOWS_ACCEPTANCE.md for genuine Hermes and interface checks.
+
+No actual Windows/Hermes verification was done in the isolated build environment.

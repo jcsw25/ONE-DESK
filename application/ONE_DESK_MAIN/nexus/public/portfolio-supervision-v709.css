@@ -1,0 +1,33 @@
+/* Local Trading Desk 7.0.9; deliberately one embedded panel, not a duplicate dashboard. */
+.supervisor{margin:20px 0;border:1px solid #2a384b;background:#111b29;border-radius:17px;overflow:hidden;color:#dce5f0}
+.supervisor-header{padding:21px 23px;border-bottom:1px solid #283447;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.supervisor-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8aa4c3}
+.supervisor-header h2{margin:5px 0;color:#eef5fe;font-size:20px}
+.supervisor-header p{margin:5px 0 0;font-size:12px;color:#aabed0;max-width:700px;line-height:1.6}
+.supervisor-tag{border:1px solid #3d5269;border-radius:50px;padding:7px 11px;font:600 10px sans-serif;color:#a8c9ed;letter-spacing:.08em}
+.supervisor-main{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(280px,1.2fr);gap:0}
+.supervisor-left,.supervisor-right{padding:20px 23px;min-width:0}
+.supervisor-left{border-right:1px solid #283447}
+.supervisor h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#c7d9ef;margin:0 0 12px}
+.supervisor label{display:block;font-size:11px;color:#afc2d9;margin:10px 0 5px}
+.supervisor select,.supervisor input,.supervisor textarea{font-size:13px;display:block;box-sizing:border-box;width:100%;border:1px solid #33435b;background:#0a121e;border-radius:9px;padding:10px;color:#eff6ff;outline-offset:2px;min-height:42px}
+.supervisor input[type=checkbox]{display:inline;width:16px;height:16px;min-height:0;margin:0;vertical-align:middle;accent-color:#53a5f7}
+.supervisor label.inline-check{display:flex;gap:9px;align-items:flex-start;line-height:1.5;margin:13px 0}
+.supervisor .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.supervisor .control-row{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.supervisor button{background:#192b40;border:1px solid #3d5470;color:#d9e9fa;font-size:12px;font-weight:600;cursor:pointer;padding:10px 13px;border-radius:9px;min-height:41px}
+.supervisor button.primary{background:#1f5393;border-color:#2b67aa;color:#fff}
+.supervisor button.warn{background:#39252b;border-color:#74454b;color:#f7d5d4}
+.supervisor button:disabled{opacity:.45;cursor:not-allowed}
+.supervisor .hint{font-size:11px;line-height:1.65;color:#9db0c6}
+.supervisor .review-card{margin:10px 0;border:1px solid #384c66;border-radius:12px;padding:13px 15px;background:#142235}
+.supervisor .review-card strong{color:#f1f6fc}
+.supervisor .review-card .status{font-size:10px;color:#91bbef;text-transform:uppercase;letter-spacing:.09em}
+.supervisor pre{background:#091521;border:1px solid #30445c;border-radius:10px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;font-size:11px;color:#bbd7e6}
+.supervisor .feedback{border-radius:9px;background:#132638;padding:12px;color:#a4d5ef;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;min-height:28px}
+.supervisor .feedback.error{color:#f5b6b6;background:#2a1d26}
+.supervisor .mini{color:#9eafc3;font-size:10px;line-height:1.5}
+.supervisor details{border-top:1px solid #304057;padding-top:12px;margin-top:15px}
+.supervisor summary{font-size:12px;color:#b5d6f2;cursor:pointer}
+@media(max-width:900px){.supervisor-main{grid-template-columns:1fr}.supervisor-left{border-right:0;border-bottom:1px solid #283447}}
+@media(max-width:440px){.supervisor .cols{grid-template-columns:1fr}.supervisor-left,.supervisor-right,.supervisor-header{padding:15px}}

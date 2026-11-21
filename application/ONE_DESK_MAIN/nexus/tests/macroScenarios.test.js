@@ -1,0 +1,4 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),{analyse}=require('../macroScenarios');
+test('basis points, duration and portfolio contribution use consistent units',()=>{const r=analyse({duration:5,bondWeight:.4});assert.deepEqual(r.scenarios.map(s=>s.bondPriceChangePct),[-5,-10,-15]);assert.deepEqual(r.scenarios.map(s=>s.portfolioBondContributionPct),[-2,-4,-6]);assert.equal(r.observedMarketData,false);});
+test('missing holdings remain blocked and invalid assumptions cannot fabricate returns',()=>{assert.match(analyse().status,/blocked/);assert.equal(analyse().scenarios[0].bondPriceChangePct,null);assert.throws(()=>analyse({duration:5}),/together/);assert.throws(()=>analyse({duration:NaN,bondWeight:1}),/together/);assert.throws(()=>analyse({duration:5,bondWeight:1.2}),/together/);});

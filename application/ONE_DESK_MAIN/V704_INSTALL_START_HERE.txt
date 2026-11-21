@@ -1,0 +1,17 @@
+LUNA DESK v7.0.4 — START HERE
+==============================
+1) Keep the old v7.0.3 folder. Back up old nexus/data privately.
+2) Run VERIFY_V704_RELEASE.bat (no model calls, no trading).
+3) Stop both apps; run IMPORT_V704_HISTORY.bat (copy-only, preview first).
+4) Start START_LUNADESK_HERMES.bat.
+5) Open http://127.0.0.1:3020/derivatives-terminal-v704.html
+6) Run RUN_WINDOWS_V704_ACCEPTANCE.bat for public-provider and ledger preflight.
+7) Keep paper mode OFF until source/readiness and existing account balances are verified.
+
+MODE A: Original Coinbase spot-referenced paper account /trading-terminal-v691.html
+MODE B: New, INDEPENDENT Hyperliquid-referenced paper account /derivatives-terminal-v704.html
+
+Both are FICTIONAL. Mode B's fresh $100,000 is NOT the old wallet and not an additional real asset.
+No actual private keys, exchange trading, Hermes paid calls, or trading are enabled by installation.
+
+See V704_BASELINE_MARKET_EXECUTION_AUDIT.md and V704_DIRECTIVE_006_IMPLEMENTATION_AND_ACCEPTANCE.md.

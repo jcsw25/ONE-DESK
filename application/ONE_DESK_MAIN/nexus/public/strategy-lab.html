@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0e13"><title>ONE DESK / Strategy Laboratory</title><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/strategy-lab.css"><script src="/strategy-lab.js" defer></script><link rel="stylesheet" href="/luna-design-v24.css?v=24">
+<link rel="stylesheet" href="/one-desk-embedded-v840.css?v=851"><script>if(new URLSearchParams(location.search).get("embed")==="one-desk")document.documentElement.classList.add("od840-embed");</script></head><body data-luna-ui="v24"><div class="app-shell"><aside class="sidebar" aria-label="Main navigation">
+  <a href="/mission-control.html" class="identity"><span class="identity-mark"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 2 34 18 18 34 2 18 18 2Z" stroke="currentColor" stroke-width="1.8"/><path d="m18 10 8 8-8 8-8-8 8-8Z" fill="currentColor" opacity=".65"/><path d="M18 2v8M34 18h-8M18 34v-8M2 18h8" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="identity-text">LUNA <b>DESK</b><small>INSTITUTIONAL OPERATING SYSTEM</small></span></a>
+  <div class="workspace-switch"><span class="ws-avatar">LD</span><span><strong>ONE DESK</strong><small>Private research workspace</small></span><span class="ws-arrow">⌄</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="menu" aria-label="Workspace">
+    <a class="nav-item" href="/mission-control.html"><span class="nav-icon">◫</span>Overview<span class="nav-flag">LIVE</span></a>
+    <a class="nav-item" href="/community.html"><span class="nav-icon">◈</span>Community</a>
+    <a class="nav-item" href="/community.html#chat"><span class="nav-icon">◉</span>Team room<span class="nav-count" id="navChatCount">—</span></a>
+    <a class="nav-item" href="/community.html#people"><span class="nav-icon">♙</span>People & profiles</a>
+  <a class="nav-item" href="/operations-v3.html"><span class="nav-icon">⌘</span>Institutional Operations</a></nav>
+  <div class="nav-label">RESEARCH DESK</div>
+  <nav class="menu" aria-label="Research">
+    <a class="nav-item" href="/research-ops.html"><span class="nav-icon">⌁</span>Research operations</a>
+    <a class="nav-item" href="/research-handoffs-preview.html"><span class="nav-icon">⇄</span>Research handoffs</a>
+    <a class="nav-item" href="/quant-terminal.html"><span class="nav-icon">◈</span>Trading Desk</a>
+    <a class="nav-item active" href="/strategy-lab.html"><span class="nav-icon">◇</span>Strategy Laboratory</a><a class="nav-item" href="/knowledge.html"><span class="nav-icon">⌕</span>Knowledge hub</a>
+    <a class="nav-item" href="/investments.html"><span class="nav-icon">▥</span>Investment workbench</a>
+    <a class="nav-item" href="/pipeline.html"><span class="nav-icon">◱</span>Data pipeline</a>
+  </nav>
+  <div class="nav-label">ADMINISTRATION</div>
+  <nav class="menu" aria-label="Administration">
+    <a class="nav-item" href="/requests.html"><span class="nav-icon">⧉</span>Requests & approvals</a>
+    <a class="nav-item" href="/mission-control-classic.html"><span class="nav-icon">↗</span>Classic workspace</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="sandbox-label"><span class="small-dot green"></span>Research-only environment</div><div class="sandbox-note">Trading <strong>disabled</strong> <span>·</span> v1.7 Studio</div><div class="avatar-row"><span class="owner-avatar">O</span><div><strong>Workspace owner</strong><small>Local desktop access</small></div><span class="owner-arrow">⌘</span></div></div>
+</aside><div class="main-column"><header class="topbar"><div class="crumbs">Research desk <span>/</span> <strong>Strategy Laboratory</strong></div><div class="top-actions"><a class="desk-top-button" href="/quant-terminal.html">◈ TRADING DESK ↗</a><span class="readonly-tag"><span class="small-dot green"></span> EXPERIMENTS ONLY</span><a class="icon-button" href="/mission-control.html" aria-label="Return to Mission Control">⌂</a></div></header>
+<main class="main-area">
+ <div class="page-heading lab-heading"><div><div class="eyebrow"><span class="line-glow"></span> REPRODUCIBLE RESEARCH <span class="eyebrow-sep">/</span> LAB-001</div><h1>The strategy<br><em>laboratory.</em></h1><p>Take an investment hypothesis out of the conversation and put it to a controlled test.</p></div><div class="heading-buttons"><a class="btn subtle" href="/research-handoffs-preview.html">⇄ Research handoffs</a><a class="btn subtle" href="/mission-control.html">↖ Back to overview</a></div></div>
+ <div class="lab-safety"><strong><span>◈</span> DATA & EXECUTION BOUNDARY</strong><p>Local deterministic baseline. No brokerage keys, live orders, parameter optimization, or claims of predictive advantage. Uploaded prices remain in this local application and are included in the exported experiment record.</p><span class="lab-off">TRADING OFF</span></div>
+ <div class="lab-grid">
+ <section class="card lab-setup"><div class="section-header"><div><div class="eyebrow muted">01 / DATA INPUT</div><h2>Choose a price series</h2></div><span class="lab-icon">◱</span></div><div class="lab-content">
+ <p class="lab-help">Bring your own historical closing prices (CSV with <code>date,close</code>). Dates must be strictly increasing. 120–1,500 observations.</p>
+ <label class="upload-box" for="csvFile"><span class="upload-icon">⇧</span><strong>Import historical CSV</strong><span>Click to browse · .csv only · files stay on this device</span><input type="file" id="csvFile" accept=".csv,text/csv"></label>
+ <div class="dataset-status" id="datasetStatus"><span class="dataset-dot"></span> No real dataset loaded</div>
+ <div class="divider-label">OR</div><button class="btn subtle wide" id="syntheticButton">✧ Load clearly labelled synthetic sample</button>
+ <div class="lab-notice">Synthetic samples test the software only. Their apparent returns cannot support an investment conclusion.</div>
+ </div></section>
+ <section class="card lab-setup"><div class="section-header"><div><div class="eyebrow muted">02 / EXPERIMENT DESIGN</div><h2>Set the methodology</h2></div><span class="lab-icon">⌁</span></div><div class="lab-content"><p class="lab-help">Long-or-flat moving average crossover, chronological 70/30 holdout, lookahead-safe signal timing and an inverted-position negative control.</p>
+ <div class="field-grid"><label>Short average <span>Observations</span><input id="shortWindow" type="number" min="3" max="40" step="1" value="10"></label><label>Long average <span>Observations</span><input id="longWindow" type="number" min="20" max="100" step="1" value="40"></label><label>Turnover cost <span>Basis points</span><input id="feeBps" type="number" min="0" max="100" step="1" value="10"></label><div class="fixed-field"><strong>70 / 30</strong><small>Chronological training / held-out evaluation</small></div></div>
+ <button class="btn primary wide" id="runExperiment">▶ Run reproducible experiment</button>
+ <p class="lab-note" id="runMessage">Nothing has been calculated yet.</p></div></section>
+ </div>
+ <section id="results" class="card lab-results hidden"><div class="section-header"><div><div class="eyebrow muted">03 / INDEPENDENT EVALUATION</div><h2 id="resultHeading">Held-out evaluation</h2></div><span class="result-source" id="sourceTag">USER PROVIDED</span></div>
+ <div class="result-summary"><div><span>OBSERVATIONS</span><strong id="resultRows">—</strong></div><div><span>HELD-OUT START</span><strong id="resultSplit">—</strong></div><div><span>LAST OBSERVATION</span><strong id="resultLast">—</strong></div><div><span>INPUT SHA-256</span><strong class="fingerprint" id="resultHash">—</strong></div></div>
+ <div class="result-cards" id="resultCards"></div>
+ <div class="chart-head"><div><h3>Cumulative return · held-out period</h3><small>Net of modelled trading costs for the crossover and inverted controls</small></div><div class="chart-legend"><span><i class="gold"></i> Crossover</span><span><i class="blue"></i> Buy & hold</span><span><i class="muted"></i> Inverted</span></div></div>
+ <div id="experimentChart" class="chart"></div>
+ <div class="result-foot"><p id="researchCaveat">Model assumptions are limited; no strategy is validated for live execution.</p><button id="exportReport" class="btn subtle">⇩ Export complete JSON artifact</button></div>
+ </section>
+ <section class="card lab-journal"><div class="section-header"><div><div class="eyebrow muted">04 / AUDIT TRAIL</div><h2>Experiment journal</h2></div><button class="refresh" id="refreshHistory">↻ Refresh</button></div><p class="lab-help inside">Each unique run is stored locally with input series, methodology, test-period returns and a deterministic SHA-256 fingerprint. No automatic deletion or overwritten records.</p><div id="historyList" class="journal-list"><div class="skeleton">Loading experiment journal…</div></div></section>
+ <footer class="bottomline"><span>◈ ONE DESK <b>LAB</b> · v1.7</span><span>Proof before conviction</span><span>Local only · No real trading</span></footer>
+</main></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div></body></html>

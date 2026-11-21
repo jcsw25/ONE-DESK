@@ -1,0 +1,92 @@
+/* Luna Desk — cohesive platform UI for all original workspaces.
+   Only paints/layouts existing source-backed features; does not fabricate activity. */
+:root{color-scheme:dark;--ld-violet:#ac8aff;--ld-surface:#121624;--ld-line:#333a56;--ld-text:#eff0ff;--ld-muted:#a4b0cb}
+body.st-unified{background:radial-gradient(ellipse 60% 28% at 54% -10%,#2d23577d,transparent),#070910!important;color:var(--ld-text)!important;font-size:13px!important;padding:62px 0 0 220px!important}
+body.st-unified:before{content:'';position:fixed;z-index:-1;pointer-events:none;top:60px;left:220px;right:0;height:250px;background:radial-gradient(ellipse 50% 65% at 55% 0,#4c316322,transparent);opacity:1}
+body.st-unified .st-unified-header{height:62px!important;background:linear-gradient(110deg,#090b14,#111126 60%,#0b0d17)!important;border-bottom:1px solid #454063!important;box-shadow:0 12px 35px #0009!important;padding:0 26px!important;overflow:hidden}
+body.st-unified .st-unified-header:before{content:'';position:absolute;width:460px;height:190px;left:48%;top:-150px;border-radius:50%;border:1px solid #8e71ff55;box-shadow:0 0 50px #825dff40;pointer-events:none;transform:rotate(-7deg)}
+body.st-unified .st-unified-header:after{content:'';position:absolute;bottom:0;height:1px;width:45%;left:34%;background:linear-gradient(90deg,transparent,#9472ff,transparent);box-shadow:0 0 18px #9e69ff}
+body.st-unified .st-unified-brand{position:relative;z-index:1;font-size:20px!important;letter-spacing:-.065em;color:#f2f0ff!important}
+body.st-unified .st-unified-mark{width:37px;height:37px;background:radial-gradient(circle at top,#493485,#221d44);border-color:#8975ee;color:#e4d4ff;box-shadow:0 0 20px #8d6bff44}
+body.st-unified .st-unified-brand small{color:#aaaac3!important;font-size:8px!important;letter-spacing:.27em}
+body.st-unified .st-unified-actions{position:relative;z-index:1}
+body.st-unified .st-unified-actions a{font-size:10px!important;border-radius:8px!important;background:#131725!important;color:#bdc8de!important;border:1px solid #373c57!important;padding:8px 12px!important;line-height:1.3}
+body.st-unified .st-unified-actions .st-unified-state{color:#9ce7c0!important}
+body.st-unified .st-unified-actions .st-unified-security{border-color:#514b7e!important;color:#d5d0ff!important}
+body.st-unified .st-unified-nav{top:62px!important;width:220px!important;padding:29px 14px 17px!important;background:linear-gradient(152deg,#0d101a,#090c14 80%)!important;border-right:1px solid #2d3247!important;gap:5px!important}
+body.st-unified .st-unified-nav-label{font-size:9px!important;color:#a4aac4!important;letter-spacing:.17em;padding:0 12px!important;margin:0 0 9px!important}
+body.st-unified .st-unified-link{font-size:12px!important;min-height:43px!important;gap:12px!important;border-radius:9px!important;padding:11px 13px!important;color:#adb9d0!important}
+body.st-unified .st-unified-symbol{width:21px!important;font-size:18px!important;color:#aaa1d9!important}
+body.st-unified .st-unified-link.is-current{background:linear-gradient(105deg,#372c60,#201b3d)!important;border:1px solid #7964c1!important;box-shadow:0 0 18px #6e4acc26;color:#fff!important}
+body.st-unified .st-unified-link:hover{background:#231d36!important;text-decoration:none!important;color:#fff!important}
+body.st-unified .st-unified-foot{background:#111625!important;border-color:#303750!important;padding:14px 12px!important}
+body.st-unified .st-unified-foot strong{color:#ba9eff!important}
+body.st-unified > main,body.st-unified > .layout{max-width:1760px!important;padding:25px clamp(18px,2.2vw,34px)!important}
+body.st-unified > header.topbar,body.st-unified > header:not(.st-unified-header){display:none!important}
+body.st-unified :is(.panel,.decision,section.st-workbench-panel,.st-unified-card){border-radius:12px!important;border:1px solid #323a54!important;background:linear-gradient(135deg,#161b2a,#101520 84%)!important;box-shadow:0 12px 35px #0003!important}
+body.st-unified :is(h1,h2,h3){color:#f2f0ff!important;letter-spacing:-.038em}
+body.st-unified h1{font-size:clamp(32px,3.1vw,45px)!important;letter-spacing:-.062em!important;line-height:1.1!important;text-shadow:0 0 26px #9e7fff2b}
+body.st-unified h2{font-size:19px!important;line-height:1.3!important}
+body.st-unified :is(.eyebrow,.st-workbench-kicker){color:#b59cff!important;font-size:10px!important;font-weight:780!important;letter-spacing:.16em!important}
+body.st-unified p{color:#aeb9d0!important;line-height:1.6}
+body.st-unified label{color:#c8d3e7!important}
+body.st-unified a{color:#b9a8ff!important}
+body.st-unified a:hover{color:#e2d9ff!important}
+body.st-unified :is(input,textarea,select){background:#0d1422!important;border:1px solid #38445f!important;color:#eef0ff!important}
+body.st-unified :is(button,[type=submit]){background:#221c3a!important;border-color:#55517d!important;color:#dcd7ff!important;font-weight:700}
+body.st-unified :is(button,[type=submit]):hover:not(:disabled){background:#342752!important;border-color:#a28bff!important}
+body.st-unified :is(td,th){border-bottom-color:#333a51!important}
+body.st-unified th{color:#adabd0!important}
+body.st-unified .st-workbench-hero{background:linear-gradient(105deg,#201b3b 0,#151928 45%,#0f1420 100%);border:1px solid #383657;border-radius:13px;border-left:3px solid #a17cff;padding:25px 28px!important;margin:0 0 18px!important;position:relative;overflow:hidden}
+body.st-unified .st-workbench-hero:after{content:'';position:absolute;right:-80px;top:-240px;width:440px;height:440px;border-radius:50%;border:1px solid #8f69e83d;box-shadow:inset 0 0 100px #8872fd18;pointer-events:none}
+body.st-unified .st-workbench-hero h1{margin:9px 0!important}
+body.st-unified .st-workbench-hero p{max-width:820px;font-size:12px}
+body.st-unified .st-workbench-grid{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr)!important;gap:15px!important}
+body.st-unified .st-workbench-stack{gap:15px!important}
+body.st-unified .st-workbench-panel{padding:21px!important}
+body.st-unified .st-workbench-panel h2{padding-bottom:12px;border-bottom:1px solid #33344e;margin-bottom:13px!important}
+body.st-unified #cards>article,body.st-unified #cards>section{background:linear-gradient(115deg,#26203e,#151a2c 80%)!important;border:1px solid #595287!important;border-radius:11px!important;padding:18px!important}
+body.st-unified #cards>article:nth-child(even){background:linear-gradient(115deg,#1c2133,#131724)!important;border-color:#38415c!important}
+body.st-unified #performance{padding:10px;background:#101525;border-radius:9px}
+body.st-unified .intro{background:linear-gradient(109deg,#1e1b35,#141b29 56%,#111523);border:1px solid #363957;border-left:3px solid #8d75e0;border-radius:12px;padding:25px!important;margin:0 0 16px!important;display:flex;align-items:center;justify-content:space-between;gap:15px}
+body.st-unified .intro h1{margin:6px 0!important}
+body.st-unified .intro p{margin-top:5px}
+body.st-unified .desk-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,.85fr);gap:15px!important;align-items:start}
+body.st-unified .workspace{min-width:0;display:grid;gap:15px}
+body.st-unified .desk-layout>aside{display:grid;gap:14px}
+body.st-unified #chart{min-height:340px!important;background:#0d1220;border-radius:10px;overflow:hidden}
+body.st-unified #chart iframe{width:100%;height:390px;min-height:340px;border:0}
+body.st-unified .desk-layout :is(.panel,.decision){padding:19px!important}
+body.st-unified .desk-layout h2{margin-top:0!important}
+body.st-unified .desk-layout .agent-grid .stance{border-color:#443e61!important;background:#151827!important;border-radius:12px!important}
+body.st-unified .desk-layout .agent-grid .agent{background:#1c2031!important;border:1px solid #373c5c!important;border-radius:8px!important}
+body.st-unified .activity{border-color:#30374a!important}
+body.st-unified .st-overhaul-hero{max-width:1700px;margin:0 auto;padding:26px 34px 0}
+body.st-unified .st-overhaul-hero>div{background:linear-gradient(110deg,#241c3d,#141824 70%);border:1px solid #453a6a;border-left:3px solid #9b82ff;border-radius:13px;padding:20px 25px;position:relative;overflow:hidden}
+body.st-unified .st-overhaul-hero>div:after{content:'';position:absolute;right:-95px;top:-160px;width:350px;height:350px;border:1px solid #8165da33;border-radius:50%}
+body.st-unified .st-overhaul-hero .st-overhaul-kicker{font-size:10px!important;color:#b9a2ff!important;letter-spacing:.17em;font-weight:780;margin:0!important}
+body.st-unified .st-overhaul-hero h1{font-size:34px!important;margin:5px 0!important}
+body.st-unified .st-overhaul-hero p{font-size:12px;margin:0!important}
+body.st-unified .st-overhaul-connect{display:inline-block;margin-top:10px;color:#9ceac0;font-size:10px;letter-spacing:.04em}
+body.st-unified .st-overhaul-connect:empty{display:none}
+body.st-unified > .layout{padding-top:15px!important;gap:15px!important;display:grid;grid-template-columns:minmax(250px,.6fr) minmax(0,1.7fr);max-width:1700px!important}
+body.st-unified .layout>aside{background:linear-gradient(#181e2d,#121827)!important;border:1px solid #333b55!important;border-radius:13px!important;padding:20px!important;min-width:0}
+body.st-unified .layout>main{background:linear-gradient(#171c2b,#101623)!important;border:1px solid #353c57!important;border-radius:13px!important;padding:20px!important;min-width:0}
+body.st-unified .layout>main h2{margin-top:0!important}
+body.st-unified #messages{height:400px!important;background:#0c121f!important;border:1px solid #363851!important;border-radius:11px!important}
+body.st-unified .message{border-radius:11px!important;border-color:#454565!important;background:#211c35!important;margin-bottom:10px!important}
+body.st-unified .message.human{background:#1b3031!important;border-color:#396a5a!important}
+body.st-unified .notice{max-width:1632px;margin:14px auto 0;padding:0 34px;font-size:11px;color:#aab8d0!important}
+body.st-unified #compose{background:#121a2a;border:1px solid #3f4462;border-radius:11px;padding:14px;margin-top:15px}
+body.st-unified #compose textarea{width:100%}
+body.st-unified #threads button{width:100%;text-align:left;white-space:normal;margin:6px 0}
+body.st-unified .boardroom{background:radial-gradient(circle at center,#332b47,#0d111b 74%)!important;border:1px solid #64548d!important;box-shadow:0 0 55px #7956cc17,inset 0 0 80px #35285e44!important}
+body.st-unified dialog.board-profile{border-color:#8977c3!important;background:#121526!important;box-shadow:0 20px 100px #000c,0 0 60px #765fd134!important}
+body.st-unified .st-profile-header{background:linear-gradient(100deg,#292042,#151929);padding:20px!important;border-radius:10px}
+body.st-unified #records>div,body.st-unified #documents>div{border-bottom-color:#373a53!important}
+body.st-unified :is(#record-list,#request-list,#cards,#records){min-width:0}
+/* Preserve access to all existing controls at narrow sizes. */
+@media(max-width:1190px){body.st-unified .st-workbench-grid{grid-template-columns:1fr!important}body.st-unified .desk-layout{grid-template-columns:1fr!important}body.st-unified .desk-layout>aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){body.st-unified{padding-left:70px!important}body.st-unified .st-unified-nav{width:70px!important;padding:16px 8px!important}body.st-unified .st-unified-nav-label,body.st-unified .st-unified-link-label,body.st-unified .st-unified-foot{display:none!important}body.st-unified .st-unified-link{padding:11px!important;justify-content:center}body.st-unified .st-unified-symbol{font-size:20px!important}body.st-unified > .layout{grid-template-columns:1fr!important}}
+@media(max-width:680px){body.st-unified{padding-left:0!important;padding-top:152px!important}body.st-unified .st-unified-header{height:108px!important;padding:7px 12px!important;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:7px}body.st-unified .st-unified-brand{font-size:15px!important}body.st-unified .st-unified-actions{max-width:100%;gap:6px}body.st-unified .st-unified-actions a{padding:7px 8px!important;font-size:10px!important}body.st-unified .st-unified-nav{top:108px!important;bottom:auto;height:44px!important;width:100%!important;display:flex;flex-direction:row;align-items:center;overflow-x:auto;padding:2px 8px!important;border-bottom:1px solid #44405e!important}body.st-unified .st-unified-link{min-width:43px!important;flex-shrink:0}body.st-unified > main,body.st-unified > .layout{padding:14px!important}body.st-unified .st-overhaul-hero{padding:12px 14px 0}body.st-unified .st-overhaul-hero>div{padding:15px}body.st-unified .desk-layout>aside{grid-template-columns:1fr}body.st-unified .intro{flex-direction:column;align-items:stretch}body.st-unified .st-workbench-hero{padding:18px!important}body.st-unified .st-workbench-panel{padding:15px!important}}
+@media(prefers-reduced-motion:reduce){body.st-unified *,body.st-unified *:before,body.st-unified *:after{transition:none!important;animation:none!important}}

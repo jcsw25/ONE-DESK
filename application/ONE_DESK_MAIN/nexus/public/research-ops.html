@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0e13"><title>ONE DESK · Research Operations</title>
+<link href="/research-ops.css?v=15" rel="stylesheet"><script defer src="/research-ops.js?v=15"></script><link rel="stylesheet" href="/luna-design-v24.css?v=24">
+</head>
+<body data-luna-ui="v24">
+<header class="top"><a href="/mission-control.html" class="brand"><span class="orb">✧</span> LUNA <strong>DESK</strong><small>INTELLIGENCE SYSTEM</small></a>
+<div class="topright"><a href="/quant-terminal.html" class="toplink" style="color:#e6c391;border:1px solid #907449;padding:9px;border-radius:8px">◈ TRADING DESK ↗</a><span class="tag">v1.5 DEVELOPMENT</span><span class="tag green">RESEARCH ONLY</span><a href="/mission-control.html" class="toplink">← Mission Control</a></div></header>
+<div class="layout"><aside class="nav"><span class="nav-caption">INSTITUTION</span>
+<a href="/mission-control.html">◈ &nbsp; Mission Control</a><a href="/messaging.html">✉ &nbsp; Messaging</a><a href="/community.html">◎ &nbsp; Investment Council</a>
+<a class="chosen" href="/research-ops.html">⌁ &nbsp; Research Operations</a><a href="/research.html">▤ &nbsp; Research Lab</a><a href="/pipeline.html">⇢ &nbsp; Data Sources</a>
+<div class="nav-note"><strong>Development gates</strong><p>Actual status, not simulated agent activity. Trading remains disabled.</p></div>
+</aside><main>
+<div class="eyebrow">ONE DESK / INSTITUTIONAL RESEARCH / DEVELOPMENT</div><div class="hero"><div><h1>Research operations<span>.</span></h1><p>One operational cockpit for integration readiness, supervised Hermes research, durable findings, and quantitative validation.</p></div><div id="releaseBadge" class="version">Checking build…</div></div>
+<div class="notice" role="note"><strong>TRADING OFF · SIX-STAGE DEBATE PAUSED</strong><span>Agent responses remain unverified model text until supported by source/tool evidence. This is a development application, not a production autonomous trading desk.</span></div>
+<section class="grid two"><article class="panel"><div class="panel-head"><div><span class="micro">SERVICE LINK</span><h2>Hermes gateway</h2></div><span id="gatewayState" class="pill">Checking</span></div>
+<p id="gatewayDetail" class="muted">A gateway connection check does not submit a prompt.</p><button id="refreshGateway" class="secondary">↻ Check gateway</button>
+<div class="small-warning">Connectivity does not establish approved tool execution, agent identity, or task authorization.</div></article>
+<article class="panel"><div class="panel-head"><div><span class="micro">OWNER ACCESS</span><h2>Research authority</h2></div><span id="authState" class="pill">Locked</span></div>
+<p class="muted">Private research records require your existing ONE DESK Owner token. This page holds it only in browser memory.</p>
+<label for="ownerToken">Owner token</label><div class="authline"><input id="ownerToken" type="password" autocomplete="off" spellcheck="false" placeholder="Local Owner token"><button id="unlock" class="primary">Unlock</button></div>
+<p id="authMessage" class="message" aria-live="polite">Never paste your token into chat or screenshots.</p></article></section>
+<section class="panel" id="gatesPanel"><div class="panel-head"><div><span class="micro">LD-MASTER-001 v1.2</span><h2>Acceptance-gate board</h2></div><span class="pill">SOURCE TRUTH</span></div><div id="gateGrid" class="gate-grid"><p class="muted">Loading actual release status…</p></div></section>
+<section class="grid two"><article class="panel"><div class="panel-head"><div><span class="micro">CONTROLLED GATE H2</span><h2>One-agent supervised research</h2></div><span id="supervisedState" class="pill">Unavailable</span></div>
+<p class="muted">Real Owner-initiated ONE DESK → Hermes → notebook integration. New Hermes session, fixed GPT model, no tools, no delegation, no execution. OFF unless explicitly enabled on Windows.</p>
+<label for="researchQuestion">Research question</label><textarea id="researchQuestion" rows="4" maxlength="450" placeholder="State a falsifiable research question and the evidence needed…"></textarea>
+<label class="check"><input type="checkbox" id="consent"> I authorize one research-only, tool-free Hermes test; no trade or agent delegation.</label>
+<button id="runResearch" class="primary" disabled>Run supervised test</button><p id="runFeedback" class="message" aria-live="polite">Unlock Owner access to view this gate.</p>
+<pre id="runResult" class="result" hidden></pre></article>
+<article class="panel"><div class="panel-head"><div><span class="micro">INSTITUTIONAL MEMORY</span><h2>Owner research notebook</h2></div><span id="journalState" class="pill">Locked</span></div>
+<p class="muted">Append-only local hash chain records the Owner's actual observations. A valid hash is not proof that a claim or source is true.</p>
+<label for="noteTitle">Research title</label><input id="noteTitle" maxlength="150" placeholder="What did we learn?">
+<label for="noteFinding">Observed finding / research question</label><textarea id="noteFinding" rows="3" maxlength="8000" placeholder="Distinguish verified evidence from hypotheses…"></textarea>
+<label for="noteLimitations">Limitations (required)</label><textarea id="noteLimitations" rows="2" maxlength="2500" placeholder="What has not been verified?"></textarea>
+<label for="noteSource">Official source URL (optional HTTPS)</label><input id="noteSource" type="url" maxlength="1800" placeholder="https://…">
+<button id="saveNote" class="primary" disabled>Record observation</button><p id="noteFeedback" class="message" aria-live="polite"></p></article></section>
+<section class="panel"><div class="panel-head"><div><span class="micro">EVIDENCE RECORDS</span><h2>Recorded research</h2></div><button id="refreshJournal" class="secondary" disabled>↻ Refresh records</button></div><div id="records" class="records"><p class="muted">Unlock Owner access to read saved records.</p></div></section>
+<section class="panel"><div class="panel-head"><div><span class="micro">DETERMINISTIC RESEARCH · H5 MVP</span><h2>Quant Strategy Laboratory</h2></div><span class="pill">OFFLINE / NO ORDERS</span></div>
+<p>Versioned, one-step-ahead variance forecasting experiment with a chronological holdout, fixed EWMA parameter, QLIKE/MSE comparison, deterministic block bootstrap, and a negative-control diagnostic.</p>
+<div class="lab-row"><div><strong>Historical data</strong><p>Use your own legally obtained daily close CSV with <code>timestamp,close</code> columns, UTC dates and at least 160 rows.</p></div><div><strong>Independent evaluation</strong><p>Results are calculated by Node.js, not invented by an agent. Files are saved in your local <code>nexus/data/experiments</code>.</p></div></div>
+<code class="cli">RUN_QUANT_LAB.bat</code><p class="small-warning">The included example is SYNTHETIC and cannot establish a market edge. Forecasting performance is not trading profitability.</p></section>
+<footer>LD-MASTER-001 v1.2 · Development only · No broker connections or real-money orders</footer>
+</main></div></body></html>

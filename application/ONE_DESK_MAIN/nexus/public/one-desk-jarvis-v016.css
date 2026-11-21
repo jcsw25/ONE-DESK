@@ -1,0 +1,15 @@
+/* JARVIS 016: pinned autonomous development director within existing Messenger. */
+.ld8 .jarvis-panel{border:1px solid #345463;border-radius:16px;background:linear-gradient(140deg,#112f39,#0c202c 60%);padding:16px;margin:0 0 18px;box-shadow:0 9px 30px #0004}
+.ld8 .jarvis-bar{display:flex;align-items:center;gap:13px;margin-bottom:12px;flex-wrap:wrap}
+.ld8 .jarvis-avatar{height:54px;width:54px;flex-shrink:0;border-radius:50%;border:1px solid #4a7777;box-shadow:0 0 0 4px #12353d}
+.ld8 .jarvis-identity{flex:1}.ld8 .jarvis-identity h2{font-size:18px;letter-spacing:.1em;margin:0}.ld8 .jarvis-identity p{color:#adc8cf;font-size:12px;margin:3px 0 0}
+.ld8 .jarvis-state{font-size:11px;color:#8ce6d1;border:1px solid #326b65;background:#123832;padding:8px 10px;border-radius:18px}
+.ld8 .jarvis-metrics{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.ld8 .jarvis-metrics span{border:1px solid #305360;border-radius:8px;color:#b5cbd0;background:#0a202b;padding:7px 10px;font-size:12px}
+.ld8 .jarvis-chat{height:clamp(220px,40vh,460px);overflow-y:auto;background:#081b27;border:1px solid #284a59;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ld8 .jarvis-bubble{max-width:88%;display:grid;gap:4px;background:#153340;border:1px solid #335868;color:#e7f1f5;padding:12px 13px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.ld8 .jarvis-bubble.owner{background:#133e3d;border-color:#37796f;align-self:end}.ld8 .jarvis-bubble .jarvis-meta{font-size:10px;letter-spacing:.05em;color:#8eaebd;font-weight:750}
+.ld8 .jarvis-chat-form{display:flex;gap:8px;margin-top:10px}.ld8 .jarvis-chat-form input{min-width:0;flex:1;border-radius:10px;padding:14px;border:1px solid #3b5e68;background:#0a202c;color:#f6ffff;font:inherit}.ld8 .jarvis-chat-form button,.ld8 .jarvis-actions button,.ld8 .jarvis-ticket button{border:1px solid #4ac3b5;background:#194f50;color:#ccfff6;border-radius:9px;padding:10px 15px;cursor:pointer;font:inherit;font-size:12px}.ld8 .jarvis-chat-form button:hover,.ld8 .jarvis-actions button:hover,.ld8 .jarvis-ticket button:hover{background:#2c6a68}
+.ld8 .jarvis-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ld8 .jarvis-actions button{background:#132f3c;border-color:#2c5260}
+.ld8 .jarvis-progress{margin:8px 0;color:#a8c2c9;font-size:12px;min-height:16px}.ld8 .jarvis-ticket{border:1px solid #30515f;border-radius:10px;padding:10px;margin:9px 0;background:#0f2835;font-size:12px}.ld8 .jarvis-ticket h3{font-size:13px;margin:0 0 5px}.ld8 .jarvis-ticket p{margin:0 0 6px;color:#b4c8cf}.ld8 .jarvis-ticket-actions{display:flex;flex-wrap:wrap;gap:8px}.ld8 .jarvis-ticket button{padding:6px 11px}.ld8 .jarvis-ticket button.reject{border-color:#875664;color:#ffc4c8;background:#392730}
+.ld8 .jarvis-expand{margin-top:20px}.ld8 .jarvis-expand summary{cursor:pointer;color:#a9d9d4;padding:11px 0}.ld8 .jarvis-expand iframe{height:calc(90dvh - 190px)}
+@media(max-width:640px){.ld8 .jarvis-panel{padding:11px}.ld8 .jarvis-chat{padding:10px}.ld8 .jarvis-bubble{max-width:98%}.ld8 .jarvis-chat-form{flex-wrap:wrap}.ld8 .jarvis-chat-form button{width:100%}}

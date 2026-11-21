@@ -1,0 +1,30 @@
+{
+  "release": "JARVIS_GD03_DIRECTIVE_022_DEVELOPMENT_CANDIDATE",
+  "source": "JARVIS_GD02_DEVELOPMENT_CANDIDATE_FULL_APPLICATION.zip",
+  "sourceSHA256": "33868e823a21193b4bd07abfda08ac3f4027dc19ea9e2fa8a41f1d7013afa9ca",
+  "originalSourceFilesUnchanged": 886,
+  "originalSourceFilesModified": [
+    "nexus/institution/autonomousIntelligenceV830.js",
+    "nexus/institution/genesisToolsV900.js",
+    "nexus/public/one-desk.html",
+    "nexus/server.js"
+  ],
+  "originalSourceFilesMissing": 0,
+  "sourceManifestEntries": 903,
+  "tests": {
+    "total": 1145,
+    "passed": 1139,
+    "failed": 5,
+    "skipped": 1,
+    "newGD03": {
+      "passed": 21,
+      "total": 21
+    }
+  },
+  "environment": "Linux Node22, fixtures for Hermes/data; no Windows server or real market/financial orders",
+  "sourceAcceptance": "PARTIAL",
+  "fullDirective022Acceptance": false,
+  "realBroker": "DISABLED",
+  "securityBoundary": "Existing GD02 Docker candidate retained; real Docker isolation pending",
+  "builtAtUtc": "2026-11-20T22:19:34.534837+00:00"
+}

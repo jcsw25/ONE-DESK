@@ -1,0 +1,32 @@
+ONE DESK DIRECTIVE 019 — OFFLINE TEST RESULTS
+Date: 2026-11-20
+
+FOCUSED MANDATE + EXECUTION CONTRACT TESTS
+node --test nexus/tests/jarvisAutoLoopV019.test.js nexus/tests/jarvisStrategyV018.test.js nexus/tests/genesisV900.test.js nexus/tests/jarvisV016.test.js nexus/tests/miniUpdateV017.test.js
+Result: 43/43 tests PASSED.
+
+FULL HISTORICAL SUITE AFTER GIT BOOTSTRAP
+node --test nexus/tests/*.test.js
+Tests: 1,117
+Passed: 1,112
+Failed: 5 pre-existing environment/historical artifact tests:
+  nexus/tests/liveDesktopReadiness.test.js
+  nexus/tests/messaging.test.js
+  nexus/tests/researchHandoffsViewer.v14.test.js
+  nexus/tests/step5ServerPatch.v14.test.js
+  nexus/tests/step6bInstaller.v14.test.js
+Newly introduced regressions: 0 identified.
+
+NEW J019 TESTS: 10/10 passed.
+These tests include actual temporary Git worktrees, real file modification,
+independent Node test run and a review-only Git commit. Their model responses
+were SYNTHETIC TEST FIXTURES, not live Hermes completions.
+
+STATIC: node scripts/integration-audit.js => PASS.
+IMMUTABLE BACKUP: SHA-256 original V018 ZIP => PASS.
+LOCAL GIT SOURCE CHECKPOINT: initial manifest-verified commit created for testing.
+
+NOT OBSERVED: genuine Hermes/Windows model cycle, real unknown-code defect
+resolution, autonomous production merges or secure unattended AI-JavaScript
+execution. No trading engine, real broker, credentials, financial ledger or
+private account history edited.

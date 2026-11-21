@@ -1,0 +1,16 @@
+ONE DESK v8.5.1 — EMERGENCY DARK TEAL UI CORRECTION
+=================================================
+This is one COMPLETE cumulative application. It includes v8.4 research integration and v8.5 evolution modules.
+
+1. Back up your current installation and BOTH independent paper-account histories. Close all ONE DESK server windows.
+2. Extract this full ZIP to a NEW folder (do not overwrite your current installation).
+3. Run VERIFY_V851_RELEASE.bat. If this fails, retain your previous version.
+4. If you have historical app data, run IMPORT_V851_HISTORY.bat with both servers stopped. It dry-runs, copies only missing history and excludes credentials. Keep the backup for rollback.
+5. Run START_ONE_DESK_V851.bat. The launcher requires Node.js >=22, may offer a pinned npm ci if dependencies are absent, and opens http://127.0.0.1:3020/one-desk.html.
+6. Check the DARK TEAL page and all SIX primary shortcuts: Command Center, Research Committee, Hourly Meeting Room, Messenger, Community, Trading Desk.
+7. Run RUN_WINDOWS_V851_ACCEPTANCE.bat with the app server running. This performs GET-only checks. It does NOT invoke Hermes or place a paper order.
+8. If you see the old white UI, close older servers, use Ctrl+F5 once, then confirm the URL is /one-desk.html and scripts/styles contain ?v=851. Never run two versions simultaneously.
+
+The legacy v8.4 light theme regression has been removed from the active ONE DESK shell and embedded skin. Historical archive routes retain their original source and remain separate.
+FINANCIAL LIMITATIONS: BOTH $100k accounts are fictional, private ledgers are not included in the ZIP, and no real exchange execution exists.
+ACCEPTANCE LIMITATIONS: Online Hermes/Windows and actual financial-history migration have not been validated in this isolated build environment.

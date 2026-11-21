@@ -1,0 +1,26 @@
+{
+  "classification": "DEVELOPMENT CANDIDATE; NOT LIVE ACCEPTED",
+  "sourceBaseline": "JARVIS GD01 full application",
+  "gd01OriginalSha256": "27fd5eebde9594f9fe161099288f409edd4e0314d816a8a9c31aa950c6cfd7c0",
+  "sourceCommit": "b9e595d16fbbcd498f3b8b743ecf53c1076a9cfa",
+  "verifiedSourceFileCount": 889,
+  "fullNodeSuite": {
+    "total": 1124,
+    "passed": 1118,
+    "failed": 5,
+    "skippedDockerSecurityInHost": 1
+  },
+  "knownLegacyFailures": [
+    "liveDesktopReadiness.test.js",
+    "messaging.test.js",
+    "researchHandoffsViewer.v14.test.js",
+    "step5ServerPatch.v14.test.js",
+    "step6bInstaller.v14.test.js"
+  ],
+  "dockerOnThisDevelopmentMachine": "BLOCKED (not configured)",
+  "genuineWindowsHermes": "PENDING",
+  "heldOutImprovement": "UNPROVEN",
+  "ownerApprovedProductionRelease": false,
+  "brokerLiveTrading": false,
+  "notes": "No private ledgers, broker credentials or current Windows runtime state accessed. Fixture model/Docker tests are not real agent or OS acceptance."
+}

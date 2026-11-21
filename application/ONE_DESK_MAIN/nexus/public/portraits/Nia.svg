@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Stylized fictional portrait of Nia">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2933"/><stop offset="1" stop-color="#080d17"/></linearGradient>
+      <radialGradient id="light" cx=".29" cy=".19" r=".8"><stop stop-color="#a8a9ff" stop-opacity=".29"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <linearGradient id="face" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#8d604d"/><stop offset=".52" stop-color="#8d604d"/><stop offset="1" stop-color="#4a2e2a"/></linearGradient>
+      <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a6462"/><stop offset="1" stop-color="#0c1829"/></linearGradient>
+    </defs>
+    <rect width="256" height="256" rx="24" fill="url(#bg)"/><rect width="256" height="256" fill="url(#light)"/>
+    <circle cx="131" cy="110" r="88" fill="none" stroke="#a8a9ff" stroke-opacity=".21" stroke-width="1"/>
+    <path d="M22 236 L70 179 M193 55 L236 12" stroke="#a8a9ff" stroke-opacity=".24" stroke-width="1"/>
+    <ellipse cx="131" cy="245" rx="112" ry="19" fill="#000" opacity=".32"/>
+    <path d="M113 179 L107 205 Q130 223 151 203 L147 179" fill="#8d604d"/>
+    <path d="M37 255 Q41 213 84 199 L106 187 L130 203 L154 188 L176 198 Q219 209 223 255" fill="url(#jacket)"/><path d="M110 193 L130 225 L150 192 L143 256 L114 256 Z" fill="#b5bfce"/><path d="M96 199 L129 228 L88 255 L80 204 Z M160 199 L129 228 L168 255 L179 205 Z" fill="#4a6462"/>
+    <ellipse cx="81" cy="144" rx="12" ry="17" fill="#8d604d"/><ellipse cx="177" cy="144" rx="11" ry="17" fill="#8d604d"/>
+    <path d="M79 124 Q79 71 126 69 Q178 66 181 125 L175 162 Q166 191 129 198 Q92 191 83 160 Z" fill="url(#face)"/>
+    <path d="M85 122 Q93 95 103 91" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="10"/>
+    <path d="M69 162 Q56 113 68 80 Q76 44 115 50 Q158 27 183 79 Q201 114 188 180 L172 165 Q191 127 175 93 Q148 66 122 78 Q83 73 82 117 Q80 160 69 162 Z" fill="#19151c"/>
+    <path d="M97 129 Q111 123 121 129 M140 129 Q151 123 162 130" stroke="#19151c" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="110" cy="141" rx="8" ry="4.1" fill="#efe5dd"/><ellipse cx="153" cy="141" rx="8" ry="4.1" fill="#efe5dd"/>
+    <circle cx="111" cy="140.5" r="3.5" fill="#28303b"/><circle cx="153" cy="140.5" r="3.5" fill="#28303b"/>
+    <path d="M132 138 Q130 152 126 160 Q132 163 139 161" fill="none" stroke="#62453c" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M114 169.6 Q131 176.6 145 169.6" stroke="#6a3d42" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+    <path d="M113 175 Q132 182 147 175" stroke="#fff" stroke-opacity=".12" stroke-width="1.6" fill="none"/>
+    
+    <rect x="14" y="14" width="36" height="3" rx="2" fill="#a8a9ff" opacity=".85"/>
+    <text x="17" y="39" fill="#ecf3fc" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" letter-spacing="2">NIA</text>
+    <circle cx="229" cy="25" r="3" fill="#a8a9ff"/>
+  </svg>
