@@ -1,5 +1,5 @@
 {
-  "release": "ONE DESK JARVIS GD05-01B",
+  "release": "ONE DESK JARVIS GD05-01C",
   "directive": "GD05",
   "baseline": "Verified GD04-C charcoal/amber release; original candidate ZIP SHA-256 c98b233ffb4962d13bf429a1d41ece995d8ac8bc82a9023207924c46bd451350",
   "classification": "Source-integrated GD05 build; see GD05_RELEASE.md for validated coverage and limitations.",
@@ -391,7 +391,7 @@
     "nexus/institution/integrityOversightV022.js": "29aacc3f50a492e4e136faa7602f3fefbf90f9a525f09cee9a0f3c37d78a1a0d",
     "nexus/institution/intelReviewV58.js": "ec894f47f9eb76f73d3ff768fa45b16de316580a34b0ff569e5cbb6c78c9d9ac",
     "nexus/institution/intelligenceMemoryV830.js": "496516c66760b936337eda10b8a9f86531c6382222ee6b7fc6f067987d5e877b",
-    "nexus/institution/investmentCommitteeV60.js": "c3ba23c91ac62f08728d775ef5f19d6a33966c1a304d3564205319d1d83b4a69",
+    "nexus/institution/investmentCommitteeV60.js": "80dfc7341a877184c3ff4b7dc9582ea238cb6555e8fb72352ad00288150198de",
     "nexus/institution/jarvisAutoLoopV019.js": "caf531722d41025a7f916b5b86f7bdecc245dc8fa60c70db5e5421935fa57beb",
     "nexus/institution/jarvisStrategyV018.js": "4d832829b1883776c3f00a07c4e3acd11c79c0fc695d0f668d44a90a465c0e0f",
     "nexus/institution/jarvisV016.js": "89ae66d7f9685f01f2fcd2730a21a568ed4e3a3167965aaa2ad3c32d7768e9e4",
@@ -976,7 +976,8 @@
     "nexus/public/guides-gd05.js": "d2d690fc68a60309f31708b4425cde067e9165defc4b2fd484a366e6888acf63",
     "nexus/tests/board-revision-gd05.test.js": "57329d72ceea0e97df58487b741b641fdaf686de9baa4cffe9663d7551c718f6",
     "nexus/public/messenger-bandit-bubu.png": "e1a6bcbcb037921b56e36de199541b58fc39e915c43a0d84bea037a400568d29",
-    "nexus/institution/listedCompanyGD05.js": "73fa6117c849a575605ba8e6d06b26f919b3e512375206170de129a144ad7a1e"
+    "nexus/institution/listedCompanyGD05.js": "df73b0d519784833b7ec8816cea9a421c2aa8e5ed3eff704425dbced2258ea52",
+    "nexus/tests/company-question.test.js": "7dc255eccde7bd80a2ecfe210117ade8473847d7a5e8152e3cb3a1cec70c4be8"
   },
   "backupArchive": "../ONE_DESK_DIRECTIVE_018_IMMUTABLE_BASELINE.zip",
   "backupDigestManifest": "BASELINE_V018_BACKUP_SHA256.json",

@@ -180,12 +180,12 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
    let pack=await source(row.agenda.question);
    if(a.id==='owner-research'){
     let items=[...(pack.items||[])];
-    const subject=row.agenda.question.split(/\s+[-–—]\s+|\s*\(|\s+(?:what do you|what is|is it|should I|research outlook)\b/i)[0].trim().slice(0,100);
+    let subject=row.agenda.question.split(/\s+[-–—]\s+|\s*\(|\s+(?:what do you|what is|is it|should I|research outlook)\b/i)[0].trim().slice(0,100);
     let ticker=row.agenda.question.match(/\b(NASDAQ|NYSE|AMEX|ARCA|ASX|LSE|TSX|TSE|HKEX)\s*:\s*([A-Z0-9][A-Z0-9.-]{0,18})\b/i);
     if(!ticker&&subject.length>=3){
      try{
       const match=await require('./listedCompanyGD05').identify(subject);
-      if(match)ticker=[null,match.exchange,match.symbol];
+      if(match){ticker=[null,match.exchange,match.symbol];subject=match.name;}
      }catch(error){pack={...pack,errors:[...(pack.errors||[]),'Company directory: '+error.message]}}
     }
     if(ticker){

@@ -1,3 +1,11 @@
+# GD05-01C · Company questions in the Meeting Room
+
+GD05-01B required an exact company-name match and missed Rigetti Computing inside “How will rigetti computing perform?”. The meeting then relied on news discovery and could stop with zero agent calls. This patch recognizes an unambiguous multiword listed company name inside the question and uses its name and symbol for the fallback news query.
+
+The reported question was verified with public data: the corrected meeting passed a dated NASDAQ:RGTI daily price bar to the chairman with the initial news source unavailable. The test stopped before model dispatch. Two targeted regression tests passed. No additional paid board meeting or full-suite rerun was performed for this patch. Provider outages can still block meetings when no usable evidence is available.
+
+Extract the complete Windows ZIP into a fresh folder, stop the older console, and launch OPEN_ONE_DESK_GD05.bat from the new folder.
+
 # ONE DESK GD05-01B
 ## Update on Windows
 Stop the previous ONE DESK console with Ctrl+C, extract the entire GD05-01B ZIP to a new folder and open OPEN_ONE_DESK_GD05.bat. Keep your previous folder for your saved history. The new copy starts with clean server journals. See WINDOWS_USER_MANUAL.md for Hermes connection steps.

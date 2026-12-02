@@ -1,6 +1,16 @@
 'use strict';
 let directory,expires=0;
 const normalize=name=>String(name||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(incorporated|inc|corporation|corp|limited|ltd|plc)\b/g,' ').replace(/\s+/g,' ').trim();
+function findIssuer(directory,subject){
+ const name=normalize(subject),padded=' '+name+' ';
+ const listed=directory.filter(x=>['NASDAQ','NYSE','AMEX'].includes(x.exchange));
+ const exact=listed.filter(x=>x.name===name);
+ if(exact.length)return exact;
+ const inside=listed.filter(x=>x.name.length>=6&&x.name.includes(' ')&&padded.includes(' '+x.name+' '));
+ const distinct=[...new Set(inside.map(x=>x.name))];
+ if(distinct.length!==1)return [];
+ return inside;
+}
 async function identify(subject){
  if(!directory||Date.now()>expires){
   const response=await fetch('https://www.sec.gov/files/company_tickers_exchange.json',{signal:AbortSignal.timeout(5000)});
@@ -9,7 +19,7 @@ async function identify(subject){
   if(!Array.isArray(data)||['name','ticker','exchange'].some(k=>col(k)<0))throw Error('Unrecognized directory');
   directory=data.map(row=>({name:normalize(row[col('name')]),symbol:row[col('ticker')],exchange:String(row[col('exchange')]).toUpperCase()}));expires=Date.now()+86400000;
  }
- const name=normalize(subject),matches=directory.filter(x=>x.name===name&&['NASDAQ','NYSE','AMEX'].includes(x.exchange));
+ const matches=findIssuer(directory,subject);
  if(matches.length===1)return matches[0];
  // Some issuers also list warrants. Confirm the common stock's security description before using it.
  if(matches.length===2){
@@ -22,4 +32,4 @@ async function identify(subject){
  }
  return null;
 }
-module.exports={identify};
+module.exports={identify,findIssuer};
