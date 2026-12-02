@@ -2,9 +2,9 @@
 
 ## 1. Download and open ONE DESK
 
-1. Open the [GD05-01A release](https://github.com/jcsw25/ONE-DESK/releases/tag/GD05-01A). Under **Assets**, click **ONE_DESK_JARVIS_GD05-01A.zip**. This is the Windows package with pinned dependencies.
+1. Open the [GD05-01B release](https://github.com/jcsw25/ONE-DESK/releases/tag/GD05-01B). Under **Assets**, click **ONE_DESK_JARVIS_GD05-01B.zip**. This is the Windows package with pinned dependencies.
 2. Install **Node.js 24** with npm using the [Node.js installer](https://nodejs.org/en/download). In a new PowerShell window, run `node --version` and `npm --version`. Both should print a version. Git for Windows is optional for normal use.
-3. In File Explorer, right-click the downloaded ZIP, select **Extract All**, and choose a new short folder such as `C:\ONE-DESK-GD05-01A`. Keep your previous installation if you want its local records. Extracting a release into a fresh folder does not migrate those records.
+3. In File Explorer, right-click the downloaded ZIP, select **Extract All**, and choose a new short folder such as `C:\ONE-DESK-GD05-01B`. Keep your previous installation if you want its local records. Extracting a release into a fresh folder does not migrate those records.
 4. Stop any older ONE DESK server with **Ctrl+C** in its console. In the new folder, double-click **OPEN_ONE_DESK_GD05.bat**. If you downloaded GitHub source instead, the launcher will offer to install dependencies from the lockfile. Accept to continue.
 5. Keep the console open. The browser should open the Command Center. If it does not, open [ONE DESK on this computer](http://127.0.0.1:3020/one-desk.html). To shut down, press **Ctrl+C** in the ONE DESK console.
 

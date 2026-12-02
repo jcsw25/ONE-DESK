@@ -1,0 +1,25 @@
+'use strict';
+let directory,expires=0;
+const normalize=name=>String(name||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(incorporated|inc|corporation|corp|limited|ltd|plc)\b/g,' ').replace(/\s+/g,' ').trim();
+async function identify(subject){
+ if(!directory||Date.now()>expires){
+  const response=await fetch('https://www.sec.gov/files/company_tickers_exchange.json',{signal:AbortSignal.timeout(5000)});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const {data,fields}=await response.json();const col=k=>fields.indexOf(k);
+  if(!Array.isArray(data)||['name','ticker','exchange'].some(k=>col(k)<0))throw Error('Unrecognized directory');
+  directory=data.map(row=>({name:normalize(row[col('name')]),symbol:row[col('ticker')],exchange:String(row[col('exchange')]).toUpperCase()}));expires=Date.now()+86400000;
+ }
+ const name=normalize(subject),matches=directory.filter(x=>x.name===name&&['NASDAQ','NYSE','AMEX'].includes(x.exchange));
+ if(matches.length===1)return matches[0];
+ // Some issuers also list warrants. Confirm the common stock's security description before using it.
+ if(matches.length===2){
+  const [base,other]=matches.sort((a,b)=>a.symbol.length-b.symbol.length);
+  if(other.exchange===base.exchange&&[base.symbol+'W',base.symbol+'WS'].includes(other.symbol)){
+   const url='https://api.nasdaq.com/api/quote/'+encodeURIComponent(base.symbol)+'/info?assetclass=stocks';
+   const response=await fetch(url,{signal:AbortSignal.timeout(5000)});
+   if(response.ok){const info=(await response.json()).data;if(info?.symbol===base.symbol&&/common stock|ordinary shares/i.test(info.companyName)&&!/warrant/i.test(info.companyName))return base}
+  }
+ }
+ return null;
+}
+module.exports={identify};

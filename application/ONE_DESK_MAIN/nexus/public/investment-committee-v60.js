@@ -49,9 +49,15 @@
   people.forEach((name,i)=>{const t=turns[i],st=t?.status||'pending';const entry=make('div','hc-participant');entry.dataset.status=st;
    const main=make('div');main.append(make('strong','',display(name)),make('small','',role(name)));entry.append(picture(name),main,make('b','',t?.vote?`${t.vote.direction} · ${t.vote.confidence}%`:st==='pending'?'Awaiting':st==='running'?'Speaking':st==='complete'?'Invalid vote':'Failed'));
    host.append(entry);
-   if(i>=start&&i<start+8){const seat=document.querySelector(`[data-seat="${i-start}"]`);seat.hidden=name==='Chairman';seat.dataset.status=st;seat.classList.toggle('hc-selected',i===state.index);seat.querySelector('.hc-avatar').replaceChildren(picture(name));seat.querySelector('strong').textContent=display(name);seat.querySelector('small').textContent=role(name);}
+   if(i>=start&&i<start+8){const seat=document.querySelector(`[data-seat="${i-start}"]`);seat.hidden=['Chairman','Dimon'].includes(name);seat.dataset.status=st;seat.classList.toggle('hc-selected',i===state.index);seat.querySelector('.hc-avatar').replaceChildren(picture(name));seat.querySelector('strong').textContent=display(name);seat.querySelector('small').textContent=role(name);}
   });
-  for(let j=Math.max(0,people.length-start);j<8;j++){const seat=document.querySelector(`[data-seat="${j}"]`);if(!seat)continue;seat.hidden=false;seat.dataset.status='pending';seat.classList.remove('hc-selected');seat.querySelector('.hc-avatar').replaceChildren(make('span','','—'));seat.querySelector('strong').textContent='Available';seat.querySelector('small').textContent='Specialist';}
+  for(let j=Math.max(0,people.length-start);j<8;j++){const seat=document.querySelector(`[data-seat="${j}"]`);if(!seat)continue;seat.hidden=true;seat.dataset.status='pending';seat.classList.remove('hc-selected');seat.querySelector('.hc-avatar').replaceChildren(make('span','','—'));seat.querySelector('strong').textContent='Available';seat.querySelector('small').textContent='Specialist';}
+  // Place each visible page of participants along the same arc around the two leaders.
+  const seats=[...$('vOrbit').querySelectorAll('[data-seat]:not([hidden])')];
+  seats.forEach((seat,i)=>{
+   const angle=(seats.length===1?90:-25+230*i/(seats.length-1))*Math.PI/180;
+   seat.style.left=(50+38*Math.cos(angle))+'%';seat.style.top=(48+36*Math.sin(angle))+'%';
+  });
   $('vProgress').style.width=(people.length?Math.round(100*done/people.length):0)+'%';
   document.querySelector('.hc-chamber').dataset.state=r?.status||'idle';
   $('vRoomNote').textContent=!r?'No recorded meeting. The chamber stays still until Hermes creates an actual turn.':r.status==='running'?`Live phase: ${r.phase}. Only authenticated replies appear.`:r.status==='complete'?'Dimon made the final research decision. See the prospective Paper Trading desk for separately authorised simulated execution.':r.status==='blocked'?'Research halted; the source or gateway failure is recorded. No votes fabricated.':r.status==='needs-review'?'Ballot quality incomplete. Review the source record before accepting a conclusion.':`Meeting ${r.status}.`;

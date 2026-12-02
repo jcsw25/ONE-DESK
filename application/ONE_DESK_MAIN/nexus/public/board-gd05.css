@@ -6,3 +6,6 @@
 #vOrbit .bobby-chair{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:6;display:grid;justify-items:center;text-decoration:none;color:#ffdb90;font:600 12px system-ui;line-height:1.2}
 .bobby-chair img{width:clamp(44px,5vw,70px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #e4b65d}.bobby-chair small{font-size:10px}#vOrbit [hidden]{display:none}#vOrbit .hc-seat-1{left:29%;top:18%}#vOrbit .hc-seat-2{left:71%;top:18%}#vOrbit .hc-seat-0{left:12%;top:38%}#vOrbit .hc-seat-3{left:88%;top:38%}
 #topicList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}#recommendedTopics{padding:14px}#topicList article{display:grid;align-content:start;gap:7px;padding:12px;border:1px solid #55524b;border-radius:8px}#topicList a,#topicList button{color:#f3cb79}#topicList button{justify-self:start;background:#242727;border:1px solid #77663f;padding:6px 10px;border-radius:5px;cursor:pointer}#gdWhy{max-width:80ch;line-height:1.6}#gdDecision{color:#f4cb79}
+
+#vOrbit{min-height:340px}#vOrbit .bobby-chair{left:42%;top:2%}#vOrbit .ceo-chair{left:58%}#vOrbit .hc-seat{max-width:19%}
+@media(max-width:620px){#vOrbit .bobby-chair{left:39%}#vOrbit .ceo-chair{left:61%}#vOrbit .bobby-chair img{width:42px}#vOrbit .hc-avatar{width:38px;height:38px}#vOrbit .hc-seat small{max-width:65px;line-height:1.1}}

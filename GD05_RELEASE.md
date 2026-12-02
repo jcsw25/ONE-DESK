@@ -1,3 +1,18 @@
+# ONE DESK GD05-01B
+## Update on Windows
+Stop the previous ONE DESK console with Ctrl+C, extract the entire GD05-01B ZIP to a new folder and open OPEN_ONE_DESK_GD05.bat. Keep your previous folder for your saved history. The new copy starts with clean server journals. See WINDOWS_USER_MANUAL.md for Hermes connection steps.
+## Meeting Room
+Enter a subject such as “Rigetti Computing - What is its outlook?” or “Rigetti Computing (NASDAQ: RGTI)”. Resume the hourly cycle, review its budget, and choose Convene committee. Existing blocked entries remain historical records. Scheduled hours still require an approved research dossier; freeform questions run through Convene committee.
+The meeting can use recent sourced news leads and dated market bars. The ticker route checks exchange-qualified input; the company-name route checks an exact SEC directory match for supported US exchanges and, when needed, validates common stock versus warrants. Ambiguous names may require the exchange and ticker. A failed provider can still block a meeting with no usable evidence. A price bar is historical evidence, and a headline is a discovery lead. Neither confirms company fundamentals.
+## Layout
+The dashboard owns each embedded workspace guide. Community's content and sidebar retain their intended columns. Bobby and G-Dragon share the center at the head of the board, with other visible participants placed along an evenly divided arc. Additional mobile fixes cover guide grids, Watchlist and specialist tool pages.
+## Checks
+- One real, authorized eight-member Rigetti meeting completed with eight written responses and a recorded decision, using three attributed news leads. Separate model-free checks for the exchange-qualified and plain-company-name briefs passed a real RGTI daily bar to the first participant. The automatic hourly timer was not run unattended for an hour.
+- Regression run: 1,177 tests, 1,161 passed, 15 failed and one skipped. Final focused verifier passed 41 checks and matched 944 release hashes. The full run preceded the final SEC warrant disambiguation and CSS adjustment; these were separately exercised with the actual company name and browser.
+- Browser sweep: 100 document measurements across 50 entry points at 390px and 1440px. Redirects may land on a shared destination. Page width was measured; every button, browser and device was not individually tested.
+- No measured page exceeded its viewport by more than the two-pixel rounding allowance. Community feed width, duplicate guide removal and both head seats were checked separately.
+
+## Prior release notes
 # ONE DESK GD05-01A
 Extract the complete archive to a fresh folder. Open OPEN_ONE_DESK_GD05.bat. In ONE DESK, open Agent Messenger and search for Bandit Bubu. Your existing installation can be kept separately.
 

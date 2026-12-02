@@ -4,3 +4,30 @@ html.terminal-chat .msg-main,html.terminal-chat .st-layout{display:block!importa
 html.terminal-chat .msg-workspace,html.terminal-chat .msg-chat{display:flex!important;flex-direction:column;height:96vh!important;min-height:0!important;margin:0!important;border:0}
 html.terminal-chat .msg-messages{flex:1;min-height:60px;overflow:auto}html.terminal-chat .msg-actions{display:flex}
 html.terminal-chat body>a[href="/research-missions-v52.html"]{display:none!important}html.terminal-chat #msgForm{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:4px}html.terminal-chat #msgText{min-width:0;width:100%;box-sizing:border-box;min-height:38px;padding:6px!important}html.terminal-chat .msg-actions{grid-column:1/-1;justify-content:flex-end}html.terminal-chat .msg-chat-status{max-width:46%}
+
+.od-guide{grid-column:1/-1;min-width:0;max-width:100%}.od-guide li{overflow-wrap:anywhere}
+html body .body-grid>.content-column,html body .body-grid>.insights{min-width:0}
+html.od840-embed .app-shell:has(.body-grid){display:block!important;width:100%;min-width:0}
+html.od840-embed .app-shell:has(.body-grid)>.sidebar{display:none!important}
+@media(max-width:760px){html body .body-grid:has(.content-column){grid-template-columns:minmax(0,1fr);padding:12px}html body .body-grid .toolbar{flex-wrap:wrap}html body .body-grid .search-box{max-width:100%}}
+@media(max-width:650px){
+ body:has(>pre){overflow-wrap:anywhere}
+ body:has(#backendStatus) .topbar,body:has(#backendStatus) .topbar-right{flex-wrap:wrap;height:auto}
+ body:has(#backendStatus) .layout main,body:has(#backendStatus) .content{min-width:0;max-width:100%;box-sizing:border-box}
+ body:has(#activeCases) .heading,body:has(#activeCases) .mast{flex-wrap:wrap;gap:8px}
+ body:has(#activeCases) .cols{grid-template-columns:minmax(0,1fr)}
+ body:has(#activeCases) .card,body:has(#activeCases) .stage{min-width:0;overflow-wrap:anywhere}
+ body:has(#activeCases) .tag{white-space:normal}
+}
+@media(max-width:650px){
+ html body:has(#activeCases) .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body:has(#activeCases) .metrics article{min-width:0;overflow-wrap:anywhere}
+ html body:has(#backendStatus) .profile-cards{grid-template-columns:minmax(0,1fr)}
+ html body:has(#backendStatus) .profile-card{min-width:0;width:100%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+}
+@media(max-width:650px){
+ html body .rp-main{min-width:0;max-width:100%;box-sizing:border-box;overflow-x:auto}
+ html body .rp-hero-actions{flex-wrap:wrap;max-width:100%}
+ html body:has(.rp-main) .rp-header-status{min-width:0;white-space:normal}
+}
+@media(max-width:650px){html:has(.rp-main),html body:has(.rp-main){overflow-x:clip}}

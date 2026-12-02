@@ -53,7 +53,7 @@ function prepareInputs(agenda,pack,prior){
  if(!quote)gaps.push('Verified current tradable/spot reference price');
  gaps.push('Independent realised/implied volatility series','Stop/invalidation distance expressed as a price','Order-book liquidity/slippage and financing costs','Actual portfolio exposure, position limits and approved risk budget');
  if(agenda.symbol!=='BTC')gaps.push('Current dated valuation/market structure inputs');
- const evidenceGrade=pack.status!=='covered'?'BLOCKED':!freshness?'STALE_OR_UNDATED':quote?'LIMITED_WITH_SPOT_REFERENCE':'DOCUMENTARY_ONLY';
+ const evidenceGrade=agenda.id==='owner-research'&&pack.status==='partial'&&items.length?'LIMITED_RESEARCH_EVIDENCE':pack.status!=='covered'?'BLOCKED':!freshness?'STALE_OR_UNDATED':quote?'LIMITED_WITH_SPOT_REFERENCE':'DOCUMENTARY_ONLY';
  return {asOf:pack.at,market:agenda.symbol,horizon:agenda.horizon,catalyst:agenda.catalyst,requiredInputs:agenda.required,sourceCount:items.length,
   verifiedDocumentCount:items.filter(x=>x.verifiedFact).length,sourceIds:items.map(x=>x.citation),quote:quote?{instrument:quote.instrument,price:quote.price,reportedAt:quote.quoteTime,units:quote.units,executionPrice:false}:null,
   evidenceGrade,freshnessCheck:freshness?'PASSED':'MISSING_OR_STALE',missingInputs:gaps,prior:prior?{meetingId:prior.id,stance:prior.decision?.stance,confidencePct:prior.decision?.confidencePct,asOf:prior.endedAt,sourceHashes:(prior.evidence||[]).map(x=>x.sha256)}:null};
@@ -180,13 +180,32 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
    let pack=await source(row.agenda.question);
    if(a.id==='owner-research'){
     let items=[...(pack.items||[])];
-    const terms=row.agenda.question.toLowerCase().match(/[a-z0-9]{4,}/g)||[];
+    const subject=row.agenda.question.split(/\s+[-–—]\s+|\s*\(|\s+(?:what do you|what is|is it|should I|research outlook)\b/i)[0].trim().slice(0,100);
+    let ticker=row.agenda.question.match(/\b(NASDAQ|NYSE|AMEX|ARCA|ASX|LSE|TSX|TSE|HKEX)\s*:\s*([A-Z0-9][A-Z0-9.-]{0,18})\b/i);
+    if(!ticker&&subject.length>=3){
+     try{
+      const match=await require('./listedCompanyGD05').identify(subject);
+      if(match)ticker=[null,match.exchange,match.symbol];
+     }catch(error){pack={...pack,errors:[...(pack.errors||[]),'Company directory: '+error.message]}}
+    }
+    if(ticker){
+     const symbol=ticker[1].toUpperCase()+':'+ticker[2].toUpperCase();
+     try{
+      const series=await require('./globalHistoryGD05').history(symbol,'1M');
+      const bar=series.bars.at(-1),age=now()-bar.time;
+      if(age < -300000 || age > 7*86400000)throw Error('most recent price bar is outside the seven-day window');
+      const stamp=new Date(bar.time).toISOString(),url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(series.symbol)+'?range=1mo&interval=1d';
+      const excerpt=symbol+' dated daily bar '+stamp+' ('+series.currency+'): open '+bar.open+', high '+bar.high+', low '+bar.low+', close '+bar.close+'. Observed market data; exchange delays may apply. This is not a live executable quote or company fundamentals.';
+      items.unshift({id:sha(url+stamp),provider:series.source,kind:'market-history',url,reportedAt:stamp,retrievedAt:series.retrievedAt,sha256:sha(excerpt),excerpt,verifiedFact:true});
+     }catch(error){pack={...pack,errors:[...(pack.errors||[]),symbol+' chart: '+error.message]}}
+    }
+    const terms=(subject+' '+(ticker?.[2]||'')).toLowerCase().match(/[a-z0-9]{3,}/g)||[];
     let leads=[];
     if(topicId){const list=await topicService.topics();const t=list.items.find(x=>x.id===topicId);if(t)leads=[{title:t.title,url:t.url,published:t.publishedAt,provider:t.provider}];}
     if(!items.length&&!leads.length){
-     const query=row.agenda.question.slice(0,210);
+     const query=subject+(ticker?' '+ticker[2]:'');
      try{const news=await require('./agentLookupGD05').lookup({tool:'news',query});
-      leads=news.hits.filter(x=>terms.some(term=>x.title.toLowerCase().includes(term))&&Date.now()-Date.parse(x.published)<7*86400000&&Date.parse(x.published)<=Date.now());}catch{}
+      leads=news.hits.filter(x=>(!ticker||new RegExp('\\b'+ticker[2].replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')+'\\b','i').test(x.title)||x.title.toLowerCase().includes(subject.toLowerCase().split(/\s+/)[0]))&&terms.some(term=>x.title.toLowerCase().includes(term))&&Date.now()-Date.parse(x.published)<7*86400000&&Date.parse(x.published)<=Date.now());}catch{}
     }
     for(const x of leads.slice(0,4)){items.push({id:sha(x.url),kind:'attributed-news-lead',provider:x.provider||'Google News discovery',url:x.url,reportedAt:x.published,retrievedAt:iso(now()),sha256:sha(x.title+x.url),excerpt:x.title,verifiedFact:false});}
     pack={...pack,at:iso(now()),required:true,items,status:items.length?(pack.status==='covered'?'covered':'partial'):'unavailable'};
@@ -194,7 +213,7 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
    row.evidenceStatus=pack.status;row.sourceErrors=(pack.errors||[]).slice(0,20);
    row.evidence=(pack.items||[]).slice(0,20).map((x,i)=>({id:x.id,citation:`LIVE-${i+1}`,provider:x.provider,kind:x.kind,url:x.url,retrievedAt:x.retrievedAt,reportedAt:x.reportedAt,sha256:x.sha256,verifiedFact:!!x.verifiedFact,excerpt:String(x.excerpt||'').slice(0,850),observations:x.observations||null}));
    row.inputs=prepareInputs(row.agenda,pack,a.symbol==='RESEARCH'?null:priorFor(a.symbol));save(row);
-   if(!pack.required||(pack.status!=='covered'&&!(a.id==='owner-research'&&pack.items.length)))throw Error('SOURCE_PREFLIGHT_FAILED: '+pack.status+'; no unsupported directional vote or paid model request');
+   if(!pack.required||(pack.status!=='covered'&&!(a.id==='owner-research'&&pack.items.length)))throw Error('SOURCE_PREFLIGHT_FAILED: '+pack.status+(row.sourceErrors.length?' ('+row.sourceErrors.join('; ')+')':'')+'; no unsupported directional vote or paid model request');
    row.phase='independent';save(row);
    for(let i=0;i<participants.length;i++){
     const agent=participants[i];row.phase=phase(i,participants.length);
