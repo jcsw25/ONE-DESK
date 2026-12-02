@@ -68,7 +68,7 @@ test('five detailed research dossiers have distinctive scenarios, measurement an
  assert.equal(data.get('notanasset'),null);
 });
 test('desk agents are unique pilot identities and their prompts disallow trading',()=>{
- assert.equal(agents.AGENTS.length,2);assert.notEqual(agents.AGENTS[0].id,agents.AGENTS[1].id);const text=agents.prompt(agents.AGENTS[0],feed.ASSETS.nvda,{quote:observed()},'asset');assert.match(text,/No broker\/account access/);assert.match(text,/NVIDIA/);const venue=agents.prompt(agents.AGENTS[1],null,{},'venue');assert.match(venue,/MetaMask/);assert.match(venue,/no tool/i);
+ assert.equal(agents.AGENTS.length,2);assert.notEqual(agents.AGENTS[0].id,agents.AGENTS[1].id);const text=agents.prompt(agents.AGENTS[0],feed.ASSETS.nvda,{quote:observed()},'asset');assert.match(text,/No broker\/account access/);assert.match(text,/NVIDIA/);const venue=agents.prompt(agents.AGENTS[1],null,{},'venue');assert.match(venue,/MetaMask/);assert.match(venue,/public web research only/i);
 });
 test('no Hermes call if disabled; never silent local model fallback',async()=>{
  const old=process.env.LUNA_HERMES_PROBE;process.env.LUNA_HERMES_PROBE='0';try{await assert.rejects(()=>agents.runHermes(agents.AGENTS[0],'test'),/disabled/);}finally{if(old===undefined)delete process.env.LUNA_HERMES_PROBE;else process.env.LUNA_HERMES_PROBE=old;}
@@ -92,7 +92,7 @@ test('Hermes live-request adapter uses real exported gateway connector and accep
  const {EventEmitter}=require('node:events');const old=process.env.LUNA_HERMES_PROBE;process.env.LUNA_HERMES_PROBE='1';let opened=false;let methods=[];
  const socket=new EventEmitter();socket.close=()=>{};socket.send=payload=>{const x=JSON.parse(payload);methods.push(x.method);
   if(x.method==='runtime.describe')process.nextTick(()=>socket.emit('message',JSON.stringify({jsonrpc:'2.0',id:x.id,result:{session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}}})));
-  if(x.method==='session.create')process.nextTick(()=>socket.emit('message',JSON.stringify({jsonrpc:'2.0',id:x.id,result:{session_id:'desk-test-session',info:{enabled_toolsets:[]}}})));
+  if(x.method==='session.create')process.nextTick(()=>socket.emit('message',JSON.stringify({jsonrpc:'2.0',id:x.id,result:{session_id:'desk-test-session',info:{enabled_toolsets:['web']}}})));
   if(x.method==='prompt.submit')process.nextTick(()=>{socket.emit('message',JSON.stringify({jsonrpc:'2.0',id:x.id,result:{accepted:true}}));socket.emit('message',JSON.stringify({jsonrpc:'2.0',method:'event',params:{session_id:'desk-test-session',type:'message.complete',payload:{text:'Controlled research test only'}}}));});};
  try{const result=await agents.runHermes(agents.AGENTS[0],'Research hypothesis only',{getConnection:async()=>({state:'attached',connection:{url:'ws://127.0.0.1:8642/api/ws',protocols:['hermes-gateway-v1','hermes-gateway-ticket.mock']}}),connect:async()=>{opened=true;return socket;},timeout:2000});assert.ok(opened);assert.equal(result.text,'Controlled research test only');assert.deepEqual(methods,['runtime.describe','session.create','prompt.submit']);}finally{if(old===undefined)delete process.env.LUNA_HERMES_PROBE;else process.env.LUNA_HERMES_PROBE=old;}
 });

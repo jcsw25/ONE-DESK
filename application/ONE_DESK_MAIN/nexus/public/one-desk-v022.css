@@ -1,11 +1,11 @@
 /* GD03 reuses GD01/GD02 dark teal institutional shell and existing card vocabulary. */
 .gd03-panel{border-color:rgba(40,191,184,.18);margin:18px 0}
 .gd03-panel h3{font-size:1rem;margin:.6rem 0}
-.gd03-status{font-size:.88rem;color:#a6d6d5;margin:.55rem 0 1rem;overflow-wrap:anywhere}
+.gd03-status{font-size:.88rem;color:#c3c0b9;margin:.55rem 0 1rem;overflow-wrap:anywhere}
 .gd03-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .gd03-row{padding:13px 11px;border-bottom:1px solid rgba(123,185,190,.14);overflow-wrap:anywhere}
-.gd03-row strong{font-size:.92rem;color:#eef8f8;display:block;line-height:1.5}
-.gd03-row p{font-size:.8rem;color:#b7cfd4;line-height:1.55;margin:.4rem 0}
-.gd03-chip{display:inline-block;border:1px solid rgba(67,182,179,.35);border-radius:12px;padding:3px 8px;color:#86d9d0;font-size:.69rem;overflow-wrap:anywhere}
-.gd03-empty{font-size:.86rem;color:#b0cbd0}
+.gd03-row strong{font-size:.92rem;color:#f4f3f2;display:block;line-height:1.5}
+.gd03-row p{font-size:.8rem;color:#cac7c1;line-height:1.55;margin:.4rem 0}
+.gd03-chip{display:inline-block;border:1px solid rgba(67,182,179,.35);border-radius:12px;padding:3px 8px;color:#f1c96e;font-size:.69rem;overflow-wrap:anywhere}
+.gd03-empty{font-size:.86rem;color:#c4c2bc}
 @media(max-width:850px){.gd03-columns{grid-template-columns:1fr}}

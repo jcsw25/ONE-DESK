@@ -1,0 +1,78 @@
+/* Shared palette for standalone pages and the ONE DESK workspace. */
+:root, body.ld8, html.od840-embed {
+  color-scheme: dark;
+  --desk-ground: #202427;
+  --desk-surface: #292e31;
+  --desk-inset: #181c1e;
+  --desk-line: #464b4c;
+  --desk-ink: #f2f0e9;
+  --desk-muted: #b9bdba;
+  --desk-amber: #efbd51;
+  --od-bg: var(--desk-ground); --od-panel: var(--desk-surface);
+  --od-teal: var(--desk-amber); --od-teal-strong: #ffda83;
+  --od-text: var(--desk-ink); --od-muted: var(--desk-muted);
+  --od-line: var(--desk-line); --od-tint: #423a29;
+}
+html body, body.ld8 .workspace, html.od840-embed body {
+  background: var(--desk-ground); color: var(--desk-ink);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+body.ld8 .rail, body.ld8 .masthead, body.ld8 .foot {
+  background: #252a2d; border-color: var(--desk-line);
+}
+body.ld8 .monogram {
+  background: var(--desk-amber); color: #262116; border-color: #f3ce7b;
+  border-radius: 9px; font-weight: 750;
+}
+body.ld8 .nav a {color: #d4d5cf; border-radius: 7px}
+body.ld8 .nav a span, body.ld8 .masthead small {color: var(--desk-muted)}
+body.ld8 .nav a:hover, body.ld8 .subnav a:hover {background: #383b38}
+body.ld8 .nav a.active, body.ld8 .nav a[aria-current="page"] {
+  background: linear-gradient(90deg,#584a2e,#343635) !important;
+  color: #fff4dc !important; border-color: #77643d !important;
+  box-shadow: inset 3px 0 var(--desk-amber);
+}
+body.ld8 .stat, body.ld8 .card, body.ld8 .callout, body .metricbar > div,
+body :is(.panel,.card,.msg-workspace,.hc-panel) {
+  background: var(--desk-surface); border-color: var(--desk-line);
+  border-radius: 12px; box-shadow: 0 4px 14px #0003;
+}
+body.ld8 .stat {
+  background: linear-gradient(125deg,#303431,var(--desk-surface) 75%);
+  border-top: 2px solid #a18446;
+}
+body.ld8 .stat strong {font-variant-numeric: tabular-nums; color: #f8e3ae}
+body.ld8 .stat span, body.ld8 .stat small, body.ld8 .muted, body.ld8 .empty,
+body .hero p, body .hint {color: var(--desk-muted)}
+body.ld8 .hero h1, body.ld8 .pagehead h1 {letter-spacing: -.04em; font-weight: 610}
+body :is(.kicker,.eyebrow,.overline,.quiet-link), body .hero h1 em,
+body .msg-titlebar .msg-kicker {color: var(--desk-amber)}
+body :is(.workflow-row,.workflow-detail,.check,.msg-inbox,.msg-thread,.inspection,.room-item),
+body.ld8 .utility-grid a {background: #24282a; border-color: var(--desk-line); color: var(--desk-ink)}
+body.ld8 :is(.quiet,.paper-badge), body :is(.msg-council-link,.secondary) {
+  background: #313331; color: #f2d897; border-color: #716343;
+}
+body.ld8 :is(.primary-action,.ld8-submit), body button.primary {
+  background: var(--desk-amber); color: #221e15; border-color: #d7a641;
+}
+body.ld8 .primary-action:hover, body button.primary:hover {background: #ffda83}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea,select) {
+  background-color: var(--desk-inset); color: var(--desk-ink); border-color: #626660;
+}
+body :is(input,progress) {accent-color: var(--desk-amber)}
+body table {font-variant-numeric: tabular-nums}
+body table thead th, body.ld8 table th {background: #323633; color: #efd698}
+body table td, body table th, body.ld8 .cardhead {border-bottom-color: var(--desk-line)}
+body :is(button,a,summary,input,textarea,select):focus-visible {
+  outline: 2px solid #ffd575 !important; outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  body.ld8 .masthead {gap: 8px; flex-wrap: wrap}
+  body.ld8 .masthead-right {flex-wrap: wrap; gap: 6px}
+  body.ld8 .hero, body.ld8 .pagehead {flex-wrap: wrap; row-gap: 10px}
+}
+
+body .wrap .metrics article {background: var(--desk-surface); border-color: var(--desk-line); border-top: 2px solid #a18446}
+body .wrap .metrics strong {color: #f8e3ae; font-variant-numeric: tabular-nums}
+body .wrap .item.chosen {border-color: var(--desk-amber); box-shadow: inset 3px 0 var(--desk-amber)}
+body .wrap .mast em, body .wrap .score b {color: var(--desk-amber)}

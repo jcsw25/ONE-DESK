@@ -26,11 +26,12 @@ function simulatedGateway({makeReply,abortAtDelta=false,onSubmit=()=>{}}={}){
       const ws=new EventEmitter();ws.readyState=1;ws.close=()=>{ws.readyState=3;ws.emit('close');};
       ws.send=payload=>{
         const req=JSON.parse(payload);
+        if(req.method==='runtime.describe'){queueMicrotask(()=>ws.emit('message',JSON.stringify({id:req.id,result:{session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}}})));return;}
         if(req.method==='session.create'){
           const sessionId='session-'+(++next);
-          queueMicrotask(()=>ws.emit('message',JSON.stringify({id:req.id,result:{session_id:sessionId}})));
+          queueMicrotask(()=>ws.emit('message',JSON.stringify({id:req.id,result:{session_id:sessionId,info:{enabled_toolsets:['web']}}})));
         } else if(req.method==='session.resume'){
-          queueMicrotask(()=>ws.emit('message',JSON.stringify({id:req.id,result:{session_id:req.params.session_id}})));
+          queueMicrotask(()=>ws.emit('message',JSON.stringify({id:req.id,result:{session_id:req.params.session_id,info:{enabled_toolsets:['web']}}})));
         } else if(req.method==='prompt.submit'){
           onSubmit(req.params);
           const answer=makeReply?makeReply(req.params):'Research response for '+req.params.session_id;

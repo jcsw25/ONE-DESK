@@ -1,0 +1,34 @@
+/* GD05 terminal. The original paper ledger, controls and their layout hooks remain mounted. */
+html body:has(.gd-head), html.od840-embed body:has(.gd-head){background:#0b0e0b!important;color:#e4e9dc!important}
+body .app:has(.gd-head){--acid:#c5ef74;--edge:#374332;--panel:#141a14;--muted:#a1af9c;color:#e4e9dc;max-width:1900px}
+.gd-head,.gd-chart header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gd-head{margin:4px 0 18px}.gd-head h1{font:600 clamp(25px,3vw,44px)/1.02 'Segoe UI',sans-serif;letter-spacing:-.055em;margin:7px 0}
+.gd-brand,.gd-chart header small,.gd-reference label,.gd-universe h2{font:600 10px/1.4 Consolas,monospace;letter-spacing:.13em;color:#b1bfaa}
+.gd-brand b{color:var(--acid)}.gd-head nav{display:flex;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:9px}
+.gd-head button,.gd-universe button,.gd-chart button{cursor:pointer;background:transparent;color:#dbe3d5;border:1px solid transparent;font:600 12px 'Segoe UI',sans-serif;padding:9px 14px;border-radius:6px}
+.gd-head button[aria-pressed=true],.gd-chart button{background:var(--acid);color:#192310}
+.gd-reference{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.gd-reference article,.gd-chart,.gd-universe{background:var(--panel);border:1px solid var(--edge);border-radius:9px;overflow:hidden;min-width:0}
+.gd-reference article{position:relative;padding:14px 15px 30px;min-height:100px;background:linear-gradient(112deg,#192016,#101510)}
+.gd-reference strong{display:block;font:600 clamp(18px,2.2vw,30px)/1.4 Consolas,monospace;letter-spacing:-.06em;color:var(--acid);font-variant-numeric:tabular-nums}
+.gd-reference small,.gd-chart footer,.gd-universe button span{font:10px/1.4 Consolas,monospace;color:var(--muted)}
+.gd-reference svg{position:absolute;bottom:2px;left:0;width:100%;height:23px;fill:none;stroke:#9bbf61;stroke-width:1.2}
+.gd-layout{display:grid;grid-template-columns:minmax(150px,19%) minmax(0,1fr);gap:12px}.gd-universe{padding:14px 9px}
+.gd-universe h2{margin:0 8px 14px}.gd-universe button{display:grid;width:100%;text-align:left;gap:4px;padding:10px;border-bottom:1px solid #263024;border-radius:3px}
+.gd-universe button:hover,.gd-universe button[aria-pressed=true]{background:#25301d;color:var(--acid)}
+.gd-universe button[aria-pressed=true]{box-shadow:inset 2px 0 var(--acid)}.gd-chart header{padding:16px 18px 6px}
+.gd-chart header h2{margin:3px 0;font:600 21px 'Segoe UI',sans-serif;color:#f0f4ec}.gd-chart a{color:var(--acid);font-size:12px}
+.gd-chart form{display:flex;align-items:center;gap:8px;padding:8px 18px 14px;flex-wrap:wrap}.gd-chart form label{color:var(--muted);font-size:12px}
+.gd-chart input{max-width:170px;font:12px Consolas,monospace;padding:7px}.gd-chart iframe{width:100%;height:clamp(360px,51vh,660px);border:0;display:block}
+.gd-chart footer{padding:9px 14px;margin:0}.app #gdPaper[hidden],#gdResearch[hidden]{display:none!important}
+html body .app #gdPaper :is(.panel,.metrics article,.ticket,.deskchat,.supervisor){background:#141a14!important;border-color:#394433!important;border-radius:8px}
+body #gdPaper .metrics strong,body #gdPaper .overline,body #gdPaper .reference strong{color:#c5ef74!important}
+html body #gdPaper :is(.toolbar,.paneltop,.chartwrap,.study,.deskChatHeader){background:#101610!important;border-color:#364032!important}
+@media(max-width:780px){.gd-reference{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-layout{grid-template-columns:1fr}.gd-universe #gdUniverse{display:flex;overflow:auto}.gd-universe button{width:auto;flex:none}.gd-universe{padding:9px}.gd-universe h2{margin-bottom:5px}.gd-chart form{gap:5px}}
+#gdCanvas{width:100%;height:clamp(275px,34vh,550px);display:block}#gdRanges{display:flex;gap:4px;padding:0 16px 6px}#gdRanges button{padding:5px 9px;background:#20291d;color:#d8decf}#gdRanges button[aria-pressed=true]{background:#bfe672;color:#182114}
+#gdReadout,#gdSource,.gd-chart summary{font:12px/1.5 Consolas,monospace;color:#c3d1b8;padding:5px 16px;margin:0}.gd-chart summary{cursor:pointer;color:#c6ea8b}.gd-chart #gdLookup{display:flex;flex-direction:row;align-items:center;justify-content:flex-start}.gd-chart #gdLookup input{width:150px}.gd-chart #gdLookup button{width:auto}
+
+body.gd-expanded .app:has(.gd-head){position:fixed!important;inset:0!important;z-index:9999;overflow:auto;background:#0b0e0b;width:100%;height:100dvh;max-width:none!important;box-sizing:border-box}body.gd-expanded #gdCanvas{height:clamp(330px,52vh,880px)}
+#gdResearch .gd-layout{display:grid;grid-template-columns:minmax(145px,.6fr) minmax(360px,2.4fr) minmax(280px,1fr);gap:8px;align-items:start}.gd-chat,.gd-universe,.gd-chart{background:#121619!important;border:1px solid #303638!important;border-radius:5px!important}.gd-chat{padding:12px;color:#ddd;min-width:0}.gd-chat h2,.gd-universe h2{font:600 15px system-ui}.gd-chat iframe{width:100%;height:480px;border:0}.gd-chat button,#gdAnalyse{border:1px solid #927342;border-radius:5px;background:#2a251c;color:#f6d18c;padding:9px;cursor:pointer}.gd-chat label,.gd-universe label{display:block;font:12px system-ui;color:#ddd;margin:8px 0}.gd-head,.gd-reference{margin-bottom:8px}.gd-reference article{min-height:56px;padding-bottom:12px}.gd-reference svg{opacity:.3}#gdUniverse{max-height:630px;overflow:auto}#gdUniverse button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 5px;gap:5px;border-bottom:1px solid #303638;border-radius:0;color:#e6e8e6}#gdUniverse button[hidden]{display:none}#gdUniverse .gd-price{font:10px monospace;text-align:right}#gdUniverse [data-move=up]{color:#70d4aa}#gdUniverse [data-move=down]{color:#f19789}#gdCanvas{height:clamp(320px,47vh,650px)}#gdAnalyse{margin:8px}#gdDraftStatus{font-size:12px;padding:0 8px}.gd-chat select,#gdGroup{max-width:100%}
+@media(max-width:1150px){#gdResearch .gd-layout{grid-template-columns:155px minmax(0,1fr)}.gd-chat{grid-column:1/-1}.gd-chat iframe{height:420px}}
+@media(max-width:650px){#gdResearch .gd-layout{display:flex;flex-direction:column}#gdResearch .gd-layout>*{width:100%;box-sizing:border-box}#gdUniverse{max-height:150px}}

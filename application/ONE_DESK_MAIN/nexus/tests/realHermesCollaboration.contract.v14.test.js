@@ -12,7 +12,7 @@ class ProtocolStub{
  send(json){const packet=JSON.parse(json);this.commands.push(packet);
   const result=(value)=>queueMicrotask(()=>this.fire('message',{data:JSON.stringify({id:packet.id,result:value})}));
   if(packet.method==='runtime.describe'){result({session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}});return;}
-  if(packet.method==='session.create'){result({session_id:'runtime-session-'+(++this.sessionCount)});return;}
+  if(packet.method==='session.create'){result({session_id:'runtime-session-'+(++this.sessionCount),info:{enabled_toolsets:['web']}});return;}
   if(packet.method==='prompt.submit'){
    const index=this.commands.filter(cmd=>cmd.method==='prompt.submit').length;
    seen['prompt'+index]=packet.params.text;

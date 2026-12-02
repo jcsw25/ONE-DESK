@@ -1,15 +1,15 @@
 /* Directive 019: extend existing dark-teal Jarvis panel, no layout replacement. */
 .jarvis-autoloop-v019{margin-top:18px;padding:18px;border:1px solid rgba(75,209,194,.3);border-radius:14px;background:rgba(0,58,70,.24)}
-.jarvis-autoloop-v019 h2{margin:.2rem 0 .55rem;font-size:1.2rem;color:#ebfcfb}
-.jarvis-autoloop-v019 p{color:#a7c9cb;font-size:.87rem;line-height:1.45}
+.jarvis-autoloop-v019 h2{margin:.2rem 0 .55rem;font-size:1.2rem;color:#f4f4f3}
+.jarvis-autoloop-v019 p{color:#bebbb4;font-size:.87rem;line-height:1.45}
 .jarvis-autoloop-v019 .j019-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}
-.jarvis-autoloop-v019 label{color:#c7e5e3;display:inline-flex;align-items:center;gap:7px;font-size:.84rem}
-.jarvis-autoloop-v019 input[type=number]{width:72px;border:1px solid #3d6b73;background:#092832;color:#f7ffff;border-radius:5px;padding:5px}
-.jarvis-autoloop-v019 input[type=checkbox]{accent-color:#18a99c}
-.jarvis-autoloop-v019 button{padding:9px 12px;border-radius:7px;border:1px solid #3b8490;background:#0d4b52;color:#dffcf8;cursor:pointer}
-.jarvis-autoloop-v019 button:hover{background:#135d63}
-.jarvis-autoloop-v019 button.secondary{background:#0c2934}
+.jarvis-autoloop-v019 label{color:#d9d7d3;display:inline-flex;align-items:center;gap:7px;font-size:.84rem}
+.jarvis-autoloop-v019 input[type=number]{width:72px;border:1px solid #5f5d59;background:#2e2d2b;color:#fbfbfb;border-radius:5px;padding:5px}
+.jarvis-autoloop-v019 input[type=checkbox]{accent-color:#b17f10}
+.jarvis-autoloop-v019 button{padding:9px 12px;border-radius:7px;border:1px solid #ba8611;background:#3f3d3a;color:#efeeec;cursor:pointer}
+.jarvis-autoloop-v019 button:hover{background:#494744}
+.jarvis-autoloop-v019 button.secondary{background:#312f2d}
 .jarvis-autoloop-v019 .j019-state{font-size:.76rem;color:#f3e4b3;border:1px solid #927b48;border-radius:99px;padding:5px 9px}
-.jarvis-autoloop-v019 .j019-state.active{color:#8befcb;border-color:#3a987c}
-.jarvis-autoloop-v019 #j019Queue{max-height:170px;overflow:auto;padding:8px;border:1px solid #28515b;border-radius:7px;background:#061c25}
+.jarvis-autoloop-v019 .j019-state.active{color:#f4d286;border-color:#c08a12}
+.jarvis-autoloop-v019 #j019Queue{max-height:170px;overflow:auto;padding:8px;border:1px solid #4f4d49;border-radius:7px;background:#272625}
 .jarvis-autoloop-v019 #j019Queue p{margin:5px 0}

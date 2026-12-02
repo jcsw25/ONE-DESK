@@ -4,7 +4,7 @@
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id);
- const views={command:'Command Center',research:'Research Committee',meeting:'Hourly Meeting Room',messenger:'JARVIS',agents:'Agent Messenger',community:'Community',trading:'Trading Desk',tool:'Specialist Tools',performance:'Performance & Intelligence',operations:'System & Operations'};
+ const views={command:'Command Center',research:'Research Committee',room:'Living Research Room',watchlist:'Watchlist',meeting:'Hourly Meeting Room',messenger:'JARVIS',agents:'Agent Messenger',community:'Community',trading:'Trading Desk',tool:'Specialist Tools',performance:'Performance & Intelligence',operations:'System & Operations'};
  let state=null,inflight=false,updatedAt=0,controller=null;
  let workflowRequestId=null;
  const actionRequestIds=new Map();

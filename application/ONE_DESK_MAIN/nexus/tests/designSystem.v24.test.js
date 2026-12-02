@@ -7,7 +7,10 @@ test('historical v24 design remains preserved, and ONE DESK 8.4 consistently ove
  const css=read('luna-design-v24.css');
  assert.match(css,/--ld-bg:#0a0e13/);assert.match(css,/prefers-reduced-motion/);assert.match(css,/focus-visible/);
  assert.match(css,/@media\(max-width:760px\)/);
- for(const f of pages){const html=read(f);assert.match(html,/data-luna-ui="v24"/);assert.match(html,/href="\/luna-design-v24\.css\?v=24"/);const lastStyle=html.lastIndexOf('rel="stylesheet"');if(html.includes('one-desk-embedded-v840.css')){assert(html.indexOf('one-desk-embedded-v840.css')>=lastStyle,'ONE DESK 8.4 skin must load last: '+f);}else assert(html.indexOf('luna-design-v24.css')>=lastStyle,`historical CSS retained: ${f}`);}
+ for(const f of pages){const html=read(f);assert.match(html,/data-luna-ui="v24"/);assert.match(html,/href="\/luna-design-v24\.css\?v=24"/);const styles=[...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map(match=>match[0]);
+   assert.match(styles.at(-1),/desk-charcoal\.css/,'The active theme loads last on '+f);
+   if(html.includes('one-desk-embedded-v840.css')) assert(html.indexOf('luna-design-v24.css')<html.indexOf('one-desk-embedded-v840.css'));
+ }
 });
 test('Mission Control retains core services and keeps non-primary workspaces available via More tools',()=>{
  const html=read('mission-control.html');

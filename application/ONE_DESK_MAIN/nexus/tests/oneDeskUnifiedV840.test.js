@@ -9,10 +9,10 @@ const read=name=>fs.readFileSync(path.join(pub,name),'utf8');
 const html=read('one-desk.html');
 const pageNames=['messaging.html','hourly-meeting-room.html','derivatives-terminal-v704.html'];
 
-test('seven owner-requested primary shortcuts and fixed shared nav',()=>{
+test('eight approved primary shortcuts including GD04-C Watchlist and fixed shared nav',()=>{
  const nav=html.match(/<nav id="primaryNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];assert.ok(nav);
- assert.equal((nav.match(/<a /g)||[]).length,7);
- for(const [name,href] of [['Command Center','#command'],['Research Committee','#research'],['Hourly Meeting Room','#meeting'],['Agent Messenger','#agents'],['JARVIS','#messenger'],['Community','#community'],['Trading Desk','#trading']]){
+ assert.equal((nav.match(/<a /g)||[]).length,8);
+ for(const [name,href] of [['Command Center','#command'],['Research Committee','#research'],['Watchlist','#watchlist'],['Hourly Meeting Room','#meeting'],['Agent Messenger','#agents'],['JARVIS','#messenger'],['Community','#community'],['Trading Desk','#trading']]){
   assert.ok(nav.includes(name));assert.ok(nav.includes(`href="${href}"`));
  }
  assert.doesNotMatch(nav,/Performance|System &amp; Operations|Legacy/);
@@ -28,7 +28,7 @@ test('research and meeting are two views of the same durable institution, not du
 });
 test('existing actual Hermes meeting controls and schedule persist in mounted service',()=>{
  const room=read('hourly-meeting-room.html');const service=read('investment-committee-v60.js');
- for(const id of ['vRun','vToggle','vAgenda','vHistory','v63LiveScroll','vRefresh'])assert.ok(room.includes(`id="${id}"`),id);
+ for(const id of ['vRun','vToggle','vDirective','recommendedTopics','vHistory','v63LiveScroll','vRefresh'])assert.ok(room.includes(`id="${id}"`),id);
  for(const endpoint of ['\/status','\/meeting/','\/control','\/run'])assert.ok(service.includes(endpoint),endpoint);
  assert.ok(service.includes("BASE='/api/investment-committee-v60'"));
 });
@@ -89,13 +89,13 @@ test('Community uses original backend, is primary, and direct visits route into 
  assert.match(community,/one-desk\.html#community/);
  assert.match(read('one-desk-v840.js'),/community:'communityFrame'/);
 });
-test('original dark teal style survives in main and all embedded active pages',()=>{
+test('charcoal dashboard and amber accents apply to the shell and embedded workspaces',()=>{
  const main=read('one-desk-v840.css'),embedded=read('one-desk-embedded-v840.css'),evolution=read('one-desk-evolution-v850.css');
- assert.match(html,/name="theme-color" content="#07141d"/);
+ assert.match(html,/name="theme-color" content="#202427"/);
  assert.match(main,/color-scheme:dark/);
  assert.match(embedded,/color-scheme:dark/);
- assert.match(embedded, /--msg-accent:#50ddce/);
- assert.match(embedded, /--hc-gold:#50ddce/);
+ assert.match(embedded, /--msg-accent:#edb740/);
+ assert.match(embedded, /--hc-gold:#edb740/);
  assert.doesNotMatch(main,/background:#fff/);
  assert.doesNotMatch(embedded,/background:#fff/);
  assert.doesNotMatch(evolution,/background:white/);

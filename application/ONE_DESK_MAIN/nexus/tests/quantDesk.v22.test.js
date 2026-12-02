@@ -25,7 +25,7 @@ test('research chat adds two desk pilots and independent Grey without altering t
  assert.equal(groups.eligible.has('Hale'),false);assert.equal(groups.eligible.has('Meridian'),true);assert.equal(groups.eligible.has('Circuit'),true);assert.equal(groups.eligible.has('Grey'),true);
  assert.deepEqual(groups.members(['Meridian','Circuit']),['Meridian','Circuit']);
  assert.throws(()=>groups.members(['Hale']),/Unknown/);
- const m=makePrompt('Meridian','Are there evidence gaps?',[],true);assert.match(m,/independent quantitative|quantitative|falsifiable/i);assert.match(m,/no research tools/i);assert.match(m,/no.*order/i);
+ const m=makePrompt('Meridian','Are there evidence gaps?',[],true);assert.match(m,/independent quantitative|quantitative|falsifiable/i);assert.match(m,/public web research tools/i);assert.match(m,/no.*order/i);
 });
 test('long paper plan passes conservative math only with fresh server quote and enabled paper ledger',()=>{
  const v=risk.validate(plan,{quote,paper,now});assert.equal(v.verdict,'PAPER_REVIEW_ELIGIBLE');assert.equal(v.executionInitiated,false);assert.equal(v.liveOrderAuthority,false);assert.equal(v.metrics.grossStopLossUsd,40);assert.equal(v.metrics.modeledRoundTripCostsUsd,3);assert.equal(v.metrics.worstCaseLossUsd,43);assert.equal(v.metrics.netRewardRisk,1.79);

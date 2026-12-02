@@ -30,7 +30,7 @@ test('core trading, meeting, messaging and Hermes controls remain connected to e
   ['derivatives-terminal-v704.html',['candles','volume','orderForm','place','audit','observe','positions','orders']],
   ['messaging.html',['msgForm','msgSend','msgText','msgContactList','msgNewGroup','msgMessages']],
   ['institutional-intelligence-v70.html',['startMeeting','meetingPicker','executionMonitor','retryFailed','resumeMeeting','forecastRows']],
-  ['hourly-meeting-room.html',['vRun','vRefresh','vAgenda','vToggle']],
+  ['hourly-meeting-room.html',['vRun','vRefresh','vDirective','recommendedTopics','vToggle']],
   ['trading-terminal-v691.html',['runAgents','orderLeverage','priceCanvas','asks','bids','orderForm']]
  ]){const html=read(f);for(const id of ids)assert.ok(html.includes('id="'+id+'"'),`${f}: ${id}`);}
 });

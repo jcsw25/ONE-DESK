@@ -1,5 +1,5 @@
 'use strict';
-/** OD-DIRECTIVE-016 — JARVIS development director.
+/** OD-DIRECTIVE-016 â€” JARVIS development director.
  * Genuine, durable project observations and a messenger/control plane over the
  * EXISTING Genesis Git/Hermes engineering tools. No model authority is inferred.
  * Browser-close independence requires the local Node process to remain running;
@@ -73,7 +73,7 @@ function create({root=path.resolve(__dirname,'../..'),directory,genesis,now=Date
   addIssue({title:'Verify a genuine OS-isolated engineering test runner',description:'v9 Git worktrees isolate source changes, not execution privileges. Unattended execution of model-modified JavaScript must remain blocked until an independently validated OS sandbox exists.',priority:98,evidence:e,risk:'SECURITY_GATE'});
   addIssue({title:'Complete authentic Windows/Hermes engineering acceptance',description:'v9 model-directed engineering passed controlled fixture tests, but an actual Hermes tool cycle and Windows process recovery have not been verified.',priority:94,evidence:e,risk:'EXTERNAL_ENVIRONMENT'});
   addIssue({title:'Measure autonomous code improvement on unseen application defects',description:'The version 9 acceptance record states that unfamiliar real-world repair, held-out learning and a broad autonomous release candidate are unverified.',priority:88,evidence:['OD_GENESIS_015_IMPLEMENTATION_AND_ACCEPTANCE.md'],risk:'EVALUATION'});
-  addIssue({title:'Recover complete directive 001–015 originals',description:'The project contains historical references and implementation reports but does not establish that all fifteen standalone original directives are available in full.',priority:80,evidence:['OD_GENESIS_015_SOURCE_AUDIT.md'],risk:'HISTORY_GAP'});
+  addIssue({title:'Recover complete directive 001â€“015 originals',description:'The project contains historical references and implementation reports but does not establish that all fifteen standalone original directives are available in full.',priority:80,evidence:['OD_GENESIS_015_SOURCE_AUDIT.md'],risk:'HISTORY_GAP'});
   addIssue({title:'Build a verified staging-to-release integration gate',description:'Genesis produces independently tested candidate Git commits but v9 does not merge or deploy them. Add compatibility checks, owner-reviewed staging, signed package verification, release notes and rollback without automatic publication.',priority:86,evidence:['OD_GENESIS_015_ARCHITECTURE.md'],risk:'RELEASE_INTEGRATION'});
  }
  function scan({runTrustedTests=false}={}){
@@ -117,6 +117,8 @@ function create({root=path.resolve(__dirname,'../..'),directory,genesis,now=Date
  function status(){const g=genesis.status();return {format:FORMAT,enabled:db.enabled,workerRunning:!stopped,workerMode:autoTimer?'IN_PROCESS_INTERVAL':'MANUAL_IN_PROCESS',lastError:db.lastError,cycles:copy(db.cycles),audit:db.audit?{at:db.audit.at,knownSources:db.audit.sources.filter(x=>x.accessible).length,completeDirectives:db.audit.directives.filter(x=>x.completeOriginalVerified).length,missingExactDirectives:db.audit.directives.filter(x=>!x.completeOriginalVerified).map(x=>x.id)}:null,
   issues:copy(db.issues.slice(-60)),messages:copy(db.messages.slice(-70)),releases:copy(db.releases.slice(-8)),strategic:strategy?strategy.status():null,genesis:{mandateActive:g.enabled,osSandbox:g.osSandbox,taskCount:g.tasks.length,reviewReady:g.tasks.filter(x=>x.state==='REVIEW_READY').length},
   limits:['No unapproved paid model calls','No automatic production deployment','No automated execution of model-edited JavaScript without separate consent','The local server must remain running to execute cycles']};}
+ function recommendations(){const items=db.issues.filter(x=>x.status==='PROPOSED').sort((a,b)=>b.priority-a.priority).slice(0,3);
+  return items.length?items.map((i,n)=>(n+1)+'. '+i.title+' â€” '+i.description+' (source: '+i.source+', ticket '+i.id+')').join('\n'):'No open proposals are recorded. Use Run trusted tests to collect a fresh observation.';}
  function send(text){text=clean(text,1600);if(!text)throw Error('JARVIS_EMPTY_MESSAGE');const lower=text.toLowerCase();
   const user={id:crypto.randomUUID(),role:'OWNER',text,at:stamp()};db.messages.push(user);store('OWNER_MESSAGE_RECEIVED',{id:user.id,hash:hash(text)});
   let answer;
@@ -127,14 +129,15 @@ function create({root=path.resolve(__dirname,'../..'),directory,genesis,now=Date
    else if(/\b(resume|restart monitoring)\b/.test(lower)){toggle(true);answer='Read-only monitoring and backlog planning resumed. Paid model calls and executable code changes remain subject to Genesis permissions.';}
    else if(/\b(prepare|release|package)\b/.test(lower)&&/\brelease\b/.test(lower)){const r=releasePreview();answer=r.tasks.length?`Release ${r.id} prepared as a review-only manifest with ${r.tasks.length} verified Genesis candidate(s). No production merge, ZIP, or publication occurred.`:'No new verified Genesis candidates are ready to package. I have not created an empty release.';}
    else if(/\b(audit|history|directive 00|directives)\b/.test(lower)){const a=historicalAudit();answer=`Source inventory complete: ${a.sources.filter(s=>s.accessible).length} reference documents accessible; ${a.directives.filter(x=>x.completeOriginalVerified).length}/15 original directives verified in full. Historical reports are not substitutes for missing originals. Git checkpoint: ${a.repositoryHead||'UNAVAILABLE'}.`;}
-   else if(/\b(scan|check|health|test)\b/.test(lower)){const r=scan({runTrustedTests:/\b(test|regression)\b/.test(lower)});answer=`Observed ${r.checks.length} real system checks. ${r.checks.map(c=>c.id+': '+c.status).join(' · ')}. No model dispatch or trading activity.`;}
+   else if(/\b(scan|check|health|test)\b/.test(lower)){const r=scan({runTrustedTests:/\b(test|regression)\b/.test(lower)});answer=`Observed ${r.checks.length} real system checks. ${r.checks.map(c=>c.id+': '+c.status).join(' Â· ')}. No model dispatch or trading activity.`;}
    else if(/\b(status|progress|happening|doing|completed|this week)\b/.test(lower)){const s=status();answer=`Jarvis worker: ${s.workerRunning?'running in local process':'stopped'}; routine scheduler ${s.enabled?'enabled':'paused'}. Genesis mandate ${s.genesis.mandateActive?'active':'inactive'}. Issues: ${s.issues.length}; verified candidates: ${s.genesis.reviewReady}. Last planning: ${s.cycles.planning||'not run'}. Windows/Hermes acceptance is still unverified.`;}
-   else if(/\b(improve|recommend|weakness|priorit|roadmap|next)\b/.test(lower)){const a=db.issues.filter(x=>x.status==='PROPOSED').sort((x,y)=>y.priority-x.priority).slice(0,4);answer=a.length?'Highest-priority evidenced improvements: '+a.map(x=>`${x.id} (${x.priority}) ${x.title}`).join(' | ')+'. Approve individual issues by ID when ready.':'No proposals yet. Run an historical audit to build the evidence backlog.';}
+   else if(/improv|recommend|weakness|priorit|roadmap|next/.test(lower)){answer=recommendations();}
    else if(/\b(work on|start implementing|develop|fix|investigate|build)\b/.test(lower)){
     const i=addIssue({title:text.slice(0,160),description:'Owner-requested development objective. Inspect original code and record evidence before editing; do not claim work completed based only on this conversation.',priority:75,source:'OWNER_MESSENGER',evidence:[`messenger:${user.id}`],risk:'REVIEW_REQUIRED'});
     answer=`Created tracked request ${i.id}. No source was modified by this message. I will inspect and prioritize it; exact file scope and a bounded engineering mandate are required before Genesis can execute changes.`;
    }
-   else {answer='I can inspect historical records, report status, monitor trusted tests, manage improvement tickets, prepare a consolidated release manifest, and relay approved issues into Genesis. For an engineering request, describe what to investigate or fix; I will record it rather than fabricate a model answer.';}
+   else {answer='What part of ONE DESK would you like to improve? My current recommendations from the local monitor are:\n'+recommendations();}
+
   }catch(error){answer='The request was not completed: '+clean(error.message,180);db.lastError=clean(error.message,180);}
   const response={id:crypto.randomUUID(),role:'JARVIS',text:answer,at:stamp(),verifiedAgentExecution:false};db.messages.push(response);
   if(db.messages.length>300)db.messages=db.messages.slice(-280);

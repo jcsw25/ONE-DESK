@@ -16,7 +16,7 @@ class FakeSocket{
  addEventListener(type,fn){(this.events[type]??=[]).push(fn)}
  fire(type,obj){for(const f of this.events[type]||[])f(obj)}
  send(json){const msg=JSON.parse(json);this.sent.push(msg);if(msg.method==='runtime.describe')queueMicrotask(()=>this.fire('message',{data:JSON.stringify({id:msg.id,result:{session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}}})}));
- if(msg.method==='session.create'){this.number=(this.number||0)+1;queueMicrotask(()=>this.fire('message',{data:JSON.stringify({id:msg.id,result:{session_id:'sid'+this.number}})}));}
+ if(msg.method==='session.create'){this.number=(this.number||0)+1;queueMicrotask(()=>this.fire('message',{data:JSON.stringify({id:msg.id,result:{session_id:'sid'+this.number,info:{enabled_toolsets:['web']}}})}));}
  if(msg.method==='prompt.submit'){
   queueMicrotask(()=>this.fire('message',{data:JSON.stringify({id:msg.id,result:{admitted:true}})}));
   queueMicrotask(()=>this.fire('message',{data:JSON.stringify({method:'event',params:{session_id:msg.params.session_id,type:'message.complete',payload:{text:'A research-only model response',status:'complete'}}})}));
@@ -32,14 +32,14 @@ test('real protocol client uses distinct sessions and reuses Rachel session',asy
  const creations=FakeSocket.last.sent.filter(x=>x.method==='session.create');
  assert.equal(creations.length,2);
  for(const packet of creations){
-  assert.deepEqual(packet.params.toolsets,[]);
+  assert.deepEqual(packet.params.toolsets,['web']);
   assert.equal(packet.params.model,'gpt-6.1-sol');
   assert.equal(packet.params.safe_mode,true);
   assert.equal(packet.params.ignore_user_config,true);
   assert.equal(packet.params.yolo,false);
   assert.equal(packet.params.accept_hooks,false);
   assert.equal(packet.params.checkpoints,false);
-  assert.equal(packet.params.max_turns,1);
+  assert.equal(packet.params.max_turns,6);
  }
  c.close();
 });
@@ -66,7 +66,7 @@ test('refuses a gateway that does not advertise toolset isolation',()=>{
  assert.throws(()=>assertResearchLaunchContract({session_create:{parameters:['client']}}),/SAFE_RESEARCH_SESSION_POLICY_UNAVAILABLE/);
  assert.throws(()=>assertResearchLaunchContract({session_create:true}),/SAFE_RESEARCH_SESSION_POLICY_UNAVAILABLE/);
  assert.equal(PILOT_LAUNCH.safe_mode,true);
- assert.deepEqual(PILOT_LAUNCH.toolsets,[]);
+ assert.deepEqual(PILOT_LAUNCH.toolsets,['web']);
 });
 class UnsupportedGatewaySocket extends FakeSocket{
  send(json){
@@ -99,7 +99,7 @@ class MisconfiguredGatewaySocket extends FakeSocket{
 }
 test('stops before a prompt if gateway reflects nonempty tool inventory',async()=>{
  const c=connect(connection,{WebSocketClass:MisconfiguredGatewaySocket});
- await assert.rejects(c.exchange({name:'Rachel',prompt:'Research'}),/GATEWAY_REPORTED_NONEMPTY_TOOLSETS/);
+ await assert.rejects(c.exchange({name:'Rachel',prompt:'Research'}),/GD05_WEB_TOOLSET_UNVERIFIED/);
  assert.equal(FakeSocket.last.sent.filter(x=>x.method==='prompt.submit').length,0);
  c.close();
 });

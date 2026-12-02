@@ -93,11 +93,12 @@ test('group never calls models if official event cannot be established',async t=
  const room=g.add({title:'NVIDIA',agents:['Rachel','Ray Dalio']});g.send(room.id,{body:prompt});await g.tick();await g.tick();
  assert.equal(calls,0);assert.equal(g.view(room.id).jobs.filter(x=>x.status==='failed').length,2);
 });
-test('direct agent prompt incorporates the verified source pack but no browsing/model tools',async t=>{
+test('direct agent prompt incorporates the verified source pack with public web research enabled',async t=>{
  const s=service(t),dir=tmp();t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const old=process.env.LUNA_HERMES_PROBE;process.env.LUNA_HERMES_PROBE='1';t.after(()=>old===undefined?delete process.env.LUNA_HERMES_PROBE:process.env.LUNA_HERMES_PROBE=old);
  let submitted=null;const mock=()=>{const ws=new EventEmitter();ws.readyState=1;ws.close=()=>ws.emit('close');ws.send=str=>{const m=JSON.parse(str);
-  if(m.method==='session.create')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:m.id,result:{session_id:'test-v58'}})));
+  if(m.method==='runtime.describe'){queueMicrotask(()=>ws.emit('message',JSON.stringify({id:m.id,result:{session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}}})));return;}
+        if(m.method==='session.create')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:m.id,result:{session_id:'test-v58',info:{enabled_toolsets:['web']}}})));
   else if(m.method==='prompt.submit'){submitted=m.params.text;queueMicrotask(()=>{ws.emit('message',JSON.stringify({id:m.id,result:{status:'queued'}}));ws.emit('message',JSON.stringify({method:'event',params:{type:'message.complete',session_id:'test-v58',payload:{text:'Sourced reasoning only',status:'complete'}}}));});}
  };return ws;};
  const events=[];await messenger.converse('Rachel',prompt,[],x=>events.push(x),{storageDirectory:dir,liveSourceService:s.api,gatewayDiscover:async()=>({state:'attached',connection:{url:'ws://127.0.0.1:123/api/ws',protocols:['hermes-gateway-v1']}}),gatewayConnect:async()=>mock()});

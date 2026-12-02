@@ -21,8 +21,9 @@ function gateway({resumeFailure=false,onPrompt=()=>{}}={}){
       const ws=new EventEmitter();ws.readyState=1;ws.close=()=>{ws.readyState=3;ws.emit('close');};
       ws.send=text=>{
         const msg=JSON.parse(text);
-        if(msg.method==='session.resume')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,...(resumeFailure?{error:{code:-1,message:'Unknown session after restart'}}:{result:{session_id:msg.params.session_id}})})));
-        else if(msg.method==='session.create')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_id:resumeFailure?'new-sid':'old-sid'}})));
+        if(msg.method==='runtime.describe'){queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}}})));return;}
+        if(msg.method==='session.resume')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,...(resumeFailure?{error:{code:-1,message:'Unknown session after restart'}}:{result:{session_id:msg.params.session_id,info:{enabled_toolsets:['web']}}})})));
+        else if(msg.method==='session.create')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_id:resumeFailure?'new-sid':'old-sid',info:{enabled_toolsets:['web']}}})));
         else if(msg.method==='prompt.submit'){
           onPrompt(msg.params);
           queueMicrotask(()=>{

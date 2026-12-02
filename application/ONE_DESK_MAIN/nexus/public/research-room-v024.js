@@ -1,0 +1,54 @@
+'use strict';
+(() => {
+ const $=x=>document.getElementById(x),node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;};
+ const set=(id,value)=>{if($(id))$(id).textContent=String(value??'—');};
+ let cases=[],selected=null,caseData=null,hermesReady=false,lastError=null;
+ async function get(url,options){const r=await fetch(url,{cache:'no-store',...options});const json=await r.json();if(!r.ok||json?.error)throw Error(json?.error||'Request failed');return json;}
+ function evidenceValue(el,label,value){const div=node('div','field');div.append(node('small','',label),node('p','',value??'No recorded information'));el.append(div);}
+ function paneText(title,msg){set('inspectorTitle',title);const b=$('inspectorBody');b.replaceChildren(node('p','empty',msg));}
+ async function checkHermes(){try{const s=await get('/api/hermes/connection-check');hermesReady=s.state==='reachable';const h=$('hermes');h.className='pill '+(hermesReady?'ready':'blocked');h.textContent=hermesReady?'Hermes gateway reachable (model completions still require receipts)':s.state==='disabled'?'Hermes probe disabled · statuses unverified':'Hermes '+(s.state||'unavailable');}
+  catch{hermesReady=false;const h=$('hermes');h.className='pill blocked';h.textContent='Hermes unavailable / unverified';}}
+ function effectiveColor(status){if(status==='ORANGE_PENDING_GATEWAY')return hermesReady?'green':'orange';if(status==='RED')return'red';if(status==='ORANGE')return'orange';return'gray';}
+ function effectiveLabel(status){if(status==='ORANGE_PENDING_GATEWAY')return hermesReady?'DISPATCH ACTIVE':'GATEWAY UNVERIFIED';if(status==='COMPLETED')return'COMPLETED';return ({RED:'BLOCKED',ORANGE:'WAITING',GRAY:'IDLE'})[status]||'IDLE';}
+ function deskAgent(agent){const status=agent.status||'GRAY',color=effectiveColor(status),label=effectiveLabel(status),button=node('button','desk');button.type='button';button.title='Inspect '+agent.name;
+  const indicator=node('div','indicator');indicator.append(node('i','light '+color),node('span','',label));button.append(indicator);
+  const avatar=node('div','portrait-wrap');const img=node('img');img.src=agent.avatar||'/agent-avatars/'+agent.name.toLowerCase().replaceAll(' ','-')+'.webp';img.alt=agent.name+' illustrated avatar';img.loading='lazy';img.addEventListener('error',()=>{img.remove();avatar.append(node('span','initials',agent.name.slice(0,1)));},{once:true});avatar.append(img);button.append(avatar);
+  button.append(node('div','name',agent.name),node('div','role',agent.role),node('div','workstation'),node('div','assignment',agent.activity?.assignment?'Assigned case work':'No recorded active case task'));
+  button.addEventListener('click',()=>{document.querySelectorAll('.desk').forEach(d=>d.classList.remove('active'));button.classList.add('active');inspect(agent);});return button;}
+ function inspect(agent){const b=$('inspectorBody');b.replaceChildren();set('inspectorTitle',agent.name+' · desk file');evidenceValue(b,'Specialization',agent.role+' · '+agent.expertise);
+  const a=agent.activity;evidenceValue(b,'Execution state',effectiveLabel(agent.status));evidenceValue(b,'Current assignment',a?.assignment||'No recorded task for this case');evidenceValue(b,'Completed task count',a?.completed??0);
+  evidenceValue(b,'Latest authenticated completion receipt',a?.latestReceipt||'No receipt recorded');
+  const msgs=(caseData?.source?.messages||[]).filter(m=>m.from===agent.name);if(!msgs.length)evidenceValue(b,'Communications','No verified messages in this case.');
+  for(const m of msgs.slice(-10)){const card=node('div','evidence');card.append(node('strong','',m.kind+' · '+(m.at||'time unavailable')+' · receipt '+m.receiptId),node('p','',m.text),node('small','',m.sourceRefs.length?'Evidence references: '+m.sourceRefs.join(', '):'No source references; agent opinion not a verified fact'));b.append(card);}
+  if(agent.name!=='Hale'){const open=node('a','office-link','Open authenticated chat with '+agent.name);open.href='/messaging.html?embed=one-desk&agent='+encodeURIComponent(agent.name);open.target='_blank';open.rel='noopener noreferrer';b.append(open);
+   const task=node('button','desk-assignment','Record research assignment request');task.type='button';task.addEventListener('click',async()=>{const q=window.prompt('Enter research task for '+agent.name+'. This records an intake request, NOT proof of execution:');if(!q||q.trim().length<15)return;try{const r=await get('/api/v024/cases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:agent.name+' research request '+Date.now(),objective:q,requestedAssignee:agent.name,priority:'NORMAL'})});set('officeMessage','Owner request '+r.id+' recorded for '+agent.name+'. No model or financial execution authorised.');await refresh();}catch(e){set('officeMessage','BLOCKED: '+e.message);}});b.append(task);}
+ }
+ function renderRooms(){const root=$('roomList');root.replaceChildren();if(!cases.length){root.append(node('p','empty','No research cases yet. Create a case to establish an auditable research objective.'));return;}
+  for(const c of cases){const b=node('button','room-item'+(selected===c.id?' active':''));b.type='button';b.append(node('strong','',c.title),node('small','',c.origin+' · '+(c.symbol||'INDUSTRY / THEME')),node('span','status',c.status+' · '+(c.progress?.completed||0)+'/'+(c.progress?.total||0)+' verified steps'));b.addEventListener('click',()=>void choose(c.id));root.append(b);}}
+ function showCaseDetail(){const c=caseData;if(!c)return;set('roomTitle',c.title);set('roomSubtitle',c.objective);set('roomStatus',c.status);const desk=$('deskGrid');desk.replaceChildren();
+  const team=c.deskRoster||[];const active=team.filter(a=>a.activity),idle=team.filter(a=>!a.activity&&['Rachel','Sigma','Axiom','Alex','Amelia','Victor','Chloe','Ethan','Julian','Sophia','Claire','Natalie'].includes(a.name));
+  for(const a of [...active,...idle].filter((x,i,arr)=>arr.findIndex(y=>y.name===x.name)===i).slice(0,16))desk.append(deskAgent(a));
+  if(!desk.children.length)desk.append(node('p','empty','No agent identities are available from the authenticated registry.'));
+  const b=$('activity');b.replaceChildren();const messages=c.source?.messages||[];const events=c.source?.sourceEvents||[];
+  if(!messages.length&&!events.length)b.append(node('p','empty','No genuine V830 agent messages or dispatch events have been recorded for this case.'));
+  for(const m of messages){const d=node('article','activity-card');d.append(node('small','',m.kind+' · '+m.from),node('p','',m.text),node('code','',`Receipt ${m.receiptId} · ${m.sourceRefs.length} source links`));b.append(d);}
+  for(const e of events.slice(-12).reverse()){const d=node('article','activity-card');d.append(node('small','',e.at),node('b','',e.type),node('p','',`V830 source event #${e.sourceEvent}`));b.append(d);}
+  const p=$('proposeV830');p.hidden=!!c.jobId||!['BTC','ETH','SOL','DOGE'].includes(c.symbol);paneText('Source report',c.source?.report?c.source.report.conclusion:'No completed, receipt-backed synthesis in this case.');
+  if(c.source?.report){const x=$('inspectorBody');evidenceValue(x,'Synthesis receipt',c.source.report.receiptId);evidenceValue(x,'Committee',c.source.report.committeeEligible?'Eligible':'No authorised committee handoff');}
+  set('officeMessage',c.jobId?'Linked to real V830 job '+c.jobId+'. All model spending remains under its original Owner mandate.':c.symbol&&['BTC','ETH','SOL','DOGE'].includes(c.symbol)?'V830 proposal can be created; this does not authorise dispatch.':'Durable intake only. Broader market model tools and verified fundamentals are not currently connected.');
+ }
+ async function choose(id){selected=id;try{caseData=await get('/api/v024/cases/'+encodeURIComponent(id));showCaseDetail();renderRooms();}catch(e){set('officeMessage','Research ledger BLOCKED: '+e.message);}}
+ async function refresh(){try{const [s,c]=await Promise.all([get('/api/v024/status'),get('/api/v024/cases')]);cases=c.cases||[];set('caseCount',s.cases);set('linkedCount',s.linkedV830Jobs);set('challengeCount',s.substantiveChallengeCases);set('coverage',s.market?.rawMarketDataCoverage||'UNVERIFIED');
+   if(!selected&&cases.length)selected=cases[0].id;renderRooms();if(selected&&cases.some(c=>c.id===selected))await choose(selected);
+   lastError=null;}catch(e){lastError=e.message;set('officeMessage','GD04 status unavailable: '+lastError);}}
+ $('intakeForm').addEventListener('submit',async e=>{e.preventDefault();set('intakeMessage','Validating and persisting intake…');try{const meetingId=$('meetingId').value.trim();const endpoint=meetingId?'/api/v024/meeting-referrals':'/api/v024/cases';
+ const out=await get(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:$('caseTitle').value,objective:$('caseObjective').value,symbol:$('symbol').value,priority:$('priority').value,...(meetingId?{meetingId}:{})})});selected=out.id;set('intakeMessage','Saved case '+out.id+' — no paid agent work initiated.');await refresh();}catch(err){set('intakeMessage','BLOCKED: '+err.message);}});
+ $('proposeV830').addEventListener('click',async()=>{if(!selected)return;set('officeMessage','Creating a V830 proposal only; separate Owner mandate and approval still required.');try{await get('/api/v024/cases/'+encodeURIComponent(selected)+'/v830-proposal',{method:'POST'});await refresh();set('officeMessage','V830 proposal recorded. Authorise and execute it through the existing Research Committee controls.');}catch(e){set('officeMessage','BLOCKED: '+e.message);}});
+ $('catalogForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('catalogQuery').value;set('catalogMessage','Requesting source-backed search…');$('catalogResults').replaceChildren();try{const r=await get('/api/v024/catalog/search?q='+encodeURIComponent(q));set('catalogMessage',r.status+(r.reason?' · '+r.reason:'')+' · '+(r.items||[]).length+' provider-discovered symbols (not validated valuations)');
+   for(const i of (r.items||[]).slice(0,24)){const row=node('div','catalog-row'),txt=node('div');txt.append(node('strong','',i.name+' ('+i.symbol+')'),node('small','',i.exchange+' · '+(i.currency||'currency unknown')+' · '+i.source));row.append(txt,node('span','',i.assetClass));$('catalogResults').append(row);}
+   if(!r.items?.length)$('catalogResults').append(node('p','empty','No verified instruments returned. Configure an approved market-data provider, or use a different supported term.'));
+  }catch(err){set('catalogMessage','Search BLOCKED: '+err.message);}});
+ $('refresh').addEventListener('click',async()=>{await checkHermes();await refresh();});
+ async function init(){await checkHermes();await refresh();setInterval(()=>void refresh(),12000);setInterval(()=>void checkHermes(),24000);}
+ void init();
+})();

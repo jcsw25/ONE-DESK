@@ -29,10 +29,11 @@ test('the Hermes conversation uses authenticated create, prompt.submit and real 
   const mock=()=>{
     const ws=new EventEmitter();ws.readyState=1;ws.close=()=>{ws.emit('close');};
     ws.send=str=>{
-      const msg=JSON.parse(str);if(msg.method==='session.create'){
+      const msg=JSON.parse(str);if(msg.method==='runtime.describe'){queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}}})));return;}
+        if(msg.method==='session.create'){
         requestIds.push(msg.params.request_id);
-        queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_id:'test-sid'}})));
-      }else if(msg.method==='session.resume')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_id:'test-sid'}})));
+        queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_id:'test-sid',info:{enabled_toolsets:['web']}}})));
+      }else if(msg.method==='session.resume')queueMicrotask(()=>ws.emit('message',JSON.stringify({id:msg.id,result:{session_id:'test-sid',info:{enabled_toolsets:['web']}}})));
       else if(msg.method==='prompt.submit'){
         submissions.push(msg);
         queueMicrotask(()=>{

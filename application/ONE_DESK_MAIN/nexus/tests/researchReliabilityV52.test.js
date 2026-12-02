@@ -81,7 +81,7 @@ test('v5.2 established Hermes socket is terminated by cancellation after prompt 
   fake.terminate=()=>{terminated++;fake.close();};
   const rpcResult=msg=>{
    if(msg.method==='runtime.describe')return {session_create:{parameters:['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints']}};
-   if(msg.method==='session.create')return {session_id:'v52-test-session',info:{enabled_toolsets:[]}};
+   if(msg.method==='session.create')return {session_id:'v52-test-session',info:{enabled_toolsets:['web']}};
    if(msg.method==='prompt.submit'){observedSubmit=msg.params;triggerSubmit();return {admission_id:'test-admitted'};}
    return {};
   };

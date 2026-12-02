@@ -28,3 +28,7 @@ Historical v6.10 Telegram/v6.11 Community reports were not source-verified to ha
 - Real-money trading remains disabled.
 
 The project history report rates GD03 **7.0/10 provisionally** on an analyst five-dimension maturity rubric and covers **38 release stages**. That is not proof of a 7/10 probability of profitable trading or independently certified operational readiness.
+
+
+## GD04 — Directive 024 (22 November 2026)
+Partial, source-integrated GD04 cumulative development candidate. New case journal + UI and optional source provider symbol discovery, not the full autonomous investment institution. See `application/ONE_DESK_MAIN/GD04_DIRECTIVE_024_IMPLEMENTATION_AND_ACCEPTANCE.md` for actual 14/14 GD04 tests and total 1,153/1,159 passing (5 inherited fails, 1 skip). GD03 is preserved as the base; Directive 023 is **proposed**, not retrospectively assumed implemented. GitHub remote branch publishing is blocked by connector HTTP 403 and not misrepresented as successful.

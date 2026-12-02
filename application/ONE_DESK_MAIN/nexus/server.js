@@ -25,6 +25,8 @@ app.get('/one-desk', (_request, response) => response.redirect(302, '/one-desk.h
 // Old forum bookmarks enter the new institution-wide Community, not the 14-seat legacy UI.
 app.get('/forum.html',(_req,res)=>res.redirect(302,'/community.html')); 
 app.use(express.static(path.join(__dirname, 'public')));
+require('./institution/marketSeriesGD05').attach(app);
+require('./institution/globalHistoryGD05').attach(app);
 require('./runtimeReadiness').attach(app);
 // Read-only Hermes gateway discovery (disabled by default; no agent execution).
 require('./hermesGatewayProbe').attach(app);
@@ -190,6 +192,30 @@ app.get('/api/v022/hale',gd03Respond(()=>haleV022Service.status()));
 app.get('/api/v022/hale/incidents/:id',gd03Respond(req=>haleV022Service.incident(req.params.id)));
 // This is only reconciliation of pre-existing V830 records; no model calls or financial mutations.
 app.post('/api/v022/sync',gd03Respond(()=>investmentV022Service.sync()));
+// GD04 / Directive 024: local durable research intake and truthful Living Research Room.
+// Reuses existing V830/Hermes research execution; never grants model or financial authority.
+const globalMarketCatalogV024=require('./institution/globalMarketCatalogV024');
+const marketCatalogV024=globalMarketCatalogV024.create();
+const researchRoomV024=require('./institution/researchRoomV024');
+const researchRoomServiceV024=researchRoomV024.create({
+ directory:path.join(__dirname,'data','research-v024'),
+ autonomy:autonomyV830Service,market:marketCatalogV024,
+ meetingService:committeeV70Service,oversight:haleV022Service});
+researchRoomV024.attach(app,{service:researchRoomServiceV024,catalog:marketCatalogV024});
+// GD04-C: additive 15-minute public discovery + owner-budgeted receipt-backed CEO/CIO reviews.
+// This is a watchlist/news lead monitor, NOT a second autonomous investment scheduler.
+// Existing V830/Hermes remains the actual paid research engine; V70 the meeting source.
+const watchlistV024C=require('./institution/watchlistV024C');
+let gd04cFeeds=[];
+try{const f=JSON.parse(process.env.GD04C_NEWS_FEEDS_JSON||'[]');if(Array.isArray(f))gd04cFeeds=f.filter(x=>typeof x==='string'&&/^https:\/\/[^\s]+$/.test(x)).slice(0,10);}catch{/* no external requests without valid local owner feed configuration */}
+const watchlistServiceV024C=watchlistV024C.create({
+ directory:path.join(__dirname,'data','watchlist-v024c'),
+ model:autonomyV830.hermesAdapter({directory:path.join(__dirname,'data','watchlist-v024c')}),
+ feeds:gd04cFeeds,research:{submit:(...a)=>researchRoomServiceV024.submit(...a),
+  meetingVerified:(id,caseId)=>{const m=committeeV70Service.get(id);return !!m&&m.status==='complete'&&(m.researchCaseId===caseId||m.linkedCaseId===caseId);}},
+ intervalMs:15*60000,autoTimer:true});
+watchlistV024C.attach(app,{service:watchlistServiceV024C});
+
 // Deterministic, non-LLM first-pass Hale analysis. A true GPT/Hale independent investigation is pending.
 // Hale's deterministic assessment is initiated by actual V830 source-failure events, not by an unauthenticated write API.
 // No autonomous paper-order mutation route; the original Mode A/B policy remains authoritative.

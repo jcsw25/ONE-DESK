@@ -1,16 +1,16 @@
 /* Directive 018: additive UI, no modification to Hourly Meeting Room or Agent Messenger. */
-.ld8 .jarvis-strategy-v018{margin-top:20px;border:1px solid #37646e;border-radius:14px;padding:18px;background:#0a2530;color:#dcebef}
+.ld8 .jarvis-strategy-v018{margin-top:20px;border:1px solid #5e5c58;border-radius:14px;padding:18px;background:#2e2d2b;color:#e7e6e4}
 .ld8 .jarvis-strategy-head{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
-.ld8 .jarvis-strategy-head h2{margin:0 0 6px;font-size:20px}.ld8 .jarvis-strategy-head p{margin:0;color:#a6c9c9;line-height:1.55}
-.ld8 .jarvis-v018-pill{border:1px solid #407e77;border-radius:30px;padding:9px 13px;color:#9ff4d8;font-size:11px;letter-spacing:.06em}
+.ld8 .jarvis-strategy-head h2{margin:0 0 6px;font-size:20px}.ld8 .jarvis-strategy-head p{margin:0;color:#bdb9b2;line-height:1.55}
+.ld8 .jarvis-v018-pill{border:1px solid #666258;border-radius:30px;padding:9px 13px;color:#f6da9d;font-size:11px;letter-spacing:.06em}
 .ld8 .jarvis-v018-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.ld8 .jarvis-v018-card{min-width:0;border:1px solid #325663;border-radius:12px;padding:14px;background:#0d2b37}
-.ld8 .jarvis-v018-card h3{margin:0 0 8px;font-size:15px;color:#edfcfc}.ld8 .jarvis-v018-card p{color:#a8c5ca;font-size:12px;line-height:1.6}
-.ld8 .jarvis-v018-card label{display:grid;gap:4px;color:#b7d5d7;font-size:12px;margin:9px 0}.ld8 .jarvis-v018-card input[type="number"]{min-width:0;width:100%;border-radius:8px;padding:9px 12px;background:#0a1e29;color:#e1fff7;border:1px solid #3b6872}
+.ld8 .jarvis-v018-card{min-width:0;border:1px solid #575551;border-radius:12px;padding:14px;background:#32312f}
+.ld8 .jarvis-v018-card h3{margin:0 0 8px;font-size:15px;color:#f5f5f4}.ld8 .jarvis-v018-card p{color:#bebbb4;font-size:12px;line-height:1.6}
+.ld8 .jarvis-v018-card label{display:grid;gap:4px;color:#cbc8c3;font-size:12px;margin:9px 0}.ld8 .jarvis-v018-card input[type="number"]{min-width:0;width:100%;border-radius:8px;padding:9px 12px;background:#2b2a28;color:#f1f0ef;border:1px solid #5f5d59}
 .ld8 .jarvis-v018-card label.j018-inline{display:flex;align-items:center;gap:8px}.ld8 .jarvis-v018-card label.j018-inline input{width:auto}
 .ld8 .jarvis-v018-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ld8 .jarvis-v018-buttons button,.ld8 .jarvis-v018-card>button{border:1px solid #47ada1;border-radius:8px;padding:9px 13px;color:#d9fff8;background:#1e5758;font-size:12px;cursor:pointer}
-.ld8 .jarvis-v018-buttons button.secondary,.ld8 .jarvis-v018-card>button.secondary{background:#142e3c;border-color:#37606b}
-.ld8 .jarvis-v018-record{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#b2e6df}
-.ld8 .jarvis-v018-prompt{font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;padding:12px;border:1px solid #315765;border-radius:8px;color:#d7eeee;background:#071b25;font-family:ui-monospace,monospace}
+.ld8 .jarvis-v018-buttons button,.ld8 .jarvis-v018-card>button{border:1px solid #dfa015;border-radius:8px;padding:9px 13px;color:#ededeb;background:#494744;font-size:12px;cursor:pointer}
+.ld8 .jarvis-v018-buttons button.secondary,.ld8 .jarvis-v018-card>button.secondary{background:#383734;border-color:#5d5b56}
+.ld8 .jarvis-v018-record{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#f6dca2}
+.ld8 .jarvis-v018-prompt{font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;padding:12px;border:1px solid #575551;border-radius:8px;color:#e4e3e1;background:#282725;font-family:ui-monospace,monospace}
 @media(max-width:920px){.ld8 .jarvis-v018-grid{grid-template-columns:1fr}.ld8 .jarvis-strategy-v018{padding:12px}}

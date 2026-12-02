@@ -1,0 +1,8 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {parse,create}=require('../institution/boardTopicsGD05'),{assess}=require('../institution/boardRationaleGD05');
+const now=Date.UTC(2026,11,2),feed=d=>'<rss><item><title>Oil exports</title><link>https://example.org/article</link><pubDate>'+new Date(d).toUTCString()+'</pubDate></item></rss>';
+test('board topics exclude stale and future reports',()=>{assert.equal(parse(feed(now-9*86400000),'World',now).length,0);assert.equal(parse(feed(now+86400000),'World',now).length,0);assert.equal(parse(feed(now),'World',now)[0].provider,'World')});
+test('news refresh coalesces concurrent requests and uses its cache',async()=>{let calls=0;const get=create({now:()=>now,fetchFn:async()=>{calls++;return {ok:true,text:async()=>feed(now)}}});const [a,b]=await Promise.all([get(),get()]);const original=calls;assert.equal(a.items.length,1);assert.deepEqual(a,b);await get();assert.equal(calls,original)});
+test('duplicate rationale is flagged without inventing a ballot',()=>{const s='Independent review of recorded trading activity found a change in liquidity across five markets that warrants a separate risk assessment.';assert.equal(assess(s,[]).issue,null);assert.match(assess(s,[{name:'Chairman',text:s}]).issue,/overlap/);assert.match(assess('Agree',[]).issue,/short/)});
+test('all shipped HTML entry points load the guide and identity presentation',()=>{const p=path.join(__dirname,'../public');for(const x of fs.readdirSync(p,{recursive:true}).filter(x=>x.endsWith('.html')))assert.match(fs.readFileSync(path.join(p,x),'utf8'),/guides-gd05\.js/,x)});

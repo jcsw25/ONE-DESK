@@ -44,7 +44,7 @@
   by('chatTabAsk').setAttribute('aria-selected',String(ask));by('chatTabTrade').setAttribute('aria-selected',String(!ask));
   by('agentPick').hidden=!ask;by('mandateControls').hidden=ask;by('agentConsent').checked=false;
   text(by('consentText'),ask?'Authorise one potentially paid Hermes reply for each selected participant. Chat answers do not place paper orders.':'Legacy workflow: AUTHORISE ONE PAPER TRADE IF APPROVED (archived, not the board-order path).');
-  text(by('chatModeDetail'),ask?'Ask Dimon about any open trade using the actual ledger P&L and position context. Board orders use Dimon directives and deterministic checks.':'Historical mandate only; use Dimon board orders below.');
+  text(by('chatModeDetail'),ask?'Ask G-Dragon about any open trade using the actual ledger P&L and position context. Board orders use CEO directives and deterministic checks.':'Historical mandate only; use CEO board orders below.');
   text(by('agentSendText'),ask?'Send question':'Authorise paper mandate');
  }
  async function context(){const url='/context?symbol='+encodeURIComponent(selectedSymbol())+'&interval='+encodeURIComponent(selectedInterval())+(focusedPositionId?'&focusPositionId='+encodeURIComponent(focusedPositionId):'');
@@ -70,7 +70,7 @@
   const question=positionId?`Dimon, review active paper position ${positionId} specifically. Using the current authoritative paper ledger, report its correct account, manual or institutional opening authority, entry, current provisional unrealized P&L, margin, stop/target zones, latest verified market timestamp, original research if available, and a HOLD/REDUCE/CLOSE/REASSESS recommendation with reasons. This is an information request, not an order.`:`Dimon, provide a current recorded review of ALL open positions across BOTH independent fictional accounts, including position identifiers, manual or institutional provenance, provisional P&L, exposure, margin, stops/targets, relevant fresh evidence and highest-priority risks. State HOLD/REDUCE/CLOSE/REASSESS considerations for each. This is not an execution request.`;
   by('agentInput').value=question;
   by('agentInput').focus();document.querySelector('.deskchat')?.scrollIntoView({block:'nearest',behavior:'smooth'});
-  if(!confirm(`Ask Dimon to review ${positionId?'position '+positionId:'both paper accounts'} now? This authorises ONE potentially paid genuine Hermes model request. No fictional or real order will be placed.`)){
+  if(!confirm(`Ask G-Dragon to review ${positionId?'position '+positionId:'both paper accounts'} now? This authorises ONE potentially paid genuine Hermes model request. No fictional or real order will be placed.`)){
    feed('Dimon question prepared but NOT SENT. You can manually authorise it in the chat below.');return;
   }
   if(submitting)return feed('Another Hermes request is already being dispatched.',true);

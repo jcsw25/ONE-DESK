@@ -15,7 +15,7 @@ const FIELDS=['model','toolsets','safe_mode','ignore_user_config','yolo','accept
 class AuthenticatedHermesTestSocket extends EventEmitter{
   constructor(){super();this.readyState=1;this.session='mock-v701-session';this.submittedPrompt='';}
   send(raw){const req=JSON.parse(raw);let result={};if(req.method==='runtime.describe')result={session_create:{parameters:FIELDS}};
-    if(req.method==='session.create')result={session_id:this.session,info:{enabled_toolsets:[]}};
+    if(req.method==='session.create')result={session_id:this.session,info:{enabled_toolsets:['web']}};
     if(req.method==='prompt.submit'){result={accepted:true};this.submittedPrompt=req.params.text;}
     queueMicrotask(()=>this.emit('message',JSON.stringify({jsonrpc:'2.0',id:req.id,result})));
     if(req.method==='prompt.submit')setTimeout(()=>this.emit('message',JSON.stringify({jsonrpc:'2.0',method:'event',params:{session_id:this.session,type:'message.complete',payload:{status:'complete',text:'A completed, gateway-reported research conclusion.','model':'test-model'}}})),5);

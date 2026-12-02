@@ -13,9 +13,10 @@ const MODEL='gpt-6.1-sol'; // Explicit model required by Hermes safe-mode sessio
 // This research pilot MUST request an explicitly minimal Hermes session.
 // Fail closed if the gateway does not advertise the frozen session policy fields.
 // The gateway, not this client, enforces effective tool availability.
+const researchTools=require('./researchToolsGD05');
 const PILOT_LAUNCH=Object.freeze({
- model:MODEL,toolsets:[],safe_mode:true,ignore_user_config:true,yolo:false,
- accept_hooks:false,max_turns:1,checkpoints:false
+ model:MODEL,toolsets:['web'],safe_mode:true,ignore_user_config:true,yolo:false,
+ accept_hooks:false,max_turns:6,checkpoints:false
 });
 const REQUIRED_FIELDS=['model','toolsets','safe_mode','ignore_user_config','yolo','accept_hooks','max_turns','checkpoints'];
 function assertResearchLaunchContract(info){
@@ -89,6 +90,10 @@ function connect(connection,{WebSocketClass=globalThis.WebSocket,connectTimeoutM
    const evt=msg.params||{},sessionId=evt.session_id,waiter=waiters.get(sessionId);
    if(!waiter)return;
    const detail=evt.payload||{};
+   if(evt.type?.startsWith('tool.')){
+    try{researchTools.observe(evt.type,detail);}catch(error){abandon(error.message);}
+    return;
+   }
    if(typeof evt.type==='string'&&(/^(tool[.]|approval[.]|clarify[.]|sudo[.]|secret[.]|terminal[.]|window[.]|preview[.])/.test(evt.type))){
     abandon('UNSUPPORTED_TOOL_OR_APPROVAL_REQUEST');return;
    }
@@ -127,10 +132,7 @@ function connect(connection,{WebSocketClass=globalThis.WebSocket,connectTimeoutM
   if(!sessionId){
    const created=await rpc('session.create',{source:'cli',request_id:randomUUID(),client:{name:'luna-desk-manual-research',version:'0.2.0'},...PILOT_LAUNCH});
    if(typeof created?.session_id!=='string'||!created.session_id)deny('HERMES_SESSION_CREATE_FAILED');
-   // Reject a gateway that reports unexpectedly broad effective toolsets.
-   // Lack of a reflected inventory is not independent proof of zero tools.
-   if(Array.isArray(created.info?.enabled_toolsets)&&created.info.enabled_toolsets.length!==0)
-    deny('GATEWAY_REPORTED_NONEMPTY_TOOLSETS');
+   researchTools.verify(created);
    sessionId=created.session_id;
    if([...sessions.values()].includes(sessionId))deny('GATEWAY_SESSION_COLLISION');
    sessions.set(name,sessionId);
@@ -143,9 +145,11 @@ function connect(connection,{WebSocketClass=globalThis.WebSocket,connectTimeoutM
   });
   reply.catch(()=>{});
   try{
-   const ack=await rpc('prompt.submit',{session_id:sessionId,submission_id:randomUUID(),text:prompt});
+   const ack=await rpc('prompt.submit',{session_id:sessionId,submission_id:randomUUID(),text:prompt+'\n'+researchTools.instructions});
    if(!ack||typeof ack!=='object')deny('HERMES_PROMPT_NOT_ADMITTED');
-   return await reply;
+   const result=await reply;
+   const lookup=await require('./agentLookupGD05').fulfill(result.text);
+   return {...result,text:lookup.text,lookupReceipt:lookup.receipt};
   }catch(e){abandon(String(e.code||'HERMES_EXCHANGE_UNCERTAIN'));throw e;}
  }
  return Object.freeze({exchange,close:()=>abandon('OWNER_CLOSED_PILOT'),ready,status:()=>({sessions:[...sessions.keys()],closed})});
