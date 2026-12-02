@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: release baseline source: restricted paths block financial engines and credentials
+ok 1 - release baseline source: restricted paths block financial engines and credentials
+  ---
+  duration_ms: 2.658711
+  type: 'test'
+  ...
+# Subtest: no model calls, no trade authority, no work when mandate absent; read-only source observation
+ok 2 - no model calls, no trade authority, no work when mandate absent; read-only source observation
+  ---
+  duration_ms: 23.042372
+  type: 'test'
+  ...
+# Subtest: controlled defect is actually detected, repaired, independently tested, committed, and learned
+ok 3 - controlled defect is actually detected, repaired, independently tested, committed, and learned
+  ---
+  duration_ms: 399.311606
+  type: 'test'
+  ...
+# Subtest: failed first attempt is recorded and corrected on second pass, within bounded attempts
+ok 4 - failed first attempt is recorded and corrected on second pass, within bounded attempts
+  ---
+  duration_ms: 443.849944
+  type: 'test'
+  ...
+# Subtest: restart pauses mandate, reconciles workspace without duplicate source edit
+ok 5 - restart pauses mandate, reconciles workspace without duplicate source edit
+  ---
+  duration_ms: 321.022724
+  type: 'test'
+  ...
+# Subtest: owner decision, expiry and cycles prevent unrestricted execution
+ok 6 - owner decision, expiry and cycles prevent unrestricted execution
+  ---
+  duration_ms: 115.735309
+  type: 'test'
+  ...
+# Subtest: real regression scan yields source-backed observation and no invented successful fix
+ok 7 - real regression scan yields source-backed observation and no invented successful fix
+  ---
+  duration_ms: 49.041617
+  type: 'test'
+  ...
+# Subtest: tampering with persisted registry fails closed
+ok 8 - tampering with persisted registry fails closed
+  ---
+  duration_ms: 19.877142
+  type: 'test'
+  ...
+# Subtest: task creation and failure review do not grant financial authority
+ok 9 - task creation and failure review do not grant financial authority
+  ---
+  duration_ms: 20.305487
+  type: 'test'
+  ...
+# Subtest: Genesis controls are embedded in the existing ONE DESK Operations workspace
+ok 10 - Genesis controls are embedded in the existing ONE DESK Operations workspace
+  ---
+  duration_ms: 1.296846
+  type: 'test'
+  ...
+# Subtest: Genesis UI uses real backend actions and recognises unverified evidence
+ok 11 - Genesis UI uses real backend actions and recognises unverified evidence
+  ---
+  duration_ms: 0.452152
+  type: 'test'
+  ...
+# Subtest: Permanent dark-teal theme preserved and no white palette injected into Genesis workspace
+ok 12 - Permanent dark-teal theme preserved and no white palette injected into Genesis workspace
+  ---
+  duration_ms: 1.84909
+  type: 'test'
+  ...
+# Subtest: Backend mounts actual persistent Genesis service without modifying paper engine or Hermes provider
+ok 13 - Backend mounts actual persistent Genesis service without modifying paper engine or Hermes provider
+  ---
+  duration_ms: 0.51674
+  type: 'test'
+  ...
+# Subtest: Fresh-install Git bootstrap stages only manifest verified files, including ignored release evidence logs
+ok 14 - Fresh-install Git bootstrap stages only manifest verified files, including ignored release evidence logs
+  ---
+  duration_ms: 0.163797
+  type: 'test'
+  ...
+# Subtest: tool boundary allows general app modules but denies ledgers, symlinks and traversal
+ok 15 - tool boundary allows general app modules but denies ledgers, symlinks and traversal
+  ---
+  duration_ms: 2.216614
+  type: 'test'
+  ...
+# Subtest: baseline observations are real failed commands and lead to source-backed backlog
+ok 16 - baseline observations are real failed commands and lead to source-backed backlog
+  ---
+  duration_ms: 131.40533
+  type: 'test'
+  ...
+# Subtest: bounded multi-file source modification, genuine Git worktree, independent test and verified commit
+ok 17 - bounded multi-file source modification, genuine Git worktree, independent test and verified commit
+  ---
+  duration_ms: 397.689043
+  type: 'test'
+  ...
+# Subtest: without standing approval no calls or code modification occurs
+ok 18 - without standing approval no calls or code modification occurs
+  ---
+  duration_ms: 24.880318
+  type: 'test'
+  ...
+# Subtest: model interruptions are persisted as uncertain and not silently retried
+ok 19 - model interruptions are persisted as uncertain and not silently retried
+  ---
+  duration_ms: 158.842359
+  type: 'test'
+  ...
+# Subtest: real unsupported tool/path is rejected; no out-of-scope patch written
+ok 20 - real unsupported tool/path is rejected; no out-of-scope patch written
+  ---
+  duration_ms: 126.863694
+  type: 'test'
+  ...
+# Subtest: experiment registry is explicitly inconclusive without real blinded held-out evidence
+ok 21 - experiment registry is explicitly inconclusive without real blinded held-out evidence
+  ---
+  duration_ms: 19.746865
+  type: 'test'
+  ...
+# Subtest: event journal detects external mutation and fails closed
+ok 22 - event journal detects external mutation and fails closed
+  ---
+  duration_ms: 18.243658
+  type: 'test'
+  ...
+# Subtest: valid tracked source path can be inspected and searched without modifying it
+ok 23 - valid tracked source path can be inspected and searched without modifying it
+  ---
+  duration_ms: 24.850127
+  type: 'test'
+  ...
+# Subtest: one explicit paid meeting request generates a durable workflow and specialist assignments
+ok 24 - one explicit paid meeting request generates a durable workflow and specialist assignments
+  ---
+  duration_ms: 3.776215
+  type: 'test'
+  ...
+# Subtest: stable client request id prevents repeated 32 paid calls
+ok 25 - stable client request id prevents repeated 32 paid calls
+  ---
+  duration_ms: 1.099719
+  type: 'test'
+  ...
+# Subtest: no explicit consent means no research candidate after completed committee
+ok 26 - no explicit consent means no research candidate after completed committee
+  ---
+  duration_ms: 3.154062
+  type: 'test'
+  ...
+# Subtest: explicit pre-consented candidate handoff occurs once, with zero agent reviews and orders
+ok 27 - explicit pre-consented candidate handoff occurs once, with zero agent reviews and orders
+  ---
+  duration_ms: 4.109319
+  type: 'test'
+  ...
+# Subtest: manual research candidate still requires explicit consent at the transition
+ok 28 - manual research candidate still requires explicit consent at the transition
+  ---
+  duration_ms: 2.87083
+  type: 'test'
+  ...
+# Subtest: research task requires authorisation and supported market agenda
+ok 29 - research task requires authorisation and supported market agenda
+  ---
+  duration_ms: 1.059398
+  type: 'test'
+  ...
+# Subtest: missing Hermes readiness does not falsely produce a completed research task
+ok 30 - missing Hermes readiness does not falsely produce a completed research task
+  ---
+  duration_ms: 1.236024
+  type: 'test'
+  ...
+# Subtest: interrupted source committee propagates needs-review, with no paid retry
+ok 31 - interrupted source committee propagates needs-review, with no paid retry
+  ---
+  duration_ms: 1.671191
+  type: 'test'
+  ...
+# Subtest: failed candidate creation is uncertain and not repeatedly sent
+ok 32 - failed candidate creation is uncertain and not repeatedly sent
+  ---
+  duration_ms: 2.018475
+  type: 'test'
+  ...
+# Subtest: restart preserves workflow progress, original references, and no duplicate model dispatch
+ok 33 - restart preserves workflow progress, original references, and no duplicate model dispatch
+  ---
+  duration_ms: 2.06157
+  type: 'test'
+  ...
+# Subtest: journal tampering blocks new research before a paid dispatch
+ok 34 - journal tampering blocks new research before a paid dispatch
+  ---
+  duration_ms: 1.674866
+  type: 'test'
+  ...
+# Subtest: startup with unresolved meeting dispatch cannot initiate another paid call
+ok 35 - startup with unresolved meeting dispatch cannot initiate another paid call
+  ---
+  duration_ms: 0.968571
+  type: 'test'
+  ...
+# Subtest: read-only workflow status is not a paper-trading or paid-model operation
+ok 36 - read-only workflow status is not a paper-trading or paid-model operation
+  ---
+  duration_ms: 1.847287
+  type: 'test'
+  ...
+# Subtest: registered API separates read-only queries, explicit paid meetings, and candidate-only requests
+ok 37 - registered API separates read-only queries, explicit paid meetings, and candidate-only requests
+  ---
+  duration_ms: 0.622919
+  type: 'test'
+  ...
+# Subtest: independent specialist committee prompts now use named roster expertise without inventing evidence
+ok 38 - independent specialist committee prompts now use named roster expertise without inventing evidence
+  ---
+  duration_ms: 0.465442
+  type: 'test'
+  ...
+# Subtest: Meridian and Circuit paid review requires explicit approval, and duplicate UI dispatch never repeats model calls
+ok 39 - Meridian and Circuit paid review requires explicit approval, and duplicate UI dispatch never repeats model calls
+  ---
+  duration_ms: 3.365166
+  type: 'test'
+  ...
+# Subtest: review request never automatically authorises a fictional paper order
+ok 40 - review request never automatically authorises a fictional paper order
+  ---
+  duration_ms: 2.929088
+  type: 'test'
+  ...
+# Subtest: explicit Mode B paper approval delegates once to existing risk-checked engine
+ok 41 - explicit Mode B paper approval delegates once to existing risk-checked engine
+  ---
+  duration_ms: 3.160267
+  type: 'test'
+  ...
+# Subtest: restart never replays a completed paid review or paper submission
+ok 42 - restart never replays a completed paid review or paper submission
+  ---
+  duration_ms: 6.235205
+  type: 'test'
+  ...
+# Subtest: inconsistent Mode B candidate status blocks order without triggering a paper operation
+ok 43 - inconsistent Mode B candidate status blocks order without triggering a paper operation
+  ---
+  duration_ms: 1.764863
+  type: 'test'
+  ...
+# Subtest: existing copy-only history importer validates and preserves new v8.1 workflow journal
+ok 44 - existing copy-only history importer validates and preserves new v8.1 workflow journal
+  ---
+  duration_ms: 7.887737
+  type: 'test'
+  ...
+# Subtest: frontend has a single workflow form and source-linked status controls
+ok 45 - frontend has a single workflow form and source-linked status controls
+  ---
+  duration_ms: 0.553645
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1475.760298
