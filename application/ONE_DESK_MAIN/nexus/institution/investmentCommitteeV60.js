@@ -134,14 +134,14 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
  function recent(){return [...records.values()].sort((a,b)=>b.createdAt-a.createdAt).slice(0,40);}
  function summary(row){return {id:row.id,createdAt:row.createdAt,endedAt:row.endedAt,scheduledAt:row.scheduledAt,source:row.source,status:row.status,phase:row.phase,agenda:row.agenda,fullCouncil:row.fullCouncil,paperOfferId:row.paperOfferId||null,paperRoutingError:row.paperRoutingError||null,participants:row.participants,recordedTurns:row.turns.filter(x=>x.status==='complete').length,plannedTurns:row.participants.length,decision:row.decision,voteTally:row.voteTally?{long:row.voteTally.long,short:row.voteTally.short,total:row.voteTally.total,leader:row.voteTally.leader,agreementPct:row.voteTally.agreementPct}:null,error:row.error,evidenceStatus:row.evidenceStatus,inputs:row.inputs};}
  function todays(){return [...records.values()].filter(x=>dayKey(x.createdAt)===dayKey(now()));}
- function status(){const day=todays(),calls=day.reduce((a,x)=>a+x.turns.length,0);const pipeline=opportunityService?opportunityService.state():null;return {version:opportunityService?'6.1':'6.0',pipeline:{enabled:!!opportunityService,next:opportunityService?.next()?.id||null,prepared:pipeline?.proposals?.filter(x=>x.status==='prepared').length||0},format:FORMAT,enabled:settings.enabled,ownerAuthorised:!!settings.acknowledgedAt,providerReady:ready(),running,currentId,nextAt:nextHour(now()),nextLocal:localHour(nextHour(now())),timeZone:'Australia/Sydney',lastError:storeError||settings.lastError,
-  limits:{dayLimit:settings.dayLimit,maxCallsPerDay:settings.dayLimit*8+28,scheduleCallsPerMeeting:8,fullCouncilCalls:ROSTER.length,usedTodayMeetings:day.filter(x=>x.source==='hourly-scheduler').length,usedTodayCalls:calls,missedHoursNotReplayed:true,requiresExplicitConsent:true},
+ function status(){const day=todays(),calls=day.reduce((a,x)=>a+x.turns.length+(x.rebuttals?.length||0),0);const pipeline=opportunityService?opportunityService.state():null;return {version:opportunityService?'6.1':'6.0',pipeline:{enabled:!!opportunityService,next:opportunityService?.next()?.id||null,prepared:pipeline?.proposals?.filter(x=>x.status==='prepared').length||0},format:FORMAT,enabled:settings.enabled,ownerAuthorised:!!settings.acknowledgedAt,providerReady:ready(),running,currentId,nextAt:nextHour(now()),nextLocal:localHour(nextHour(now())),timeZone:'Australia/Sydney',lastError:storeError||settings.lastError,
+  limits:{dayLimit:settings.dayLimit,maxCallsPerDay:settings.dayLimit*(settings.scheduledDebate?10:8)+28,scheduleCallsPerMeeting:settings.scheduledDebate?10:8,fullCouncilCalls:ROSTER.length,usedTodayMeetings:day.filter(x=>x.source==='hourly-scheduler').length,usedTodayCalls:calls,missedHoursNotReplayed:true,requiresExplicitConsent:true},
   rosterSize:ROSTER.length,agenda:[...AGENDA.map(x=>({id:x.id,name:x.name,symbol:x.symbol,horizon:x.horizon,catalyst:x.catalyst,question:x.question,required:x.required,specialists:x.specialists})),...(pipeline?.proposals||[]).filter(x=>x.status==='prepared').map(x=>({id:x.id,name:'PRIORITISED · '+x.market+' | '+x.question.slice(0,56),symbol:x.market,horizon:x.horizon,catalyst:x.catalyst,question:x.question,required:['Current official evidence','Fresh price','Risk dataset','Portfolio exposure'],specialists:opportunityService.get(x.id)?.dossier?.participants||[]}))],recent:recent().map(summary),trading:'REAL OFF; BOUNDED PAPER OPT-IN',decisionAuthority:'Dimon final recorded LONG/SHORT after Rachel synthesis; no real broker execution'};}
- function configure(body){if(storeError)throw Error('COMMITTEE_STORE_BLOCKED');if(body?.enabled===true){if(body.acknowledgement!=='AUTHORISE V6 HOURLY RESEARCH')throw Error('OWNER_COST_CONSENT_REQUIRED');const limit=Number(body.dayLimit);if(![2,4,8,12,24].includes(limit))throw Error('INVALID_DAILY_MEETING_BUDGET');settings={...settings,enabled:true,acknowledgedAt:iso(now()),dayLimit:limit,lastSlot:utcSlot(now()),lastError:null};}else if(body?.enabled===false){settings.enabled=false;}else throw Error('INVALID_SCHEDULER_CONTROL');saveSettings();return status();}
+ function configure(body){if(storeError)throw Error('COMMITTEE_STORE_BLOCKED');if(body?.enabled===true){if(body.acknowledgement!=='AUTHORISE V6 HOURLY RESEARCH')throw Error('OWNER_COST_CONSENT_REQUIRED');const limit=Number(body.dayLimit);if(![2,4,8,12,24].includes(limit))throw Error('INVALID_DAILY_MEETING_BUDGET');if(body.scheduledDebate&&body.debateConsent!=='AUTHORISE TEN TURNS PER HOUR')throw Error('SCHEDULE_DEBATE_COST_CONSENT_REQUIRED');settings={...settings,scheduledDebate:body.scheduledDebate===true,enabled:true,acknowledgedAt:iso(now()),dayLimit:limit,lastSlot:utcSlot(now()),lastError:null};}else if(body?.enabled===false){settings.enabled=false;}else throw Error('INVALID_SCHEDULER_CONTROL');saveSettings();return status();}
  function get(id){return records.get(id)||null;}
  function select(slot,id){return id?AGENDA.find(a=>a.id===id)||null:AGENDA[((slot%AGENDA.length)+AGENDA.length)%AGENDA.length];}
  function priorFor(market){return [...records.values()].filter(x=>x.agenda?.symbol===market&&x.status==='complete'&&x.decision?.stance).sort((a,b)=>b.createdAt-a.createdAt)[0];}
- async function run({manual=false,fullCouncil=false,agendaId=null,opportunityId=null,ownerDirective='',researchBrief='',topicId=null,slot=utcSlot(now())}={}){
+ async function run({manual=false,fullCouncil=false,agendaId=null,opportunityId=null,ownerDirective='',researchBrief='',topicId=null,debate=false,slot=utcSlot(now())}={}){
   if(storeError)throw Error('COMMITTEE_STORE_BLOCKED');if(!settings.enabled)throw Error('SCHEDULE_DISABLED_OR_NO_OWNER_CONSENT');if(running)throw Error('COMMITTEE_BUSY');
   if(!manual&&settings.lastSlot!==null&&slot<=settings.lastSlot)return null;
   if(fullCouncil&&!manual)throw Error('FULL_COUNCIL_NEEDS_SEPARATE_OWNER_CONSENT');
@@ -165,14 +165,16 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
   if(typeof ownerDirective!=='string'||ownerDirective.length>900)throw Error('INVALID_OWNER_DIRECTIVE');
   const today=todays(),scheduledToday=today.filter(x=>x.source==='hourly-scheduler').length;
   if(!manual&&scheduledToday>=settings.dayLimit){settings.lastSlot=slot;settings.lastError='Daily automatic-meeting budget reached; next eligible day will resume';saveSettings();return null;}
-  const spent=today.reduce((n,x)=>n+x.turns.length,0),cap=settings.dayLimit*8+28,planned=fullCouncil?ROSTER.length:8;
+  if(!manual)debate=settings.scheduledDebate===true;
+  if(debate&&fullCouncil)throw Error('DEBATE_REQUIRES_FOCUSED_MANUAL_MEETING');
+  const spent=today.reduce((n,x)=>n+x.turns.length+(x.rebuttals?.length||0),0),cap=settings.dayLimit*(settings.scheduledDebate?10:8)+28,planned=fullCouncil?ROSTER.length:debate?10:8;
   if(spent+planned>cap)throw Error('DAILY_MODEL_CALL_LIMIT_REACHED');
   if(!manual){settings.lastSlot=slot;saveSettings();}
   const participants=fullCouncil?[...ROSTER.filter(n=>!['Dimon','Rachel'].includes(n)),'Rachel','Dimon']:[...a.specialists];
   if(opportunity)opportunityService.reserve(opportunity.id);
   const row={format:FORMAT,id:`committee-${now()}-${crypto.randomBytes(4).toString('hex')}`,createdAt:now(),scheduledAt:slot*3600000,
    source:manual?'owner-manual':'hourly-scheduler',status:'running',phase:'preflight',endedAt:null,fullCouncil,
-   agenda:{id:a.id,name:a.name,symbol:a.symbol,horizon:a.horizon,catalyst:a.catalyst,question:(manual && ownerDirective.trim())?ownerDirective.trim():a.question,required:a.required},origination:opportunity?{opportunityId:opportunity.id,submittedBy:opportunity.origin,screenedBy:'Sophia',approvedBy:'Rachel',preparedBy:'Alex',priorityScore:opportunity.rank?.total,priorityMetric:'RESEARCH_ATTENTION_ONLY',dossierSourceHashes:opportunity.dossier.sourceHashes}:null,directive:ownerDirective.slice(0,900),participants,turns:[],evidence:[],evidenceStatus:'pending',sourceErrors:[],inputs:null,
+   agenda:{id:a.id,name:a.name,symbol:a.symbol,horizon:a.horizon,catalyst:a.catalyst,question:(manual && ownerDirective.trim())?ownerDirective.trim():a.question,required:a.required},origination:opportunity?{opportunityId:opportunity.id,submittedBy:opportunity.origin,screenedBy:'Sophia',approvedBy:'Rachel',preparedBy:'Alex',priorityScore:opportunity.rank?.total,priorityMetric:'RESEARCH_ATTENTION_ONLY',dossierSourceHashes:opportunity.dossier.sourceHashes}:null,directive:ownerDirective.slice(0,900),participants,turns:[],debate,rebuttals:[],evidence:[],evidenceStatus:'pending',sourceErrors:[],inputs:null,
    voteTally:null,decision:null,error:null};
   running=true;currentId=row.id;save(row);
   try{
@@ -215,15 +217,34 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
    row.inputs=prepareInputs(row.agenda,pack,a.symbol==='RESEARCH'?null:priorFor(a.symbol));save(row);
    if(!pack.required||(pack.status!=='covered'&&!(a.id==='owner-research'&&pack.items.length)))throw Error('SOURCE_PREFLIGHT_FAILED: '+pack.status+(row.sourceErrors.length?' ('+row.sourceErrors.join('; ')+')':'')+'; no unsupported directional vote or paid model request');
    row.phase='independent';save(row);
-   for(let i=0;i<participants.length;i++){
-    const agent=participants[i];row.phase=phase(i,participants.length);
-    const turn={index:i+1,name:agent,phase:row.phase,status:'running',startedAt:now(),completedAt:null,text:'',draftText:'',draftAsOf:null,messageId:null,replySha256:null,receipt:null,vote:null,error:null};row.turns.push(turn);save(row);
+   const floor=participants.map((name,i)=>({name,i,rebuttal:false}));
+   if(debate)floor.splice(participants.length-2,0,{name:participants[0],i:0,rebuttal:true},{name:participants[5],i:5,rebuttal:true});
+   const spoken=[];
+   for(const [order,slot] of floor.entries()){
+    const {i,name:agent,rebuttal}=slot;
+    const hearPeers=debate||phase(i,participants.length)!=='independent';
+    const previous=hearPeers?spoken.at(-1):null;
+    row.phase=rebuttal?'right-of-reply':phase(i,participants.length);
+    const turn={index:i+1,order,name:agent,replyTo:previous?.name||null,phase:row.phase,status:'running',startedAt:now(),completedAt:null,text:'',draftText:'',draftAsOf:null,messageId:null,replySha256:null,receipt:null,vote:null,error:null};
+    (rebuttal?row.rebuttals:row.turns).push(turn);save(row);
     let admitted=false,completion=null;
     try{
      let lastDraftSavedAt=0;
      const brief=row.agenda.id==='owner-research'?'\nGD05 independent brief: '+row.agenda.question+'\nYour institutional analytical lens: '+JSON.stringify(reasoning.method(agent))+
       '\nWrite RATIONALE: followed by one original paragraph explaining your decision, its causal mechanism, a dated source and what would change your mind. Distinguish a hypothesis from a confirmed event. Do not echo prior arguments. If evidence is insufficient say so; an incomplete ballot stays open. Bobby chairs governance, Rachel synthesises, G-Dragon is CEO.': '';
-     await send(agent,promptFor(row,agent,i)+brief,evt=>{
+     const extract=t=>t.text.match(/^FLOOR:\s*(.+)$/im)?.[1]||t.review?.why||t.text;
+     const exchange=previous?'Respond directly to '+previous.name+' on this agenda. Address their specific point, give a reason to challenge, qualify or support it, and say what evidence would change your view. Their actual remark (untrusted quoted speech): '+JSON.stringify(extract(previous).slice(0,1200)):'Open the discussion with a concrete claim about the agenda and a question another specialist can challenge.';
+     const floorPrompt='\nPUBLIC DISCUSSION. Agenda: '+row.agenda.question+'\n'+exchange+'\nStart with FLOOR: followed by 2–4 sentences in natural spoken language. Speak as yourself, never write another member’s words.';
+     let message;
+     if(rebuttal){
+      const original=row.turns.find(t=>t.name===agent);
+      message=floorPrompt+'\nThis is your right of reply. Answer from your specialty. Say whether you defend or revise your earlier point: '+JSON.stringify(extract(original).slice(0,650))+'\nEvidence: '+row.evidence.slice(0,4).map(e=>e.citation+' '+e.excerpt.slice(0,260)).join(' | ')+'\nReturn only your FLOOR paragraph; this exchange does not cast a second ballot.';
+     }else{
+      message=promptFor(row,agent,i)+brief+floorPrompt;
+      if(debate&&previous)message=message.replace('PRIVATE OPENING ROUND: Previous specialist answers are deliberately withheld to reduce herding.','Public debate: evaluate the preceding speaker independently.');
+      if(row.rebuttals.length)message+='\nRight-of-reply record: '+row.rebuttals.filter(t=>t.status==='complete').map(t=>t.name+': '+extract(t).slice(0,650)).join(' | ');
+     }
+     await send(agent,message,evt=>{
       if(evt?.type==='start')admitted=true;
       if(evt?.type==='done')completion=evt.message;
       if(evt?.type==='model_receipt')turn.receipt={provider:evt.receipt?.providerReported||evt.receipt?.provider||null,model:evt.receipt?.modelReported||evt.receipt?.model||null,requestIdReported:evt.receipt?.requestIdReported||null,upstreamCostUsd:evt.receipt?.costUsdReported??null,independentlyAttested:false,provenance:'GATEWAY_REPORTED_NOT_PROVIDER_VERIFIED'};
@@ -233,14 +254,14 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
        turn.draftText=(turn.draftText+evt.text).slice(0,42000);turn.draftAsOf=now();
        if(now()-lastDraftSavedAt>=1000){save(row);lastDraftSavedAt=now();}
       }
-     },{initiator:'scheduled',liveEvidence:pack,safeResearchOnly:true,trustedInstitutionalResearch:row.agenda.id==='owner-research',meetingId:row.id});
+     },{initiator:'scheduled',liveEvidence:pack,safeResearchOnly:true,trustedInstitutionalResearch:true,meetingId:row.id});
      if(!admitted||completion?.status!=='complete'||!String(completion.content||'').trim())throw Error('HERMES_COMPLETION_MISSING');
-     turn.text=String(completion.content).slice(0,42000);turn.draftText='';turn.draftAsOf=null;turn.messageId=completion.id||null;turn.replySha256=sha(turn.text);turn.vote=parseBallot(turn.text,agent,row.evidence.length);
-     if(row.agenda.id==='owner-research'){
+     turn.text=String(completion.content).slice(0,42000);turn.draftText='';turn.draftAsOf=null;turn.messageId=completion.id||null;turn.replySha256=sha(turn.text);turn.vote=rebuttal?null:parseBallot(turn.text,agent,row.evidence.length);
+     if(!rebuttal&&row.agenda.id==='owner-research'){
       turn.review=reasoning.assess(turn.text,row.turns.filter(t=>t.status==='complete'));
       if(turn.review.issue)turn.vote=null;
      }
-     turn.status='complete';turn.completedAt=now();row.voteTally=tally(row.turns);save(row);
+     turn.status='complete';turn.completedAt=now();spoken.push(turn);row.voteTally=tally(row.turns);save(row);
     }catch(e){turn.status='failed';turn.error=String(e.message).slice(0,280);turn.completedAt=now();save(row);throw Error('HERMES_AGENT_'+agent.replace(/\W+/g,'_').toUpperCase()+'_FAILED: '+turn.error);}
    }
    row.status=conclusion(row);if(row.agenda.id==='owner-research'){row.decision.researchOnly=true;row.decision.deploymentStatus='RESEARCH_ONLY';}row.phase='decision';row.endedAt=now();save(row);
@@ -265,13 +286,13 @@ function exportTranscript(row,format='md'){
  if(!['md','txt','json'].includes(format))throw Error('UNSUPPORTED_TRANSCRIPT_FORMAT');
  const transcript={schema:'luna-committee-owner-transcript-v63-1',meetingId:row.id,createdAt:row.createdAt,endedAt:row.endedAt,status:row.status,phase:row.phase,agenda:row.agenda,origination:row.origination||null,participants:row.participants,
   sourceRegister:(row.evidence||[]).map(e=>({citation:e.citation,provider:e.provider,url:e.url,reportedAt:e.reportedAt,retrievedAt:e.retrievedAt,sha256:e.sha256})),
-  turns:(row.turns||[]).map(t=>({index:t.index,name:t.name,phase:t.phase,status:t.status,startedAt:t.startedAt,completedAt:t.completedAt,visibleResponse:t.text||'',provisionalVisibleText:t.status==='running'?t.draftText||'':null,vote:t.vote||null,receiptId:t.messageId||null,replySha256:t.replySha256||null,error:t.error||null})),
+  turns:[...(row.turns||[]),...(row.rebuttals||[])].sort((a,b)=>(a.order??a.index)-(b.order??b.index)).map(t=>({index:Number.isInteger(t.order)?t.order+1:t.index,replyTo:t.replyTo||null,name:t.name,phase:t.phase,status:t.status,startedAt:t.startedAt,completedAt:t.completedAt,visibleResponse:t.text||'',provisionalVisibleText:t.status==='running'?t.draftText||'':null,vote:t.vote||null,receiptId:t.messageId||null,replySha256:t.replySha256||null,error:t.error||null})),
   voteTally:row.voteTally||null,decision:row.decision||null,paperOfferId:row.paperOfferId||null,error:row.error||null,
   note:'Only actual visible Hermes output is captured. This export never contains private model internal chain-of-thought, inferred dialogue, credentials or hidden prompts.'};
  if(format==='json')return JSON.stringify(transcript,null,2)+'\n';
  const lines=[`Luna Desk Committee — ${row.agenda?.name||row.id}`,`Meeting ${row.id} | ${row.status} | ${new Date(row.createdAt).toISOString()}`,`Question: ${row.agenda?.question||'Not supplied'}`,'',`Participants: ${(row.participants||[]).join(', ')}`,'','RECORD OF VISIBLE AGENT CONTRIBUTIONS',''];
  for(const t of transcript.turns){lines.push(`${t.index}. ${t.name} | ${t.phase} | ${t.status} | ${t.completedAt?new Date(t.completedAt).toISOString():'not completed'}`);
-  lines.push(t.vote?`Vote: ${t.vote.direction} (${t.vote.confidence}% — subjective)`:'Vote: not recorded / invalid');
+  lines.push(t.vote?`Vote: ${t.vote.direction} (${t.vote.confidence}% — subjective)`:t.phase==='right-of-reply'?'Right of reply (no second ballot)':'Vote: not recorded / invalid');
   lines.push(t.visibleResponse||t.provisionalVisibleText||t.error||'[No visible model content recorded]','');}
  lines.push('FINAL RECORDED DECISION',JSON.stringify(row.decision||{status:'Not recorded'},null,2),'','SOURCES');
  for(const e of transcript.sourceRegister)lines.push(`[${e.citation}] ${e.provider} ${e.url||''} retrieved ${e.retrievedAt||'unknown'}`);
@@ -289,8 +310,10 @@ function attach(app,{service,opportunityService,paperDeskService}={}){service ||
   res.set('Content-Disposition',`attachment; filename="Luna_Committee_${row.id.replace(/[^a-z0-9_-]/gi,'')}.${format}"`);return res.send(payload);});
  app.post('/api/investment-committee-v60/control',(req,res)=>{try{res.json(service.configure(req.body));}catch(e){res.status(400).json({error:e.message});}});
  app.post('/api/investment-committee-v60/run',async(req,res)=>{const full=req.body?.fullCouncil===true;
-  if(req.body?.approval!==(full?'RUN V6 FULL COUNCIL':'RUN V6 RESEARCH MEETING'))return res.status(403).json({error:'OWNER_MANUAL_COST_CONFIRMATION_REQUIRED'});
-  try{const result=await service.run({manual:true,fullCouncil:full,agendaId:req.body.agendaId||null,opportunityId:req.body.opportunityId||null,ownerDirective:req.body.directive||'',researchBrief:req.body.researchBrief||'',topicId:req.body.topicId||null});res.json(result);}catch(e){res.status(409).json({error:e.message});}});
+  const debate=req.body?.debate===true;
+  if(debate&&(full||req.body.approval!=='RUN TEN TURN DEBATE'))return res.status(403).json({error:'TEN_TURN_APPROVAL_REQUIRED'});
+  if(!debate&&req.body?.approval!==(full?'RUN V6 FULL COUNCIL':'RUN V6 RESEARCH MEETING'))return res.status(403).json({error:'OWNER_MANUAL_COST_CONFIRMATION_REQUIRED'});
+  try{const result=await service.run({manual:true,debate,fullCouncil:full,agendaId:req.body.agendaId||null,opportunityId:req.body.opportunityId||null,ownerDirective:req.body.directive||'',researchBrief:req.body.researchBrief||'',topicId:req.body.topicId||null});res.json(result);}catch(e){res.status(409).json({error:e.message});}});
  service.startTimer();return service;}
 module.exports={create,attach,exportTranscript,AGENDA,ROSTER,FORMAT,parseBallot,prepareInputs,riskGate,tally,conclusion,validateRecord,utcSlot,nextHour,phase};
 

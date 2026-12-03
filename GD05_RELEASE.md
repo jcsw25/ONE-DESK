@@ -1,3 +1,44 @@
+# GD05-01D · Live board debate
+
+The chairman opens the meeting on your question. Each subsequent speaker receives the preceding public argument, and two members return to answer challenges before Rachel and G-Dragon close the discussion. Eight members vote once each. The two additional replies do not add votes.
+
+Open **Hourly Meeting Room**, enter a question and click **Convene live debate**. Confirm the ten-request budget. In **Board conversation**, choose a reading speed, pause or reveal the next remark. The meeting continues while reading is paused. The full transcript and individual assessments remain available. Existing hourly schedules retain their eight-call budget. To schedule ten-turn debates, pause the existing schedule and explicitly enable the ten-turn option when resuming it.
+
+## Verification
+
+One authorized live Hermes debate on Rigetti Computing completed eight member turns and two rebuttals. Bobby qualified his dilution argument after Victor challenged its economic implications. Victor replied on per-share returns. A browser replay of this actual meeting displayed all ten remarks, including G-Dragon's close. Pause and reading-speed controls were exercised. The live journal was monitored during generation. The browser test used the saved meeting afterward. The hourly timer was tested offline.
+
+The focused meeting suite passed all 19 tests. All 41 inherited GD03/GD04/GD04-C acceptance checks passed, along with the source integrity and integration checks. The full packaged application test run recorded 1165 passes, 15 failures and 1 skipped. The complete application is not certified regression-free.
+
+### Full-suite failures on this Windows test system
+
+- model-assisted UI source proposal edits only isolated worktree, after bounded explicit approval and independent original regression tests
+- controlled defect is actually detected, repaired, independently tested, committed, and learned
+- failed first attempt is recorded and corrected on second pass, within bounded attempts
+- restart pauses mandate, reconciles workspace without duplicate source edit
+- integrated JARVIS tick advances Genesis source patch through constrained verifier and staging, never production (fixture model and fixture isolation only)
+- blocked generated JS tests remain manual-only until real sandbox preflight becomes ready, then resume without paid retry (fixture)
+- bounded multi-file source modification, genuine Git worktree, independent test and verified commit
+- real Genesis tools: fixture coding model patches detached source, runs independent Node test, commits verified candidate; baseline remains untouched
+- tests\liveDesktopReadiness.test.js
+- messaging inbox lists genuine agent identities and saved previews without touching other chats
+- Messaging sidebar and Hermes-powered composer are available while preserving legacy chat view
+- Independent HTTP service rejects main Owner token, cross-origin requests and unauthenticated chat
+- tests\researchHandoffsViewer.v14.test.js
+- tests\step5ServerPatch.v14.test.js
+- tests\step6bInstaller.v14.test.js
+
+### Application files changed
+
+- RELEASE_SHA256.json
+- nexus/institution/investmentCommitteeV60.js
+- nexus/public/board-gd05.css
+- nexus/public/hourly-meeting-room.html
+- nexus/public/investment-committee-v60.html
+- nexus/public/investment-committee-v60.js
+- nexus/public/meeting-dialogue.js
+- nexus/tests/investmentCommitteeV60.test.js
+
 # GD05-01C · Company questions in the Meeting Room
 
 GD05-01B required an exact company-name match and missed Rigetti Computing inside “How will rigetti computing perform?”. The meeting then relied on news discovery and could stop with zero agent calls. This patch recognizes an unambiguous multiword listed company name inside the question and uses its name and symbol for the fallback news query.

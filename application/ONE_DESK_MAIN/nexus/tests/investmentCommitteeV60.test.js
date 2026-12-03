@@ -91,3 +91,16 @@ test('new live route and polished reduced-motion presentation exist; older v5.9 
  const html=fs.readFileSync(path.join(p,'investment-committee-v60.html'),'utf8');for(const needle of ['INSTITUTIONAL DECISION PROTOCOL','OWNER MANDATE','SOURCE REGISTER','STRONGEST COUNTERCASE','vMissing','vRun','vDayLimit','vStageCount'])assert.ok(html.includes(needle),needle);
  const css=fs.readFileSync(path.join(p,'investment-committee-v60.css'),'utf8');assert.match(css,/prefers-reduced-motion/);assert.match(css,/hc-board-illuminate/);
 });
+
+test('manual debate gives challengers the real previous remark, two return turns, and just eight ballots',async()=>{
+ const x=setup({response:async(name,prompt,notify)=>{notify({type:'start'});notify({type:'done',message:{id:crypto.randomUUID(),status:'complete',content:'FLOOR: Specific claim from '+name+' on this agenda.\n'+makeVote(name)}})}});
+ enable(x);const out=await x.svc.run({manual:true,debate:true});const row=x.svc.get(out.id);
+ assert.equal(x.calls.length,10);assert.equal(row.turns.length,8);assert.equal(row.rebuttals.length,2);assert.equal(row.voteTally.total,8);assert.equal(x.svc.status().limits.usedTodayCalls,10);
+ assert.ok(x.calls[1].prompt.includes('Specific claim from '+x.calls[0].name));assert.equal(x.calls[6].name,x.calls[0].name);assert.equal(x.calls[7].name,x.calls[5].name);
+ assert.ok(x.calls[8].prompt.includes('Right-of-reply record'));assert.ok(row.rebuttals.every(t=>t.vote===null));assert.equal(row.status,'complete');
+});
+test('hourly debates need explicit ten-turn consent and count both return turns',async()=>{
+ const x=setup();assert.throws(()=>x.svc.configure({enabled:true,dayLimit:2,scheduledDebate:true,acknowledgement:'AUTHORISE V6 HOURLY RESEARCH'}),/DEBATE_COST_CONSENT/);
+ x.svc.configure({enabled:true,dayLimit:2,scheduledDebate:true,acknowledgement:'AUTHORISE V6 HOURLY RESEARCH',debateConsent:'AUTHORISE TEN TURNS PER HOUR'});
+ x.setNow(nextHour(x.now)+1000);await x.svc.tick();assert.equal(x.calls.length,10);await x.svc.tick();assert.equal(x.calls.length,10);
+});

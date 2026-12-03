@@ -2,11 +2,17 @@
 
 ## 1. Download and open ONE DESK
 
-1. Open the [GD05-01C release](https://github.com/jcsw25/ONE-DESK/releases/tag/GD05-01C). Under **Assets**, click **ONE_DESK_JARVIS_GD05-01C.zip**. This is the Windows package with pinned dependencies.
+1. Open the [GD05-01D release](https://github.com/jcsw25/ONE-DESK/releases/tag/GD05-01D). Under **Assets**, click **ONE_DESK_JARVIS_GD05-01D.zip**. This is the Windows package with pinned dependencies.
 2. Install **Node.js 24** with npm using the [Node.js installer](https://nodejs.org/en/download). In a new PowerShell window, run `node --version` and `npm --version`. Both should print a version. Git for Windows is optional for normal use.
-3. In File Explorer, right-click the downloaded ZIP, select **Extract All**, and choose a new short folder such as `C:\ONE-DESK-GD05-01C`. Keep your previous installation if you want its local records. Extracting a release into a fresh folder does not migrate those records.
+3. In File Explorer, right-click the downloaded ZIP, select **Extract All**, and choose a new short folder such as `C:\ONE-DESK-GD05-01D`. Keep your previous installation if you want its local records. Extracting a release into a fresh folder does not migrate those records.
 4. Stop any older ONE DESK server with **Ctrl+C** in its console. In the new folder, double-click **OPEN_ONE_DESK_GD05.bat**. If you downloaded GitHub source instead, the launcher will offer to install dependencies from the lockfile. Accept to continue.
 5. Keep the console open. The browser should open the Command Center. If it does not, open [ONE DESK on this computer](http://127.0.0.1:3020/one-desk.html). To shut down, press **Ctrl+C** in the ONE DESK console.
+
+
+The chairman opens the meeting on your question. Each subsequent speaker receives the preceding public argument, and two members return to answer challenges before Rachel and G-Dragon close the discussion. Eight members vote once each. The two additional replies do not add votes.
+
+Open **Hourly Meeting Room**, enter a question and click **Convene live debate**. Confirm the ten-request budget. In **Board conversation**, choose a reading speed, pause or reveal the next remark. The meeting continues while reading is paused. The full transcript and individual assessments remain available. Existing hourly schedules retain their eight-call budget. To schedule ten-turn debates, pause the existing schedule and explicitly enable the ten-turn option when resuming it.
+
 
 ## 2. Connect Hermes for real agent replies
 
