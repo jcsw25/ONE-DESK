@@ -104,3 +104,23 @@ test('hourly debates need explicit ten-turn consent and count both return turns'
  x.svc.configure({enabled:true,dayLimit:2,scheduledDebate:true,acknowledgement:'AUTHORISE V6 HOURLY RESEARCH',debateConsent:'AUTHORISE TEN TURNS PER HOUR'});
  x.setNow(nextHour(x.now)+1000);await x.svc.tick();assert.equal(x.calls.length,10);await x.svc.tick();assert.equal(x.calls.length,10);
 });
+test('CEO closing ballot resolves a tie without a duplicate direction field and includes the CIO assessment',async()=>{
+ let i=0;
+ const x=setup({response:async(name,prompt,notify)=>{
+  const text=makeVote(name,++i%2?'LONG':'SHORT',35).split('\nCEO FINAL DIRECTION:')[0];
+  if(name==='Dimon'){assert.match(prompt,/MANDATORY CEO CLOSE/);assert.match(prompt,/Completed CIO assessment from Rachel/);}
+  notify({type:'start'});notify({type:'done',message:{id:crypto.randomUUID(),status:'complete',content:text}});
+ }});enable(x);const r=await x.svc.run({manual:true});assert.equal(r.voteTally.leader,'TIE');assert.equal(r.decision.stance,'SHORT');assert.equal(x.calls.length,8);
+});
+test('CEO cannot close a meeting with a neutral or contradictory final direction',async()=>{
+ const x=setup({response:async(name,prompt,notify)=>{
+  notify({type:'start'});notify({type:'done',message:{id:crypto.randomUUID(),status:'complete',content:makeVote(name).replace('CEO FINAL DIRECTION: LONG','CEO FINAL DIRECTION: NEUTRAL')}});
+ }});enable(x);const r=await x.svc.run({manual:true});assert.equal(r.status,'needs-review');assert.equal(r.decision.stance,'INCOMPLETE');
+});
+test('both meeting pages have a single full-text transcript below the boardroom',()=>{
+ for(const file of ['hourly-meeting-room','investment-committee-v60']){
+  const html=fs.readFileSync(path.join(__dirname,'../public',file+'.html'),'utf8');
+  assert.equal(html.match(/id="v63LiveScroll"/g).length,1);assert.doesNotMatch(html,/id="(?:debateFloor|gdFeedback|vTranscriptText)"/);
+  assert.ok(html.indexOf('id="liveTranscript"')>html.indexOf('id="vOrbit"'));
+ }
+});

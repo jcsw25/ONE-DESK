@@ -65,10 +65,15 @@
  }
  function paintDecision(){const r=state.meeting,d=r?.decision,t=r?.voteTally||{},total=t.total||0;
   $('vStance').textContent=d?.stance&&['LONG','SHORT'].includes(d.stance)?`${d.stance} ${d.market||r?.agenda?.symbol||''}`:d?.stance||'Awaiting debate';
+  const closing=r?.turns?.at(-1);
+  const ballot=closing?.name==='Dimon' && closing.status==='complete' && closing.messageId && closing.replySha256 && closing.vote;
+  const showBallot=d?.stance==='INCOMPLETE' && ballot && ['LONG','SHORT'].includes(ballot.direction);
+  if(showBallot)$('vStance').textContent=ballot.direction+' · CEO ballot';
   $('vConfidence').textContent=Number.isFinite(d?.confidencePct)?d.confidencePct+'%':'—';
   $('vAgreement').textContent=Number.isFinite(d?.agreementPct)?d.agreementPct+'%':'—';
   $('vLeverage').textContent=Number.isFinite(d?.proposedLeveragePct)?d.proposedLeveragePct+'%':'—';
   $('vReason').textContent=d?.voteReason||d?.reason||(r?.status==='blocked'?(r.error||'Waiting for admissible evidence.'):'An observed LONG/SHORT vote is required. The conviction index is NOT a calibrated probability of success.');
+  if(showBallot)$('vReason').textContent='G-Dragon voted '+ballot.direction+' at '+ballot.confidence+'% subjective confidence. The final decision was not confirmed. '+(d.reason||'');
   $('vThesis').textContent=d?.hypothesis||'Not recorded.';
   if(d?.ceoRationale)$('vReason').textContent='G-DRAGON · CEO FINAL DECISION — '+d.ceoRationale+' | '+(d.voteReason||'');
   $('vCounter').textContent=d?.countercase||'Not recorded.';
@@ -85,19 +90,6 @@
   const sources=$('vSources');sources.replaceChildren();$('vSourceCount').textContent=(r?.evidence?.length||0)+' SOURCES';
   for(const e of r?.evidence||[]){const box=make('div','hc-source');box.append(make('b','',`[${e.citation}] ${e.provider} · ${e.kind}`),make('small','',`Published ${e.reportedAt||'not supplied'} · retrieved ${when(e.retrievedAt)}`));if(safeUrl(e.url)){const link=make('a','',e.url);link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';box.append(link);}box.append(make('small','',`SHA-256 ${(e.sha256||'').slice(0,16)}…`));sources.append(box);}
   if(!r?.evidence?.length)sources.append(make('p','hc-footnote',r?.sourceErrors?.join(' | ')||'No source evidence retrieved.'));
- }
- function paintTranscript(){const r=state.meeting,turns=r?.turns||[];if(state.index>=turns.length)state.index=turns.length-1;if(state.index<0&&turns.length)state.index=turns.length-1;
-  const turn=turns[state.index];$('vPrev').disabled=state.index<=0;$('vNextTurn').disabled=state.index<0||state.index>=turns.length-1;
-  $('vTurnCount').textContent=turn?`${state.index+1} / ${turns.length}`:'0 / 0';
-  $('vTurnDots').replaceChildren();turns.forEach((t,i)=>{const button=make('button',i===state.index?'selected':'');button.type='button';button.title=`Open authentic reply from ${t.name}`;button.setAttribute('aria-label',`View turn ${i+1} ${t.name}`);button.addEventListener('click',()=>{state.index=i;paintTranscript();paintAgenda();});$('vTurnDots').append(button);});
-  $('vSpeakerPic').replaceChildren(turn?picture(turn.name):make('span','','✧'));
-  $('vSpeaker').textContent=display(turn?.name)||'Awaiting first specialist';$('vSpeakerRole').textContent=turn?role(turn.name):'No fabricated transcript';
-  $('vTurnState').textContent=turn?.status?.toUpperCase()||'NOT STARTED';
-  $('vCurrentPhase').textContent='PHASE: '+(turn?.phase||r?.phase||'—').toUpperCase().replace(/-/g,' ');
-  $('vCurrentVote').textContent=turn?.vote?`VOTE: ${turn.vote.direction} · ${turn.vote.confidence}%`:'VOTE: NOT RECORDED';
-  $('vTranscriptText').textContent=turn?.text||turn?.error|| (turn?.status==='running'?'Hermes response requested. Waiting for a genuine completion.':'No specialist text has been recorded.');
-  $('vWhen').textContent=turn?.completedAt?'Completed '+when(turn.completedAt):turn?.startedAt?'Started '+when(turn.startedAt):'—';
-  $('vReceipt').textContent=turn?.messageId?'Hermes receipt '+turn.messageId.slice(0,15):'No completion receipt';
  }
  function paintLiveTranscript(){
   const r=state.meeting,host=$('v63LiveScroll');if(!host)return;
@@ -126,7 +118,7 @@
    b.append(make('span','',when(row.createdAt)),make('strong','',row.agenda.name),make('span','',`${row.recordedTurns}/${row.plannedTurns} replies · ${row.phase||row.status}`),make('em','',row.decision?.stance&&['LONG','SHORT'].includes(row.decision.stance)?`${row.decision.stance} · ${row.decision.confidencePct}%`:row.status.toUpperCase()));
    b.addEventListener('click',async()=>{state.pinned=true;state.selectedId=row.id;state.index=-1;await loadMeeting();paint();});host.append(b);});
  }
- function paint(){paintStatus();paintStages();paintAgenda();paintDecision();paintLiveTranscript();paintTranscript();paintHistory();
+ function paint(){paintStatus();paintStages();paintAgenda();paintDecision();paintLiveTranscript();paintHistory();
   // Additive view-only observer: no change to original committee rendering, schedule, or model calls.
   document.dispatchEvent(new CustomEvent('od:committee-v60-observed',{detail:{status:state.status,meeting:state.meeting,index:state.index}}));}
  async function loadMeeting(){if(!state.selectedId){state.meeting=null;return;}try{state.meeting=await api('/meeting/'+encodeURIComponent(state.selectedId));}catch(e){state.meeting=null;alert('Cannot read meeting record: '+e.message);}}
@@ -145,13 +137,11 @@
   const n=full?s.rosterSize:10;
   if(!confirm(`Convene ${full?'the complete council':'a focused research committee'} for ${name}? ${n} paid Hermes model requests may be made; this is research-only with no broker execution.`))return;
   state.requestBusy=true;state.pinned=false;state.awaitingRun=true;alert('');paintStatus();const payload={approval:full?'RUN V6 FULL COUNCIL':'RUN TEN TURN DEBATE',debate:!full,fullCouncil:full,opportunityId:requestedOpportunity||null,researchBrief:name,topicId:$('vDirective').dataset.topicId||null,directive:requestedOpportunity?name:''};
-  try{document.getElementById('debateFloor').scrollIntoView({block:'start',behavior:'smooth'});const job=api('/run',{method:'POST',body:JSON.stringify(payload)});await new Promise(resolve=>setTimeout(resolve,120));await refresh();const result=await job;state.selectedId=result.id;state.index=-1;state.awaitingRun=false;await refresh();if(result.status!=='complete')alert('The meeting was recorded as '+result.status+': '+(result.error||'Review missing ballots and evidence.'));}
+  try{document.getElementById('liveTranscript').scrollIntoView({block:'start',behavior:'smooth'});const job=api('/run',{method:'POST',body:JSON.stringify(payload)});await new Promise(resolve=>setTimeout(resolve,120));await refresh();const result=await job;state.selectedId=result.id;state.index=-1;state.awaitingRun=false;await refresh();if(result.status!=='complete')alert('The meeting was recorded as '+result.status+': '+(result.error||'Review missing ballots and evidence.'));}
   catch(e){alert('Meeting request failed: '+e.message);}finally{state.awaitingRun=false;state.requestBusy=false;paintStatus();}}
  $('vToggle').addEventListener('click',()=>void configure());$('vRun').addEventListener('click',()=>void run(false));$('vFull').addEventListener('click',()=>void run(true));$('vRefresh').addEventListener('click',()=>void refresh());
 
  for(const [id,format] of [['v63ExportMd','md'],['v63ExportTxt','txt'],['v63ExportJson','json']])$(id).addEventListener('click',()=>{if(!state.selectedId)return alert('Select a recorded meeting before exporting.');window.location.href=BASE+'/meeting/'+encodeURIComponent(state.selectedId)+'/transcript?format='+format;});
  $('v63Follow').addEventListener('change',()=>{if($('v63Follow').checked)$('v63LiveScroll').scrollTop=$('v63LiveScroll').scrollHeight;});
- $('vPrev').addEventListener('click',()=>{if(state.index>0){state.index--;paintTranscript();paintAgenda();}});
- $('vNextTurn').addEventListener('click',()=>{if(state.index<(state.meeting?.turns.length||0)-1){state.index++;paintTranscript();paintAgenda();}});
  const tick=()=>$('vClock').textContent=stamp(Date.now(),{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' SYD';tick();setInterval(tick,1000);void refresh();setInterval(()=>void refresh(),3500);
 })();

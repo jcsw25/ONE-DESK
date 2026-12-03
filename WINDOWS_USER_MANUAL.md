@@ -1,3 +1,11 @@
+# GD06-02 quick start
+
+[Download the current Windows ZIP](https://github.com/jcsw25/ONE-DESK/releases/download/GD06-02/ONE_DESK_JARVIS_GD06-02.zip). Install Node.js 24, extract the ZIP into a fresh folder, stop the previous server and launch **OPEN_ONE_DESK_GD06.bat**. The existing Hermes connection steps appear below. For the new local-only pilot see the [Owner manual](docs/GD06_OWNER_MANUAL.md).
+
+# GD06 installation
+
+Extract the supplied GD06 ZIP to a new folder and start **OPEN_ONE_DESK_GD06.bat**. Open Research Committee for the connected research pilot. See **GD06_OWNER_MANUAL.md** in the ZIP root for pilot configuration. The following section documents the inherited GD05 workspaces and Hermes integration.
+
 # ONE DESK for Windows
 
 ## 1. Download and open ONE DESK

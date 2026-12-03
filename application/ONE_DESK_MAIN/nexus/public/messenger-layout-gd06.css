@@ -1,0 +1,19 @@
+/* Keep reply text and multiline drafts readable inside the ONE DESK frame. */
+.msg-page .msg-workspace { grid-template-columns:clamp(245px,24%,325px) minmax(0,1fr) }
+.msg-page .msg-chat-header { min-height:0; padding:8px 14px }
+.msg-page .msg-messages { padding:12px clamp(10px,1.5vw,22px); gap:8px }
+.msg-page .msg-bubble, .msg-page .msg-reply-row>.msg-bubble { max-width:min(94%,95ch); min-width:0; overflow-wrap:anywhere }
+.msg-page .msg-reply-row { align-items:flex-start }
+.msg-page .msg-contact .msg-avatar { width:60px;height:60px;flex:0 0 60px }
+.msg-page .msg-chat-header .msg-avatar { width:68px;height:68px;flex:0 0 68px }
+.msg-page .msg-reply-row>.msg-avatar { width:42px;height:42px;flex:0 0 42px }
+.msg-page .msg-form textarea { box-sizing:border-box;height:auto;min-width:0;min-height:0;line-height:1.4;padding:5px 8px;max-height:24dvh;resize:vertical }
+.msg-page .msg-composer-area { padding:7px 10px }
+.msg-page .msg-chat-status { flex-flow:row wrap;align-items:center;justify-content:flex-end;gap:5px }
+@media(max-width:650px){
+ .msg-page .msg-chat-header .msg-avatar { width:52px;height:52px;flex-basis:52px }
+ .msg-page .msg-reply-row>.msg-avatar { width:36px;height:36px;flex-basis:36px }
+ .msg-page .msg-chat-header { flex-wrap:wrap;gap:4px }
+ .msg-page .msg-bubble,.msg-page .msg-reply-row>.msg-bubble { max-width:96% }
+ .msg-page .msg-form textarea { max-height:19dvh }
+}

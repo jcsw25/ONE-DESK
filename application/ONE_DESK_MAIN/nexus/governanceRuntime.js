@@ -29,6 +29,7 @@ function attach(app){
  require('./institution/researchHandoffsViewer').attach(app,{authorize:owner=>guard.authenticate(owner)});
  // v1.5 Owner-only durable research notebook. Journal entries are unverified observations.
  require('./institution/researchJournal').attach(app);
+ require('./institution/connectedResearchGD06').attach(app,guard);
  // Optional one-worker supervised pilot; off unless explicitly enabled.
  require('./institution/supervisedResearchService').attach(app);
  app.get('/api/governance',(_req,res)=>{try{res.json({...guard.verify(),stage:1,conductCases:'Stage 5: independent Warden model review available when SOLAR_WARDEN_MODEL configured; Owner ruling mandatory',officer:'not implemented',trading:'OFF',paperExecution:'OFF'});}catch(e){res.status(503).json({healthy:false,error:e.message});}});

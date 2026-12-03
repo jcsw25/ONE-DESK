@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/core-ui-v706.css?v=706"><script defer src="/core-ui-v706.js?v=706"></script>
 <link rel="stylesheet" href="/one-desk-trading-v800.css?v=800"><script defer src="/one-desk-nav-v800.js?v=800"></script>
 <link rel="stylesheet" href="/luna-design-v24.css?v=24">
-<link rel="stylesheet" href="/one-desk-embedded-v840.css?v=851"><script>if(new URLSearchParams(location.search).get('embed')==='one-desk')document.documentElement.classList.add('od840-embed');</script><link rel="stylesheet" href="/guides-gd05.css"><link rel="stylesheet" href="/desk-charcoal.css"><script defer src="/guides-gd05.js"></script></head>
+<link rel="stylesheet" href="/one-desk-embedded-v840.css?v=851"><script>if(new URLSearchParams(location.search).get('embed')==='one-desk')document.documentElement.classList.add('od840-embed');</script><link rel="stylesheet" href="/guides-gd05.css"><link rel="stylesheet" href="/desk-charcoal.css"><script defer src="/guides-gd05.js"></script><link rel="stylesheet" href="/messenger-layout-gd06.css"></head>
 <body data-luna-ui="v24" class="msg-page">
 <a class="skip-link" href="#main">Skip to messages</a>
 <header class="st-header">
@@ -48,7 +48,7 @@
             <input id="msgFileInput" type="file" accept="image/png,image/jpeg,image/webp,.txt,.md,.csv,.json,.log,.js,.ts,.py,.html,.css,.xml,.yaml,.yml" multiple hidden>
             <button type="button" id="msgAttach" class="msg-attach" title="Add photos or text files" aria-label="Add photos or files">＋</button>
             <label class="msg-sr-only" for="msgText">Message to agent</label>
-            <textarea id="msgText" rows="2" maxlength="6000" placeholder="Write a message…"></textarea>
+            <textarea id="msgText" rows="5" maxlength="6000" placeholder="Write a message…"></textarea>
             <div class="msg-actions"><button type="button" id="msgStop" class="msg-stop" disabled>Stop</button><button id="msgSend" type="submit" disabled>Send <span aria-hidden="true">↗</span></button></div>
           </form>
           <div class="msg-composer-note"><span>↵ Enter to send · Shift+Enter for new line</span><span>Photos & files · 3 max · 2 MB per photo · Images sent to your model provider · Actual replies require an attached Hermes gateway</span></div>

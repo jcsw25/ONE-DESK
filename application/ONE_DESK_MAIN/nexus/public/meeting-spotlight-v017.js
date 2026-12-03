@@ -46,10 +46,11 @@
   const progress=el('div','v017-pulse-state'),pgTitle=el('small','','MEETING CYCLE'),pgValue=el('strong','','Awaiting committee state'),pgMeta=el('span','','No unverified activity is presented as live');progress.append(pgTitle,pgValue,pgMeta);
   grid.append(topic,progress);pulse.append(heading,grid);controls.insertAdjacentElement('afterend',pulse);
   const ctl=el('button','v017-speech-toggle','Speech bubbles: ON');ctl.id='v017SpeechToggle';ctl.type='button';ctl.setAttribute('aria-pressed','true');ctl.setAttribute('aria-label','Toggle source-backed meeting speech bubbles');
-  chamber.querySelector('.hc-chamber-top')?.append(ctl);
+  const transcriptOnly=!!$('liveTranscript');
+  if(!transcriptOnly)chamber.querySelector('.hc-chamber-top')?.append(ctl);
   const bubble=el('aside','v017-speech');bubble.id='v017Speech';bubble.hidden=true;bubble.setAttribute('aria-label','Source-backed speaker excerpt');
-  const badge=el('span','v017-speech-status'),name=el('strong','v017-speech-name'),words=el('p','v017-speech-text');bubble.append(badge,name,words);orbit.append(bubble);
-  let enabled=true,last=null,selectedSeat=null,lastSignature='';
+  const badge=el('span','v017-speech-status'),name=el('strong','v017-speech-name'),words=el('p','v017-speech-text');bubble.append(badge,name,words);if(!transcriptOnly)orbit.append(bubble);
+  let enabled=!transcriptOnly,last=null,selectedSeat=null,lastSignature='';
   function position(){if(bubble.hidden||!selectedSeat)return;
    const br=orbit.getBoundingClientRect(),r=selectedSeat.getBoundingClientRect();
    const x=Math.max(110,Math.min(br.width-110,r.left+r.width/2-br.left));

@@ -42,7 +42,7 @@
   if(v.id==='view-tool')continue;
   const c=v.querySelector('#researchMain')||v,head=c.querySelector(':scope > .pagehead,:scope > .hero');
   insert(c,v.id,head?.querySelector('h1')?.textContent||v.querySelector('h1')?.textContent||'this workspace',head);
- }}else if(!hasShellGuide&&!document.querySelector('#vOrbit,meta[http-equiv="refresh" i]')){
+ }}else if(!hasShellGuide&&!document.querySelector('[data-page-guide],#vOrbit,meta[http-equiv="refresh" i]')){
   const main=document.querySelector('main,[role="main"]')||document.body;
   insert(main,location.pathname,document.querySelector('h1')?.textContent.trim()||document.title||'this page');
  }

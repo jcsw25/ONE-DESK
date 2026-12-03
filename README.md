@@ -1,3 +1,11 @@
+# ONE DESK · GD06-02
+
+[Download the GD06-02 Windows ZIP](https://github.com/jcsw25/ONE-DESK/releases/download/GD06-02/ONE_DESK_JARVIS_GD06-02.zip) · [Changes since GD05-01D](GD06-02_RELEASE.md) · [Windows and Hermes setup](WINDOWS_USER_MANUAL.md) · [Connected research pilot](docs/GD06_OWNER_MANUAL.md)
+
+Extract the ZIP into a fresh folder and run **OPEN_ONE_DESK_GD06.bat**. The release includes the connected research pilot, single-transcript Meeting Room, binding CEO research vote and updated Agent Messenger.
+
+## Previous cumulative release
+
 # ONE DESK · GD05-01D
 
 ONE DESK is a local Windows research workspace with an agent inbox, an investment committee, interactive market charts and fictional paper accounts.

@@ -1,23 +1,4 @@
 'use strict';
-(()=>{
- const select=document.getElementById('gdParticipant'),opinion=document.getElementById('gdOpinion'),ballot=document.getElementById('gdBallot');
- const display=name=>({Chairman:'Bobby',Dimon:'G-Dragon'})[name]||name;
- let meeting=null,identity='';
- function render(){
-  const turn=meeting?.turns?.find(t=>t.name===select.value);
-  ballot.textContent=turn?.vote?display(select.value)+' · '+turn.vote.direction+' · '+turn.vote.confidence+'% subjective confidence':display(select.value||'')+(turn?' · '+turn.status:'');
-  document.getElementById('gdWhy').textContent=turn?.review?.why||'';
-  document.getElementById('gdReview').textContent=turn?.review?.issue||'';
-  document.getElementById('gdDecision').textContent=meeting?.decision?.stance?'Board decision · '+meeting.decision.stance:'Board decision · '+(meeting?.status||'Awaiting a meeting');
-  opinion.textContent=turn?.text||turn?.draftText||turn?.error||(meeting?'Awaiting this participant’s published response.':'Select a meeting to view individual feedback.');
- }
- select.onchange=render;
- document.addEventListener('od:committee-v60-observed',e=>{
-  meeting=e.detail.meeting;const names=meeting?.participants||[],key=JSON.stringify([meeting?.id,names]);
-  if(key!==identity){const prior=select.value;select.replaceChildren(...names.map(n=>new Option(display(n),n)));if(names.includes(prior))select.value=prior;identity=key}
-  render();
- });
-})();
 (() => {
  const field=document.getElementById('vDirective'), list=document.getElementById('topicList'), status=document.getElementById('topicStatus');
  let loading=false,last=0;
