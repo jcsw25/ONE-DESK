@@ -2,11 +2,11 @@
 (()=>{
  const $=id=>document.getElementById(id),BASE='/api/investment-committee-v60';
  const requestedOpportunity=new URLSearchParams(location.search).get('opportunity');
- const state={status:null,meeting:null,selectedId:null,index:-1,requestBusy:false,lastError:'',awaitingRun:false};
+ const state={status:null,meeting:null,selectedId:new URLSearchParams(location.search).get('meeting')||null,pinned:new URLSearchParams(location.search).has('meeting'),index:-1,requestBusy:false,lastError:'',awaitingRun:false};
  const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=String(value);return e;};
  const stamp=(ms,opt={})=>ms?new Date(ms).toLocaleString('en-AU',{timeZone:'Australia/Sydney',...opt}):'—';
  const when=ms=>stamp(ms,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
- const display=name=>({Chairman:'Bobby',Dimon:'G-Dragon'})[name]||name;
+ const display=name=>({Chairman:'Bobby',Dimon:'G-Dragon',Victor:'Kyle',Eva:'Minnie'})[name]||name;
  const avatar=name=>'/agent-avatars/'+String(name||'').toLowerCase().replace(/\s+/g,'-')+'.webp';
  const role=name=>({Chairman:'Chairman · governance',Rachel:'CIO · Pre-decision synthesis',Dimon:'CEO · Final LONG/SHORT authority',Victor:'CRO · Risk review',Axiom:'Independent quant challenge',Vega:'Portfolio risk reviewer',Alpha:'Strategy discovery',Delta:'Market microstructure',Ethan:'Data science',Sophia:'Head of Research',Chloe:'Market analysis',Lucas:'Macroeconomics',Isabel:'Industry analysis','Ray Dalio':'Macro & cycles', 'Elon Musk':'Technology','Michael Saylor':'Digital assets'})[name]||'Research specialist';
  const safeUrl=url=>{try{const u=new URL(url);return u.protocol==='https:'&&['nvidianews.nvidia.com','investor.nvidia.com','www.sec.gov','data.sec.gov','api.bls.gov','api.exchange.coinbase.com','api.gdeltproject.org','api.worldbank.org'].includes(u.hostname)}catch{return false}};
@@ -22,11 +22,23 @@
   $('vBudget').textContent=`${s.limits.usedTodayMeetings}/${s.limits.dayLimit} automatic · ${s.limits.usedTodayCalls} calls`;
   $('vPhase').textContent=state.meeting?.phase?.replace(/-/g,' ')||'Awaiting meeting';
   $('vToggle').textContent=s.enabled?'Ⅱ Pause hourly cycle':'Resume hourly cycle';
-  $('vRun').disabled=state.requestBusy||s.running||!s.enabled;
+  $('vRun').disabled=state.requestBusy||s.running||(!s.enabled&&$('meetingMode').value==='research');
   $('vFull').disabled=state.requestBusy||s.running||!s.enabled;
   $('scheduledDebate').disabled=s.enabled;
   $('vToggle').disabled=state.requestBusy;
   if(!state.hasInitialBudget){$('vDayLimit').value=String(s.limits.dayLimit);if(s.enabled)$('scheduledDebate').checked=s.limits.scheduleCallsPerMeeting===10;state.hasInitialBudget=true;}
+  const selectedMeeting=state.meeting?.id;
+  const physical=$('worldAttendance');
+  if(physical&&selectedMeeting&&(physical.dataset.id!==selectedMeeting||s.running&&Date.now()-Number(physical.dataset.checked||0)>3000)){
+   physical.dataset.id=selectedMeeting;physical.dataset.checked=Date.now();
+   fetch('/api/world/attendance?id='+encodeURIComponent(selectedMeeting),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(!x||physical.dataset.id!==selectedMeeting)return;
+    const idFor=name=>({Bobby:'chairman','G-Dragon':'dimon',Kyle:'victor',Minnie:'eva'}[name]||name.toLowerCase().replaceAll(' ','-'));
+    for(const seat of document.querySelectorAll('#vOrbit [data-seat],#vOrbit .bobby-chair')){
+     const label=seat.querySelector('strong')?.textContent||'',id=idFor(label);
+     const status=x.arrived.includes(id)?'seated':x.invited.includes(id)?'walking':'away';seat.dataset.physical=status;seat.title=label+' · '+status;
+    }
+    physical.textContent=x.arrived.length?'Open World seating · '+x.arrived.length+' arrived · '+x.arrived.map(k=>k==='chairman'?'Bobby':k==='dimon'?'G-Dragon':k).join(', '):x.active?'Open World seating · invitations sent':'Open World seating · no arrival record';}).catch(()=>{physical.textContent='Open World seating unavailable';});
+  }
   $('vMeetingBadge').textContent=state.meeting?state.meeting.status.toUpperCase()+' · '+state.meeting.id.slice(-8).toUpperCase():'NO RECORDED SESSION';
  }
  function paintStages(){const r=state.meeting;const label=document.querySelectorAll('#vStages .v60-stage')[1]?.querySelector('span');if(label)label.textContent=r?.debate?'Opening exchange':'Blind first round';const statuses=['preflight','independent','adversarial','risk-challenge','cross-examination','ceo-review','cio-synthesis','decision'];let stage=-1;
@@ -61,7 +73,7 @@
   });
   $('vProgress').style.width=(people.length?Math.round(100*done/people.length):0)+'%';
   document.querySelector('.hc-chamber').dataset.state=r?.status||'idle';
-  $('vRoomNote').textContent=!r?'No recorded meeting. The chamber stays still until Hermes creates an actual turn.':r.status==='running'?`Live phase: ${r.phase}. Only authenticated replies appear.`:r.status==='complete'?'Dimon made the final research decision. See the prospective Paper Trading desk for separately authorised simulated execution.':r.status==='blocked'?'Research halted; the source or gateway failure is recorded. No votes fabricated.':r.status==='needs-review'?'Ballot quality incomplete. Review the source record before accepting a conclusion.':`Meeting ${r.status}.`;
+  $('vRoomNote').textContent=!r?'No recorded meeting. The chamber stays still until Hermes creates an actual turn.':r.status==='running'?`Live phase: ${r.phase}. Only authenticated replies appear.`:r.status==='complete'?'G-Dragon made the final research decision. See the prospective Paper Trading desk for separately authorised simulated execution.':r.status==='blocked'?'Research halted; the source or gateway failure is recorded. No votes fabricated.':r.status==='needs-review'?'Ballot quality incomplete. Review the source record before accepting a conclusion.':`Meeting ${r.status}.`;
  }
  function paintDecision(){const r=state.meeting,d=r?.decision,t=r?.voteTally||{},total=t.total||0;
   $('vStance').textContent=d?.stance&&['LONG','SHORT'].includes(d.stance)?`${d.stance} ${d.market||r?.agenda?.symbol||''}`:d?.stance||'Awaiting debate';
@@ -93,17 +105,19 @@
  }
  function paintLiveTranscript(){
   const r=state.meeting,host=$('v63LiveScroll');if(!host)return;
-  const turns=[...(r?.turns||[]),...(r?.rebuttals||[])].sort((a,b)=>(a.order??a.index)-(b.order??b.index));const total=turns.length;
+  $('closingCorrection').hidden=!(r?.status==='needs-review'&&r.localRecovery&&!r.closingRevisions?.length&&r.turns.at(-1)?.review?.issue&&r.turns.slice(0,-1).every(t=>t.vote));
+  $('localRecovery').hidden=!(r?.status==='blocked'&&r.debate&&!r.localRecovery&&!r.paperMandate&&r.agenda?.id==='owner-research'&&!r.turns.some(t=>t.status==='complete'));
+  const turns=[...(r?.turns||[]),...(r?.rebuttals||[]),...(r?.closingRevisions||[])].sort((a,b)=>(a.order??a.index)-(b.order??b.index));const total=turns.length;
   const signature=(r?.id||'')+'|'+(r?.status||'')+'|'+turns.map(t=>[t.name,t.status,t.text?.length||0,t.draftText?.length||0,t.completedAt||0,t.vote?.direction||''].join(':')).join('|');
-  const status=$('v63LiveStatus');status.textContent=!r?'No archived or running session selected.':`${r.agenda?.symbol||''} · ${r.status.toUpperCase()} · ${turns.filter(t=>t.status==='complete').length}/${(r.participants?.length||0)+(r.debate?2:0)} completed · ${r.phase||'—'} · visible responses only`;
+  const status=$('v63LiveStatus');status.textContent=!r?'No archived or running session selected.':`${r.agenda?.symbol||''} · ${r.status.toUpperCase()} · ${turns.filter(t=>t.status==='complete').length}/${(r.participants?.length||0)+(r.debate?2:0)+(r.closingRevisions?.length||0)} completed · ${r.phase||'—'} · visible responses only`;
   if(state.liveSignature===signature)return;
   const follow=$('v63Follow').checked;const nearEnd=host.scrollHeight-host.scrollTop-host.clientHeight<110;const oldScroll=host.scrollTop;
   state.liveSignature=signature;host.replaceChildren();
-  if(!total){host.append(make('p','v63-empty',r?'Waiting for the first authenticated Hermes contribution.':'Select a past meeting or start one to see its full transcript.'));return;}
+  if(!total){host.append(make('p','v63-empty',r?'Waiting for the first published contribution.':'Select a past meeting or start one to see its full transcript.'));return;}
   for(const t of turns){
    const entry=make('article','v63-entry'),av=make('div','v63-avatar'),content=make('div'),meta=make('div','v63-meta');av.append(picture(t.name));
    meta.append(make('strong','',display(t.name)),make('small','',role(t.name)),make('span','v63-phase',(t.phase||'unknown').replaceAll('-',' ')));
-   const badge=make('span','v63-phase',t.status==='running'?'STREAMING / UNVERIFIED':t.status==='complete'?'HERMES COMPLETED':t.status==='failed'?'FAILED / NO VALID REPLY':'PENDING');badge.dataset.state=t.status;meta.append(badge);
+   const badge=make('span','v63-phase',t.status==='running'?'STREAMING / UNVERIFIED':t.status==='complete'?(r.localRecovery?'LOCAL · '+r.localRecovery.model:'HERMES COMPLETED'):t.status==='failed'?'FAILED / NO VALID REPLY':'PENDING');badge.dataset.state=t.status;meta.append(badge);
    const response=t.status==='running'?(t.draftText||'Agent request admitted. Waiting for publicly emitted text…'):(t.text||t.error||'No visible response recorded.');
    content.append(meta,make('div','v63-text',response));
    if(t.status==='running')content.append(make('div','v63-provisional','Live draft — not authenticated as a completed answer or ballot.'));
@@ -133,7 +147,7 @@
   else{const limit=Number($('vDayLimit').value),scheduledDebate=$('scheduledDebate').checked;if(!confirm(`Enable hourly meetings, subject to a cap of ${limit} automatic meetings per Sydney calendar day (${limit*(scheduledDebate?10:8)} potential model calls), while Luna Desk runs? Model costs may apply.`))return;await api('/control',{method:'POST',body:JSON.stringify({enabled:true,dayLimit:limit,scheduledDebate,debateConsent:scheduledDebate?'AUTHORISE TEN TURNS PER HOUR':'',acknowledgement:'AUTHORISE V6 HOURLY RESEARCH'})});}
   await refresh();
  }catch(e){alert(e.message);}finally{state.requestBusy=false;paintStatus();}}
- async function run(full){const s=state.status;if(!s?.enabled)return alert('First enable the scheduler and authorise model usage.');const name=$('vDirective').value.trim();if(name.length<3&&!requestedOpportunity)return alert('Enter a business, market or industry to research.');
+ async function run(full){if(!full&&$('meetingMode').value!=='research')return $('paperRun').click();const s=state.status;if(!s?.enabled)return alert('First enable the scheduler and authorise model usage.');const name=$('vDirective').value.trim();if(name.length<3&&!requestedOpportunity)return alert('Enter a business, market or industry to research.');
   const n=full?s.rosterSize:10;
   if(!confirm(`Convene ${full?'the complete council':'a focused research committee'} for ${name}? ${n} paid Hermes model requests may be made; this is research-only with no broker execution.`))return;
   state.requestBusy=true;state.pinned=false;state.awaitingRun=true;alert('');paintStatus();const payload={approval:full?'RUN V6 FULL COUNCIL':'RUN TEN TURN DEBATE',debate:!full,fullCouncil:full,opportunityId:requestedOpportunity||null,researchBrief:name,topicId:$('vDirective').dataset.topicId||null,directive:requestedOpportunity?name:''};
@@ -142,6 +156,37 @@
  $('vToggle').addEventListener('click',()=>void configure());$('vRun').addEventListener('click',()=>void run(false));$('vFull').addEventListener('click',()=>void run(true));$('vRefresh').addEventListener('click',()=>void refresh());
 
  for(const [id,format] of [['v63ExportMd','md'],['v63ExportTxt','txt'],['v63ExportJson','json']])$(id).addEventListener('click',()=>{if(!state.selectedId)return alert('Select a recorded meeting before exporting.');window.location.href=BASE+'/meeting/'+encodeURIComponent(state.selectedId)+'/transcript?format='+format;});
+ const recoveryStatus=$('recoveryState');
+ async function recovery(path,body){const res=await fetch('/api/governance/gd11-local-board/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const data=await res.json().catch(()=>({}));if(!res.ok)throw Error(data.error||'Unlock Owner access in Meeting execution mode.');return data;}
+ $('correctClosing').onclick=async()=>{if(!confirm('Request one original closing rationale from the installed model? The earlier CEO reply will remain visible.'))return;try{await meetingAccessGD8.authorize($('paperOwner'));const job=recovery('close',{id:state.meeting.id,approval:'ONE LOCAL CEO REVISION'});await new Promise(r=>setTimeout(r,200));await refresh();await job;await refresh();}catch(e){alert(e.message);}};
+ $('recoveryLoad').onclick=async()=>{try{await meetingAccessGD8.authorize($('paperOwner'));const {models}=await recovery('models',{});$('recoveryModels').replaceChildren(...models.map(m=>new Option(m,m)));$('recoveryRun').disabled=!models.length;recoveryStatus.textContent=models.length?'Choose a model and continue.':'Install an Ollama chat model first.';}catch(e){recoveryStatus.textContent=e.message;}};
+ $('recoveryRun').onclick=async()=>{const id=state.meeting?.id,model=$('recoveryModels').value;if(!id||!model||!confirm('Continue this same debate with up to ten requests to '+model+' on this PC?'))return;
+  $('recoveryRun').disabled=true;recoveryStatus.textContent='Reopening the debate…';try{const call=recovery('resume',{id,model,approval:'CONTINUE RESEARCH ON THIS PC'});await new Promise(r=>setTimeout(r,220));await refresh();const end=await call;await refresh();if(end.error)alert(end.error);}catch(e){alert(e.message);}finally{$('recoveryRun').disabled=false;}};
+ const bracketIds={notionalUsd:'sbSize',stopPct:'sbStop',targetPct:'sbTarget',holdHours:'sbHours'};
+ function readBracket(){return Object.fromEntries(Object.entries(bracketIds).map(([k,id])=>[k,$(id).valueAsNumber]));}
+ function showIssues(problems){
+  $('bracketIssues').textContent=problems.map(x=>x.text).join(' ');
+  for(const [k,id] of Object.entries(bracketIds))$(id).setAttribute('aria-invalid',String(problems.some(p=>p.field===k)));
+ }
+ $('singleBracket').oninput=()=>{showIssues(paperBracketGD8.issues(readBracket()));$('paperRunStatus').textContent='';};
+ $('bracketDefaults').onclick=()=>{for(const [k,v] of Object.entries({notionalUsd:500,stopPct:2,targetPct:4,holdHours:24}))$(bracketIds[k]).value=v;showIssues([]);$('paperRunStatus').textContent='Example settings applied. Review and press Convene when ready.';};
+ $('meetingMode').onchange=()=>{$('singleBracket').hidden=$('meetingMode').value!=='single';$('paperRun').hidden=$('meetingMode').value==='research';paintStatus();};
+ $('paperRun').onclick=async()=>{
+  const single=$('meetingMode').value==='single',bracket={notionalUsd:Number($('sbSize').value),stopPct:Number($('sbStop').value),targetPct:Number($('sbTarget').value),holdHours:Number($('sbHours').value)};
+
+  const problems=single?paperBracketGD8.issues(readBracket()):[];showIssues(problems);
+  if(problems.length){$(bracketIds[problems[0].field]).focus();return;}
+  if($('vDirective').value.trim().length<3){$('paperRunStatus').textContent='Enter a research question of at least three characters.';$('vDirective').focus();return;}
+  try{await meetingAccessGD8.authorize($('paperOwner'));}catch(e){$('paperRunStatus').textContent=e.message;return;}
+  if(!confirm(single?'Authorize ten board turns and one paper order for the instrument identified in this question, USD '+bracket.notionalUsd+', stop '+bracket.stopPct+'%, target '+bracket.targetPct+'%, exit after '+bracket.holdHours+'h, following G-Dragon’s closing vote?': 'Authorize this board debate and up to three paper-plan calls? The simulated order uses the identified market and the CEO decision.'))return;
+  const button=$('paperRun'),status=$('paperRunStatus');button.disabled=true;
+  try{
+   const req=fetch('/api/governance/gd07/board-paper',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('vDirective').value,...bracket,approval:single?'ONE BOARD DEBATE AND ONE OWNER BRACKET':'ONE BOARD DEBATE PLUS THREE PAPER REVIEWS'})});
+   $('paperOwner').value='';state.pinned=false;status.textContent='Requesting board meeting…';
+   const res=await req;const row=await res.json().catch(()=>({}));if(!res.ok){if(row.fields)showIssues(row.fields);if(res.status===401)meetingAccessGD8.expired();throw Error(row.error||(res.status===401?'Owner access expired. Enter the token again.':'Owner request failed (HTTP '+res.status+').'));}
+   state.selectedId=row.id;status.textContent=row.paperTradeId?'Paper order filled. See Meeting position beneath the transcript.':row.paperOfferId?'Paper candidate queued. Track its bracket and fills in the terminal.':row.tradeCoverageNotice?.reason||row.paperRoutingError||row.error||row.decision?.direction||'Review the closing record';await refresh();
+  }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+ };
  $('v63Follow').addEventListener('change',()=>{if($('v63Follow').checked)$('v63LiveScroll').scrollTop=$('v63LiveScroll').scrollHeight;});
  const tick=()=>$('vClock').textContent=stamp(Date.now(),{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' SYD';tick();setInterval(tick,1000);void refresh();setInterval(()=>void refresh(),3500);
 })();

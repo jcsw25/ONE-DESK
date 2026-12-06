@@ -1,0 +1,22 @@
+{
+  "fullSuite": {
+    "tests": 1223,
+    "pass": 1218,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "failures": [
+    "tests\\\\liveDesktopReadiness.test.js",
+    "tests\\\\researchHandoffsViewer.v14.test.js",
+    "tests\\\\step5ServerPatch.v14.test.js",
+    "tests\\\\step6bInstaller.v14.test.js"
+  ],
+  "focused": {
+    "tests": 62,
+    "pass": 62,
+    "fail": 0,
+    "skipped": 0
+  },
+  "fullDurationMs": 66429.3497
+}

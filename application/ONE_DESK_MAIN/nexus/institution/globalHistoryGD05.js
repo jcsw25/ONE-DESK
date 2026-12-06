@@ -23,7 +23,7 @@ async function history(input,range='1M',fetchFn=fetch){
  for(const [i,t] of (data.timestamp||[]).entries()){
   const values=[q.open?.[i],q.high?.[i],q.low?.[i],q.close?.[i]];
   if(!Number.isFinite(t)||!values.every(Number.isFinite)||values[1]<Math.max(...values)||values[2]>Math.min(...values))continue;
-  bars.push({time:t*1000,open:values[0],high:values[1],low:values[2],close:values[3]});
+  bars.push({time:t*1000,open:values[0],high:values[1],low:values[2],close:values[3],...(Number.isFinite(q.volume?.[i])&&q.volume[i]>=0?{volume:q.volume[i]}:{})});
  }
  if(!bars.length)throw Error('No observed bars available');
  return {symbol,currency:data.meta.currency,venue:data.meta.exchangeName,interval:ranges[range],bars,source:'Yahoo Finance',retrievedAt:new Date().toISOString()};

@@ -1,0 +1,29 @@
+{
+  "schema": "ld-step6b-minimal-safe-live-file-map-v1",
+  "baselineSha256": {
+    "governanceRuntime.js": "9c514e8d9722957c977153de82d5d5de756903f2d4d41c2cf27e451cacd14ece",
+    "public/mission-control.html": "747bec8c1359ce7457410fd59c65a788c113cfafbfcbc39d28a7826644675a23",
+    "public/mission-control.js": "6e14818624dd65b0a628967d46e096660169e9cb6f7e4898b68eb4ea8dbe6c3c"
+  },
+  "finalSha256": {
+    "governanceRuntime.js": "87d6643cb8c32af8becc4608b2d4e267fdfe12860fd1e386a28e9d9a4acf8d45",
+    "public/mission-control.html": "bee96555ff10c03586cbb4fb88c1ec7bee2939dba29a808ae5366a704afd6377",
+    "public/mission-control.js": "5821e6d84ed0958418b25df83c50da8ebe8effab1c7f9e82779c19967e95a3d5",
+    "institution/researchHandoffsViewer.js": "0839188d3b897e286576b84c282227d1d51dd3751cc8a570b3bd409f5b38cd4b",
+    "institution/researchRecords/LD-R4-20261117.json": "cf6405502bdf3738fe05470f959e28c33343ac9d0c5f00e8489fe0d975e07aca",
+    "public/research-handoffs.css": "6717dc266d5b7de23565cade74c1892fb13eadae772a9b06065ba5f1de781575",
+    "public/research-handoffs.js": "e96d3d53318e09435935a975d38a561fe1061c130f6916c1859a47c59c67a1fb"
+  },
+  "touchedFiles": [
+    "governanceRuntime.js",
+    "public/mission-control.html",
+    "public/mission-control.js"
+  ],
+  "newFiles": [
+    "institution/researchHandoffsViewer.js",
+    "institution/researchRecords/LD-R4-20261117.json",
+    "public/research-handoffs.css",
+    "public/research-handoffs.js"
+  ],
+  "scope": "read-only owner-authenticated transcript viewer only"
+}

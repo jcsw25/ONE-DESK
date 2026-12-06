@@ -18,18 +18,20 @@ function attach(app){
  if(fs.existsSync(meetings))for(const file of fs.readdirSync(meetings).filter(f=>f.endsWith('.json'))){const m=read(path.join(meetings,file));for(const [index,line] of (m?.messages||[]).entries())guard.message({id:line.id||`${m.id||file}:${index}`,sender:line.speaker,to:line.to,text:line.text,at:line.at,legacy:true});}
  for(const task of read(path.join(__dirname,'data','agents','work-tasks.json'))||[])guard.append('task',task.owner,'shared',{task},{id:'task-'+crypto.createHash('sha256').update(JSON.stringify(task)).digest('hex')});
  for(const record of read(path.join(__dirname,'data','knowledge','library.json'))||[])guard.append('evidence','System','shared',{tool:'legacy_library',result:record,verification:'Legacy stored source; not independently verified'},{id:'library-'+record.id});
+ const meetingSessions=require('./meetingSessionsGD8').meetingSessions(path.join(ownerRoot,'meeting-sessions-gd8.json'),ownerToken);
  app.use('/api/governance',(req,res,next)=>{
   res.setHeader('Cache-Control','no-store');
   if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||!['localhost','127.0.0.1','[::1]'].includes(req.hostname))return res.sendStatus(403);
   if(req.headers.origin&&req.headers.origin!==`${req.protocol}://${req.headers.host}`)return res.sendStatus(403);
-  if(!guard.authenticate(req.headers.authorization?.replace(/^Bearer /,'')))return res.sendStatus(401);
-  next();
+  return meetingSessions.handle(req,res,next,value=>guard.authenticate(value));
  });
  // Step 6B: imported pilot transcript, GET-only and Owner authenticated.
  require('./institution/researchHandoffsViewer').attach(app,{authorize:owner=>guard.authenticate(owner)});
  // v1.5 Owner-only durable research notebook. Journal entries are unverified observations.
  require('./institution/researchJournal').attach(app);
  require('./institution/connectedResearchGD06').attach(app,guard);
+ require('./institution/operatingGD07').attach(app,guard);
+ require('./institution/institutionGD10').attach(app,guard);
  // Optional one-worker supervised pilot; off unless explicitly enabled.
  require('./institution/supervisedResearchService').attach(app);
  app.get('/api/governance',(_req,res)=>{try{res.json({...guard.verify(),stage:1,conductCases:'Stage 5: independent Warden model review available when SOLAR_WARDEN_MODEL configured; Owner ruling mandatory',officer:'not implemented',trading:'OFF',paperExecution:'OFF'});}catch(e){res.status(503).json({healthy:false,error:e.message});}});
@@ -54,3 +56,4 @@ function attach(app){
  return guard;
 }
 module.exports={attach};
+

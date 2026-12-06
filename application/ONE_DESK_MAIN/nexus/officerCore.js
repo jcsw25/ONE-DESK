@@ -175,6 +175,11 @@ function create({privateDirectory,ledgerPath,now=Date.now,randomInt=crypto.rando
   }else reply='I can report my recorded monitoring status, spot checks and review flags. Ask me about those records. To enable a free-form local Ollama conversation, configure LUNA_OFFICER_MODEL. I will not invent prior events or investigation results.';
   append('owner_chat',{question,reply,model:usedModel?model:null});return {reply,model:usedModel?model:null,at:new Date(now()).toISOString(),grounding:usedModel?'model_advisory_not_evidence':'signed_officer_status'};
  }
- return {scan,spotCheck,status,activity,verifyClaim,chat,verifyLog,requireOwner,close(){},privateDirectory,ledgerPath};
+ function conversation(){if(!verifyLog().healthy)throw Error('Officer log integrity unavailable');return history.filter(x=>x.kind==='owner_chat').slice(-30).map(x=>({at:x.at,question:x.body.question,reply:x.body.reply}));}
+ function worldAudit(file){const observations=history.filter(x=>x.kind==='world_observation'),previous=observations.at(-1),anchor=observations.filter(x=>x.body.state==='verified').at(-1);const result=require('./institution/world/officer-read').inspect(file,anchor?.body);if(anchor&&result.state==='not visited'){result.state='discrepancy';result.discrepancy='previously observed world is missing';}
+  if(!previous||previous.body.head!==result.head||previous.body.state!==result.state)append('world_observation',result);
+  return result;
+ }
+ return {worldAudit,scan,spotCheck,status,activity,verifyClaim,chat,conversation,verifyLog,requireOwner,close(){},privateDirectory,ledgerPath};
 }
 module.exports={create,AGENTS};

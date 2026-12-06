@@ -130,3 +130,15 @@ test('immutable book evidence independently replays synthetic entry and exit pri
   assert(e.data.executionBookEvidence.sourceDigest);assert(e.data.executionBookEvidence.bids.length);
  }
 });
+test('market directory includes newly listed and USDC venue contracts and the ledger accepts a fresh qualified book',async t=>{
+ const n=Date.now(),{meta,b}=raw('xyz:ABC',n);
+ meta[0].collateralToken=0;
+ const client=feed.create({now:()=>n,fetchFn:async(url,opt)=>{
+  const req=JSON.parse(opt.body);
+  const data={perpDexs:[null,{name:'xyz'}],spotMeta:{tokens:[{name:'USDC',index:0}]},meta:req.dex?meta[0]:{universe:[{name:'XRP'},{name:'OLD',isDelisted:true}]},metaAndAssetCtxs:meta,l2Book:b};
+  return {ok:true,json:async()=>data[req.type]};
+ }});
+ assert.deepEqual((await client.markets()).symbols,['XRP','xyz:ABC']);
+ const ticket=ctx(t);ticket.a.control(true);const snap=await client.quote('xyz:ABC');const order=ticket.a.submit(ord({symbol:'xyz:ABC',leverage:2}),snap);
+ assert.equal(order.order.status,'FILLED');assert.equal(order.order.symbol,'xyz:ABC');
+});

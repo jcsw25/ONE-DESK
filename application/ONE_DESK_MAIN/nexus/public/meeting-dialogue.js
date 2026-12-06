@@ -2,7 +2,7 @@
 (()=>{
  const by=id=>document.getElementById(id), feed=by('debateMessages');
  if(!feed)return;
- const display=n=>({Chairman:'Bobby',Dimon:'G-Dragon'})[n]||n;
+ const display=n=>({Chairman:'Bobby',Dimon:'G-Dragon',Victor:'Kyle',Eva:'Minnie'})[n]||n;
  let id=null,meeting=null,index=0,count=0,paused=false,hold=0;
  const nodes=new Map();
  function textFor(turn){

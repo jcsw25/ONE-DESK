@@ -36,3 +36,17 @@ test('server binds Jarvis to existing Genesis and localhost-only API',()=>{
  assert.match(server,/genesis:genesisV900Service/);assert.match(server,/jarvisV016\.attach/);
  assert.match(svc,/app\.use\('\/api\/jarvis',localOnly\)/);assert.doesNotMatch(svc,/placeLiveOrder|broker\.sendOrder|walletSigner|privateKey/);
 });
+test('JARVIS local provider selects only locally installed weights and includes conversation context',async()=>{
+ const adapter=require('../institution/jarvisConversationGD10');const seen=[];
+ const service=adapter.create({fetchFn:async(url,opt)=>{const b=opt.body&&JSON.parse(opt.body);seen.push([url,b]);
+  return {ok:true,json:async()=>url.endsWith('/tags')?{models:[{name:'m:local',size:123},{name:'m:cloud',size:123},{name:'remote',remote_host:'https://example.com',size:123}]}:url.endsWith('/show')?{model_info:{'general.architecture':'test'}}:{model:'m:local',done:true,done_reason:'stop',message:{content:'Evidence grounded reply'},eval_count:10}};
+ }});
+ assert.deepEqual(await service.list(),['m:local']);await assert.rejects(service.chat({model:'m:cloud'}),/Select an installed/);
+ const a=await service.chat({model:'m:local',context:{openIssues:[]},history:[{role:'OWNER',text:'first question'},{role:'JARVIS',text:'first answer'}],text:'follow-up'});assert.equal(a.model,'m:local');assert.equal(a.usage.inputTokens,null);assert.equal(a.usage.outputTokens,10);
+ assert.deepEqual(seen.at(-1)[1].messages.slice(1).map(m=>m.content),['first question','first answer','follow-up']);assert.ok(seen.every(([url])=>new URL(url).hostname==='127.0.0.1'));
+});
+test('JARVIS records an explicitly requested local turn once and restores history after restart',async()=>{
+ const e=env();try{let calls=0;const make=()=>J.create({root:e.root,genesis:e.gen,localConversation:{list:async()=>['local'],chat:async({context})=>{calls++;assert.ok(context.openIssues.length>0);return {model:'local',text:'A recorded local reply.',usage:{inputTokens:10,outputTokens:6}};}}});
+ const s=make(),req={text:'Tell me your top priority',model:'local',requestId:require('node:crypto').randomUUID()};const result=await s.localChat(req);assert.equal(result.message.actualModel,'local');assert.equal(result.status.messages.length,2);s.stop();const next=make();assert.equal((await next.localChat(req)).message.id,result.message.id);assert.equal(calls,1);await assert.rejects(next.localChat({...req,text:'changed'}),/conflict/);assert.equal(next.status().messages.length,2);next.stop();
+ }finally{e.close();}
+});

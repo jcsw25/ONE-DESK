@@ -133,7 +133,7 @@
     sendButton.disabled=!enabled;
     input.disabled=!enabled;
     stopButton.disabled=!active;
-    if(selected)input.placeholder=modelReady?'Message '+({Dimon:'G-Dragon',Chairman:'Bobby'}[selected]||selected)+'…':'Connect your local AI model to send a message';
+    if(selected)input.placeholder=modelReady?'Message '+({Dimon:'G-Dragon',Chairman:'Bobby',Victor:'Kyle',Eva:'Minnie'}[selected]||selected)+'…':'Connect your local AI model to send a message';
     else input.placeholder='Select an agent to send a message…';
   }
   async function checkModel() {

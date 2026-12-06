@@ -4,8 +4,8 @@ const intel=require('../institution/primarySourcesV54'),v51=require('../institut
 const temp=()=>fs.mkdtempSync(path.join(os.tmpdir(),'ld-v54-'));
 const wb=[{page:1,pages:1},[{indicator:{id:'FP.CPI.TOTL.ZG'},country:{id:'US'},date:'2022',value:8.0},{indicator:{id:'FP.CPI.TOTL.ZG'},country:{id:'US'},date:'2023',value:4.1},{indicator:{id:'FP.CPI.TOTL.ZG'},country:{id:'US'},date:'2024',value:2.9}]];
 function mock(body,{url,redirect=false}={}){const raw=Buffer.from(JSON.stringify(body));return async u=>({status:200,url:redirect?'https://evil.example/metadata':url||u,headers:{get:k=>k==='content-type'?'application/json':k==='content-length'?String(raw.length):null},arrayBuffer:async()=>raw});}
-test('nine allowlisted independent public sources only; WDI annual data never treated as live',async()=>{
- assert.deepEqual(Object.keys(intel.SOURCES).sort(),['sec-nvda-filings','sec-aapl-filings','sec-msft-filings','worldbank-us-inflation','worldbank-us-gdp','coinbase-btc-ticker','coinbase-eth-ticker','coinbase-sol-ticker','coinbase-doge-ticker'].sort());
+test('ten allowlisted independent public sources only; WDI annual data never treated as live',async()=>{
+ assert.deepEqual(Object.keys(intel.SOURCES).sort(),['sec-ionq-filings','sec-nvda-filings','sec-aapl-filings','sec-msft-filings','worldbank-us-inflation','worldbank-us-gdp','coinbase-btc-ticker','coinbase-eth-ticker','coinbase-sol-ticker','coinbase-doge-ticker'].sort());
  const d=await intel.retrieve('worldbank-us-inflation',{fetchFn:mock(wb)});
  assert.equal(d.result.latestAvailableYear,2024);assert.equal(d.result.observations.length,3);assert.equal(d.source.category,'macro-inflation');
  await assert.rejects(()=>intel.retrieve('http://localhost:22/private',{fetchFn:mock(wb)}),/UNKNOWN_PRIMARY_SOURCE/);
@@ -32,3 +32,4 @@ test('mission registry includes four-person World Bank macro mode without granti
  assert.deepEqual(v51.PLANS['worldbank-us-inflation'].map(p=>p.agent),['Lucas','Ethan','Victor','Rachel']);
  assert.equal(JSON.stringify(v51.PLANS).includes('Hale'),false);
 });
+

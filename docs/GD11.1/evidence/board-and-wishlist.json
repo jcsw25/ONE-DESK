@@ -1,0 +1,161 @@
+{
+  "scope": "GD11.1 real local model replies. Resumed the archived, previously blocked research record in a disposable installation. No model conversation or history is seeded into the release.",
+  "meeting": {
+    "id": "committee-1796379953008-eb544518",
+    "model": "qwen2.5:7b",
+    "seconds": 178.169,
+    "topic": "IonQ (NYSE: IONQ): what do its latest SEC filings actually establish about liquidity, operating cash use and commercial demand? Debate the evidence and the strongest counterargument.",
+    "status": "complete",
+    "decision": "SHORT",
+    "world": {
+      "id": "committee-1796379953008-eb544518",
+      "count": 10,
+      "direction": "SHORT"
+    },
+    "researchOnly": true,
+    "lastAttendance": [
+      "chairman",
+      "dimon",
+      "rachel",
+      "victor",
+      "lucas",
+      "isabel",
+      "ethan",
+      "axiom"
+    ]
+  },
+  "turnReceipts": [
+    {
+      "seat": "Chairman",
+      "phase": "independent",
+      "replyTo": null,
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "a68a03c6074066a919c3e04bfacf16a078391de3596d2b693fc19d18566c30d6",
+      "characters": 1756
+    },
+    {
+      "seat": "Isabel",
+      "phase": "independent",
+      "replyTo": "Chairman",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "d028e154c0e4b0d28c43613a53cd93813cf2cacfe00b20e6dd6277a919ae485f",
+      "characters": 2081
+    },
+    {
+      "seat": "Lucas",
+      "phase": "independent",
+      "replyTo": "Isabel",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "41e87a9f63f29e9d135d90ed20152842037620b33624ce530befeb92d3b40141",
+      "characters": 1578
+    },
+    {
+      "seat": "Ethan",
+      "phase": "independent",
+      "replyTo": "Lucas",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "1f0f497f8fddb6e27a9935ad84454a03a2b02aa5737b9c87874181ef13987409",
+      "characters": 1833
+    },
+    {
+      "seat": "Axiom",
+      "phase": "adversarial",
+      "replyTo": "Ethan",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "b6b76fbbfe21afe6ec9c6ef5ae560d22d13c6871dab950f33a07462fb9b0c61b",
+      "characters": 1958
+    },
+    {
+      "seat": "Victor",
+      "phase": "risk-challenge",
+      "replyTo": "Axiom",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "23feaacf96bc2a4597b072809956e4669cf3923b41fb15633cb135fc608e0228",
+      "characters": 1717
+    },
+    {
+      "seat": "Chairman",
+      "phase": "right-of-reply",
+      "replyTo": "Victor",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "3c2a8c3e15caf1c0755a0820f84a1b2143839eea9dc05e8d49be56702ff35d7c",
+      "characters": 415
+    },
+    {
+      "seat": "Victor",
+      "phase": "right-of-reply",
+      "replyTo": "Chairman",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "223f55b2c8d1a7cc92d6ff7e2ce1066b14f1471610b2624585bb9b58e5a6f4ef",
+      "characters": 428
+    },
+    {
+      "seat": "Rachel",
+      "phase": "cio-synthesis",
+      "replyTo": "Victor",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "d54b44ffc38c736fc8cd6436c7d6c2e793fd8c91dcf2ac22353588153ba41470",
+      "characters": 2244
+    },
+    {
+      "seat": "Dimon",
+      "phase": "ceo-review",
+      "replyTo": "Rachel",
+      "state": "complete",
+      "model": "qwen2.5:7b",
+      "provider": "Ollama on this PC",
+      "hash": "6f77dd74851370a5ee43facb69d11c6c5f9c69f2f8649431f00509aeeac5a381",
+      "characters": 2114
+    }
+  ],
+  "renderedInHeadquarters": {
+    "checks": [
+      "Town available",
+      "Character ready",
+      "Travel map for ONE DESK Headquarters",
+      "ONE DESK Headquarters located",
+      "Arrived at headquarters",
+      "Shared running committee",
+      "Board remarks on the in-world floor"
+    ],
+    "status": "running",
+    "seated": 8,
+    "remarks": 7,
+    "source": "actual on-device committee in progress"
+  },
+  "wishlist": {
+    "at": "2026-12-05T09:44:24.807Z",
+    "actor": "Rachel",
+    "model": "llama3.2:3b",
+    "state": "returned",
+    "wish": {
+      "actor": "rachel",
+      "state": "posted",
+      "title": "Smart Lighting for Enhanced Wellbeing",
+      "detail": "Implementing smart lighting systems that adjust brightness and color based on the time of day, ambient light, and occupancy can significantly improve the overall wellbeing of employees. This would involve integrating LED lighting with sensors and AI-powered algorithms to create a comfortable and healthy work environment. The system would also be designed to minimize eye strain and boost productivity.\\\\The proposed change would primarily benefit employees, particularly those with visual sensitivities or those working long hours.\\",
+      "provider": "llama3.2:3b"
+    },
+    "choice": "wish",
+    "issue": null,
+    "remaining": 0,
+    "local": true
+  }
+}

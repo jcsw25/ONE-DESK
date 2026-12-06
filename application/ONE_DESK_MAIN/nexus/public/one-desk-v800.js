@@ -4,7 +4,7 @@
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id);
- const views={command:'Command Center',research:'Research Committee',room:'Living Research Room',watchlist:'Watchlist',meeting:'Hourly Meeting Room',messenger:'JARVIS',agents:'Agent Messenger',community:'Community',trading:'Trading Desk',tool:'Specialist Tools',performance:'Performance & Intelligence',operations:'System & Operations'};
+ const views={world:'Open World',markets:"Market Intelligence",investment:"Investment Committee",quant:"Quantitative Laboratory",oversight:"Integrity & Oversight",development:"Development Center",knowledge10:"Knowledge Library",directory:"Agent Directory",models:"Model Management",command:'Command Center',research:'Research Committee',room:'Living Research Room',watchlist:'Watchlist',meeting:'Hourly Meeting Room',messenger:'JARVIS',hale:'Officer Hale',agents:'Agent Messenger',community:'Community',trading:'Trading Terminal',tool:'Specialist Tools',performance:'Performance & Learning',operations:'System Settings'};
  let state=null,inflight=false,updatedAt=0,controller=null;
  let workflowRequestId=null;
  const actionRequestIds=new Map();
@@ -24,6 +24,7 @@
   document.querySelectorAll('#primaryNav [data-view]').forEach(a=>{const active=a.dataset.view===view;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(window.matchMedia('(max-width:900px)').matches){$('primaryNav').classList.remove('mobile-expanded');$('menuToggle').setAttribute('aria-expanded','false');}
   setText('breadcrumb','ONE DESK / '+views[view].toUpperCase());setText('headerTitle',views[view]);document.title='ONE DESK · '+views[view];window.scrollTo({top:0,behavior:'instant'});
+  if(view==='world'&&!$('townFrame').hasAttribute('src'))$('townFrame').src='/open-world.html';
   if(view==='operations'&&state)renderOperations(state);
  }
  function renderCommand(s){const [a,b]=s.accounts||[];

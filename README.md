@@ -1,21 +1,11 @@
-# ONE DESK · GD06-02
+# ONE DESK · GD14 release candidate
 
-[Download the GD06-02 Windows ZIP](https://github.com/jcsw25/ONE-DESK/releases/download/GD06-02/ONE_DESK_JARVIS_GD06-02.zip) · [Changes since GD05-01D](GD06-02_RELEASE.md) · [Windows and Hermes setup](WINDOWS_USER_MANUAL.md) · [Connected research pilot](docs/GD06_OWNER_MANUAL.md)
+ONE DESK is a Windows research workspace with a walkable multiplayer town. Talk to agents in the world, gather them at research tables, follow a board debate and track eligible paper trades.
 
-Extract the ZIP into a fresh folder and run **OPEN_ONE_DESK_GD06.bat**. The release includes the connected research pilot, single-transcript Meeting Room, binding CEO research vote and updated Agent Messenger.
+**[Download GD14 for Windows](https://github.com/jcsw25/ONE-DESK/releases/download/GD14-RC/ONE_DESK_GD14_WINDOWS_RC.zip)** · [Changes since GD06-02](RELEASE_NOTES_GD14.md) · [Verification and known limits](GD14_REPORT.md)
 
-## Previous cumulative release
+1. Install Node.js 24 and Git for Windows. Extract the entire release ZIP into a fresh folder. Keep any earlier installation and its private data in its own folder.
+2. Close the previous ONE DESK server. Double-click **OPEN_ONE_DESK_GD14.bat** and keep the launcher open. Open the local address it prints.
+3. Choose **Living World**, select your character and open a colleague’s **World intelligence** panel. For model-backed conversation, connect Hermes and send a short message to verify an attributed reply.
 
-# ONE DESK · GD05-01D
-
-ONE DESK is a local Windows research workspace with an agent inbox, an investment committee, interactive market charts and fictional paper accounts.
-
-**[Download the GD05-01D Windows ZIP](https://github.com/jcsw25/ONE-DESK/releases/download/GD05-01D/ONE_DESK_JARVIS_GD05-01D.zip)** · [Windows and Hermes manual](WINDOWS_USER_MANUAL.md) · [Update notes and test results](GD05_RELEASE.md)
-
-1. Install Node.js 24 with npm. Extract the entire Windows ZIP to a new folder.
-2. Double-click **OPEN_ONE_DESK_GD05.bat** at the top of that folder. Keep the console open.
-3. Open **http://127.0.0.1:3020/one-desk.html**. Open **Agent Messenger → Bandit Bubu** to try local chat. For research-agent replies, follow **Connect Hermes** in the manual.
-
-GD05-01D adds live board debates with readable speech bubbles and two rights of reply. GD05-01C fixed the Meeting Room evidence lookup for exchange tickers and company names, including the distinction between common stock and warrants. Community and Messenger now show one guide each. Bobby and G-Dragon share the head of the board table. [Read the update notes and verification results](GD05_RELEASE.md).
-
-The Windows ZIP includes the locked application dependencies. GitHub’s automatically generated source archives require a dependency install on first launch. [Browse the release and its assets](https://github.com/jcsw25/ONE-DESK/releases/tag/GD05-01D).
+[GD14 trial walkthrough](START_HERE_GD14.md) · [Windows and Hermes guide](WINDOWS_USER_MANUAL.md) · [Invite a friend](START_HERE_GD13_1.md) · [Previous public release](https://github.com/jcsw25/ONE-DESK/releases/tag/GD06-02)

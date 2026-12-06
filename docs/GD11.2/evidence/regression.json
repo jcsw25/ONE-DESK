@@ -1,0 +1,38 @@
+{
+  "suite": {
+    "tests": 1237,
+    "pass": 1232,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0
+  },
+  "baseline": {
+    "tests": 1229,
+    "pass": 1224,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 1
+  },
+  "sameFailingEntries": [
+    "tests/liveDesktopReadiness.test.js",
+    "tests/researchHandoffsViewer.v14.test.js",
+    "tests/step5ServerPatch.v14.test.js",
+    "tests/step6bInstaller.v14.test.js"
+  ],
+  "focused": [
+    "GD112 seats are actual walkable chair coordinates and the unseated gallery is excluded",
+    "GD112 autonomy selects a partner from real work, observes for free and joins the same conversation",
+    "GD112 shared market context, participants, task, deadline, referral, memory and idempotency",
+    "GD112 reports approach once, queue in private, DND, snooze across restart and defer until next visit",
+    "GD112 privacy, reserved roles, limited capacity, governance and costs",
+    "GD112 the independent Officer can inspect only a granted case and revocation takes immediate effect",
+    "GD112 chart and specialists read the same observed close, timestamp and volume",
+    "GD112 native board handoff has no execution authority and duplicates reuse one meeting"
+  ],
+  "skipped": "Linux-only constrained container check",
+  "durationMs": 166320.7317,
+  "node": "v24.14.1",
+  "platform": "Windows",
+  "browser": "Microsoft Edge"
+}

@@ -5,8 +5,8 @@ const {present}=require('../public/meeting-spotlight-v017.js');
 const shell=read('one-desk.html'),nav=shell.match(/<nav id="primaryNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 
 test('separate main nav entries preserve Jarvis and original agent messaging',()=>{
- assert.ok(nav);assert.equal((nav.match(/<a /g)||[]).length,8);
- for(const [route,label] of [['watchlist','Watchlist'],['agents','Agent Messenger'],['messenger','JARVIS'],['meeting','Hourly Meeting Room']]){
+ assert.ok(nav);assert.equal((nav.match(/<a /g)||[]).length,21);
+ for(const [route,label] of [['watchlist','Watchlist'],['agents','Agent Messenger'],['messenger','JARVIS'],['hale','Hale'],['meeting','Hourly Meeting Room']]){
   assert.match(nav,new RegExp(`href="#${route}" data-view="${route}"`));assert.match(nav,new RegExp(label));
  }
  assert.match(shell,/id="view-agents"/);assert.match(shell,/id="view-messenger"/);
@@ -25,7 +25,7 @@ test('existing boardroom layout and animations are preserved; optional overlays 
  for(const text of ['hourly-meetings-v59.css','investment-committee-v60.css','investment-committee-v60.js'])assert.ok(room.includes(text));
  assert.match(room,/meeting-spotlight-v017\.js/);assert.match(room,/meeting-spotlight-v017\.css/);
  assert.match(js,/od:committee-v60-observed/);
- assert.match(js,/paintStatus\(\);paintStages\(\);paintAgenda\(\);paintDecision\(\);paintLiveTranscript\(\);paintTranscript\(\);paintHistory\(\);/);
+ assert.match(js,/paintStatus\(\);paintStages\(\);paintAgenda\(\);paintDecision\(\);paintLiveTranscript\(\);paintHistory\(\);/);
  assert.match(read('investment-committee-v60.css'),/hc-breathe/);
  assert.match(read('meeting-spotlight-v017.css'),/prefers-reduced-motion/);
  const overlay=read('meeting-spotlight-v017.js');

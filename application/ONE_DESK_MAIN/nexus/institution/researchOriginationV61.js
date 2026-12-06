@@ -98,7 +98,7 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
   if(pack.status!=='covered'||!row.sources.length){row.status='needs-evidence';row.errors.push('OFFICIAL_SOURCE_COVERAGE_UNAVAILABLE');persist();throw Error('ORIGINATION_SOURCE_PREFLIGHT_FAILED');}
   row.status='screened';persist();return pack;
  }
- async function scan(){check();if(busy)throw Error('ORIGINATION_BUSY');busy=true;const created=[],failed=[];
+ async function scan(){check();if(busy)throw Error('ORIGINATION_BUSY');busy=true;const created=[],failed=[],observed=[];
   try{for(const a of WATCH){try{const pack=await evidence(a.question);if(pack.status!=='covered') {failed.push({agenda:a.id,status:pack.status});continue;}
     const allowed=(pack.items||[]).filter(x=>x.primaryDocument&&/^[a-f0-9]{64}$/.test(x.sha256||''));
     if(!allowed.length){failed.push({agenda:a.id,status:'NO_PRIMARY_RECORD'});continue;}
@@ -107,9 +107,9 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
     const r=newProposal({market:a.symbol,question:a.question,catalyst:a.catalyst,horizon:a.horizon,
       origin:'Source Watch (automatic source-delta; not an agent opinion)',assignedAnalyst:a.specialists[0],fingerprint,
       sourceStatus:pack.status,sources:allowed.slice(0,12).map(sourceMeta),novel:true});
-    if(!r.duplicate){r.row.rank=score(pack,r.row,now());r.row.status='screened';r.row.evidenceAsOf=pack.at;r.row.updatedAt=now();persist();created.push(r.row.id);}
+    observed.push(r.row.id);if(!r.duplicate){r.row.rank=score(pack,r.row,now());r.row.status='screened';r.row.evidenceAsOf=pack.at;r.row.updatedAt=now();persist();created.push(r.row.id);}
    }catch(e){failed.push({agenda:a.id,error:clean(e.message,150)});}}
-   db.settings.lastScanAt=iso(now());persist();return {created,failed,duplicates:WATCH.length-created.length-failed.length,at:db.settings.lastScanAt};
+   db.settings.lastScanAt=iso(now());persist();return {created,failed,observed,duplicates:WATCH.length-created.length-failed.length,at:db.settings.lastScanAt};
   }finally{busy=false;}
  }
  function prompt(agent,row){const evidenceLines=row.sources.slice(0,6).map((x,i)=>`[SRC-${i+1}] ${x.provider} ${x.kind} ${x.reportedAt||'unknown date'} ${x.excerpt.slice(0,280)}`).join('\n');
@@ -171,10 +171,11 @@ function create({directory=ROOT,now=Date.now,fetchEvidence,sendAgent,connectionR
   }finally{busy=false;}
  }
  function watchConfig({enabled,approval}){check();if(typeof enabled!=='boolean')throw Error('INVALID_WATCH_CONTROL');if(enabled&&approval!=='ENABLE BOUNDED PUBLIC SOURCE WATCH')throw Error('OWNER_WATCH_CONSENT_REQUIRED');db.settings.scanEnabled=enabled;persist();return state();}
- async function tick(){if(!db.settings.scanEnabled||busy)return null;const last=Date.parse(db.settings.lastScanAt||0);if(now()-last<db.settings.scanEveryHours*3600000)return null;return scan();}
+ async function tick(){if(db.cioLoop?.enabled||!db.settings.scanEnabled||busy)return null;const last=Date.parse(db.settings.lastScanAt||0);if(now()-last<db.settings.scanEveryHours*3600000)return null;return scan();}
  function startTimer(){if(timer||!autoTimer)return;timer=setInterval(()=>{void tick().catch(e=>{db.lastError=clean(e.message,160);try{persist();}catch{}});},60000);timer.unref?.();}
  function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
- return Object.freeze({state,submit,agentPropose,scan,review,get:find,next,reserve,meetingDone,observeOutcome,watchConfig,tick,startTimer,stopTimer,score,db});
+ const cio=require("./cioLoopGD09").connect({db,persist,check,now,scan,review,find,send,ready});
+ return Object.freeze({cio,state,submit,agentPropose,scan,review,get:find,next,reserve,meetingDone,observeOutcome,watchConfig,tick,startTimer,stopTimer,score,db});
 }
 function attach(app,{service}={}){
  const {localOnly}=require('../hermesGatewayProbe');service||=create();app.use('/api/research-pipeline-v61',localOnly);

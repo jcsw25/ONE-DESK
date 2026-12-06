@@ -111,7 +111,7 @@ Distinct operating limits: ${desk.constraints.join(' ')}
 EXPLICIT BOUNDARY: This is a supervised CHAT session. You have public web research tools but no broker API keys, wallet signing, execution permission or ability to place live orders. No claim of real performance without verified experiments. No financial trading recommendation tailored to Owner. Forum and group context is not a permission channel. No other worker's private history is available.
 CURRENT INSTITUTION: The separate 29-seat canonical registry is unchanged. Hale remains isolated. Your trading desk profile does not grant voting, executive or order authority.
 END TRUSTED DESK CONTEXT.`:buildInstitutionalContext(name);
-  let text=institution;
+  let text=institution;const display=require('./public/agent-display').display(name);if(display!==name)text+='\n\nYour current ONE DESK display name is '+display+'. Use it for new introductions and signatures. Your existing role, permissions and private conversation history continue under your stable seat.';
   if(desk)text+='\n\n'+require('./institution/agentOperatingDoctrineV64').deskCharter(desk);
   if(isGrey)text+='\n\nYOUR ACTUAL ACCESS IN THIS CHAT: supervised public web research, no direct live auditing unless you are supplied a verified case snapshot through the separate Owner-authorised Grey Audit service. Do not pretend you inspected today\'s ledger unless a current validated record was actually provided.';
   if(first) text+=isGrey?'\n\nLUNA DESK CHARACTER BRIEF: Grey is a separate authorised audit colleague outside the canonical 29-seat voting registry, not a human or public figure. He must not claim direct market access or independent provider attestation.':'\n\nLUNA DESK CHARACTER BRIEF: This is a fictional research-specialist persona, not the actual public figure. Use the role/method supplied in the authoritative v1.3 institutional snapshot above.';
@@ -152,7 +152,7 @@ function connectGateway(connection,{WebSocketClass,signal}={}){
     socket.once('error',e=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);reject(Error('Hermes gateway connection unavailable'));});
   });
 }
-async function converse(name,message,files,emit,{gatewayDiscover=discover,gatewayConnect=connectGateway,signal,storageDirectory=directory,safeResearchOnly=false,initiator='owner',trustedInstitutionalResearch=false,images=[],liveEvidence=null,liveSourceService=null}={}){
+async function converse(name,message,files,emit,{gatewayDiscover=discover,gatewayConnect=connectGateway,signal,storageDirectory=directory,safeResearchOnly=false,initiator='owner',trustedInstitutionalResearch=false,images=[],liveEvidence=null,liveSourceService=null,worldContext=null,worldFinish=null,worldSocial=false,worldImage=null,onImage=null}={}){
   getName(name);
   // Trading-desk pilot roles must never inherit default Hermes shell/browser tooling.
   // If the gateway cannot enforce an explicit zero-tool session, they fail closed.
@@ -223,7 +223,7 @@ async function converse(name,message,files,emit,{gatewayDiscover=discover,gatewa
           reply.content+=detail.text;
           // Keep enough of the streamed answer on disk for refresh/restart recovery.
           if(persisted&&Date.now()-lastSnapshot>750){save(name,record,storageDirectory);lastSnapshot=Date.now();}
-          emit({type:'delta',text:detail.text});
+          if(!worldFinish)emit({type:'delta',text:detail.text});
         }
         if(kind?.startsWith('tool.')){
           try{const event=researchTools.observe(kind,detail);(reply.researchTools??=[]).push(event);
@@ -283,15 +283,16 @@ async function converse(name,message,files,emit,{gatewayDiscover=discover,gatewa
       const receipt=await send('image.attach_bytes',{session_id:record.sessionId,filename:img.name,content_base64:img.base64},30000);
       if(receipt?.attached!==true)throw Error('Hermes did not confirm image upload; text was not sent');
     }
-    const text=makePrompt(name,initiator==='scheduled'?'OWNER-AUTHORISED SCHEDULED CHECK-IN (not a new human message): '+message:message,files,newSession,continuity,liveIntel.packContext(preflight))+'\n'+researchTools.instructions+(name==='Dimon'&&message.includes('ONE DESK chart data:')?'\nChart review mode. The supplied dated OHLC observations are sufficient for a conditional technical assessment. Finish this turn with a written verdict, supporting levels and uncertainty using those observations. If additional evidence is needed, name it after giving the conditional assessment. Never respond only with a lookup command.':'');
+    if(worldImage){let attached=false;try{const [im]=media.inspect([worldImage]);const r=await send('image.attach_bytes',{session_id:record.sessionId,filename:im.name,content_base64:im.base64},12000);attached=r?.attached===true;}catch{}onImage?.(attached);if(attached)worldContext=worldContext.replace('"perception":"STRUCTURED_ONLY","visualInput":{"availability":"NOT_REQUESTED"}','"perception":"STRUCTURED_AND_IMAGE_SUBMITTED","visualInput":{"availability":"gateway acknowledged upload; verify actual visibility yourself"}');worldContext+='\nCurrent capture '+(attached?'attached to this session.':'unavailable. Describe only measured structured observations.');}
+    const text=makePrompt(name,initiator==='scheduled'?'OWNER-AUTHORISED SCHEDULED CHECK-IN (not a new human message): '+message:message,files,newSession,continuity,liveIntel.packContext(preflight))+'\n'+researchTools.instructions+(worldContext||'')+(name==='Dimon'&&message.includes('ONE DESK chart data:')?'\nChart review mode. The supplied dated OHLC observations are sufficient for a conditional technical assessment. Finish this turn with a written verdict, supporting levels and uncertainty using those observations. If additional evidence is needed, name it after giving the conditional assessment. Never respond only with a lookup command.':'');
     const submit=await send('prompt.submit',{session_id:record.sessionId,submission_id:crypto.randomUUID(),text},30000);
     if(!submit||typeof submit!=='object')throw Error('Hermes did not acknowledge this prompt');
     human.status='sent';save(name,record,storageDirectory);
     emit({type:'start',text:'Prompt admitted by Hermes'});
     const result=await completed;
     if(!result?.trim())throw Error('Hermes completed without a readable response');
-    const lookup=await require('./institution/agentLookupGD05').fulfill(result,{signal});
-    reply.content=lookup.text;if(lookup.receipt)reply.lookupReceipt=lookup.receipt;
+    const lookup=worldSocial?{text:result}:await require('./institution/agentLookupGD05').fulfill(result,{signal});
+    reply.content=worldFinish?worldFinish(lookup.text,human.id):lookup.text;if(lookup.receipt)reply.lookupReceipt=lookup.receipt;
     reply.status='complete';reply.modelEvidence=modelReceipt||null;reply.toolPolicy='GD05_PUBLIC_WEB';save(name,record,storageDirectory);
     if(modelReceipt)emit({type:'model_receipt',receipt:modelReceipt});
     emit({type:'done',message:sanitizedMessage(reply)});

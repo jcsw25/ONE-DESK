@@ -19,7 +19,7 @@ app.use('/api/quant-v4',express.json({limit:'2mb'}));
 // Photo uploads are validated separately: only Messenger accepts larger JSON payloads.
 app.use('/api/luna-messenger',express.json({limit:'9mb'}));
 app.use(express.json());
-require('./governanceRuntime').attach(app);
+const ownerGovernance=require('./governanceRuntime').attach(app);
 app.get('/', (_request, response) => response.redirect(302, '/one-desk.html'));
 app.get('/one-desk', (_request, response) => response.redirect(302, '/one-desk.html'));
 // Old forum bookmarks enter the new institution-wide Community, not the 14-seat legacy UI.
@@ -28,6 +28,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 require('./institution/marketSeriesGD05').attach(app);
 require('./institution/globalHistoryGD05').attach(app);
 require('./runtimeReadiness').attach(app);
+require('./officerStationGD10').attach(app);
 // Read-only Hermes gateway discovery (disabled by default; no agent execution).
 require('./hermesGatewayProbe').attach(app);
 // v2.3 read-only integration acceptance center: authentic gateway probe; no prompts/orders.
@@ -52,10 +53,47 @@ v59LegacyCommittee.attach(app,{service:v59LegacyCommittee.create({autoTimer:fals
 // v6.1: durable source-discovered and Owner-proposed research candidates, true Sophia/Rachel/Alex review.
 const originationV61=require('./institution/researchOriginationV61').attach(app);
 // v6.4 Owner-opt-in proactive, source-backed specialist jobs. No paid work automatically resumes after restart.
-require('./institution/proactiveAgentsV64').attach(app,{originationService:originationV61});
+const proactiveGD10=require('./institution/proactiveAgentsV64').attach(app,{originationService:originationV61});
 // v6.2: only verified CEO final decisions can become prospective fictional paper candidates.
 const paperDeskV62=require('./institution/prospectivePaperDeskV62').attach(app);
-const committeeV60=require('./institution/investmentCommitteeV60').attach(app,{opportunityService:originationV61,paperDeskService:paperDeskV62});
+const committeeV60=require('./institution/investmentCommitteeV60').attach(app,{opportunityService:originationV61,paperDeskService:paperDeskV62,onCoverageGap:issue=>jarvisV016Service.addIssue(issue)});
+app.get('/api/gd09/cio',require('./hermesGatewayProbe').localOnly,(req,res)=>{try{const s=originationV61.cio.view();res.set('Cache-Control','no-store').json({...s,runs:s.runs.slice(-12).reverse().map(r=>({...r,trade:r.meetingId?paperDeskV62.meetingPosition(r.meetingId).trade:null}))});}catch(e){res.status(503).json({error:e.message});}});
+app.post('/api/governance/gd09/cio',(req,res)=>{try{if(!ownerGovernance.verify()?.healthy)throw Error('Governance unavailable');originationV61.cio.configure(req.body||{});res.json({enabled:originationV61.cio.enabled()});}catch(e){res.status(409).json({error:e.message});}});
+app.post('/api/governance/gd11-local-board/models',async(_req,res)=>{try{res.json({models:await require('./institution/world/local-board').models()});}catch{res.status(503).json({error:'Start Ollama and install an on-device chat model.'});}});
+app.post('/api/governance/gd11-local-board/close',async(req,res)=>{
+ try{if(!ownerGovernance.verify()?.healthy||req.body?.approval!=='ONE LOCAL CEO REVISION')return res.sendStatus(403);res.json(await committeeV60.reviseClosing(req.body.id));}
+ catch(e){res.status(409).json({error:e.message});}
+});
+app.post('/api/governance/gd11-local-board/resume',async(req,res)=>{
+ try{
+  if(!ownerGovernance.verify()?.healthy||req.body?.approval!=='CONTINUE RESEARCH ON THIS PC')return res.sendStatus(403);
+  res.json(await committeeV60.run({manual:true,debate:true,resumeLocal:{id:req.body.id,model:req.body.model}}));
+ }catch(e){res.status(409).json({error:e.message});}
+});
+app.post('/api/governance/gd71/meeting-ticket',async(req,res)=>{
+ try{
+  if(!ownerGovernance.verify()?.healthy)throw Error('Governance ledger unavailable');
+  const meeting=committeeV60.get(req.body?.meetingId);
+  if(!meeting)return res.status(404).json({error:'Meeting unavailable'});
+  res.json(await paperDeskV62.placeOwnerTicket(meeting,req.body));
+ }catch(e){res.status(409).json({error:e.message});}
+});
+app.post('/api/governance/gd07/board-paper',async(req,res)=>{
+ try {
+  if(!ownerGovernance.verify()?.healthy)throw Error('Governance ledger unavailable');
+  const {question,approval}=req.body||{};
+  if(typeof question!=='string'||question.trim().length<3)throw Error('Enter a research question');
+  if(approval==='ONE BOARD DEBATE AND ONE OWNER BRACKET'){
+   const {notionalUsd,stopPct,targetPct,holdHours}=req.body;
+   const problems=require('./public/paper-bracket-gd8').issues(req.body,paperDeskV62.overview().metrics.equity);
+   if(problems.length)return res.status(422).json({error:problems.map(x=>x.text).join(' '),fields:problems});
+   return res.json(await committeeV60.run({manual:true,debate:true,researchBrief:question,oneTimeOwner:true,requestedPaperMode:'ticket',ownerBracket:{notionalUsd,stopPct,targetPct,holdHours}}));
+  }
+  if(approval!=='ONE BOARD DEBATE PLUS THREE PAPER REVIEWS')return res.sendStatus(403);
+
+  res.json(await committeeV60.run({manual:true,debate:true,researchBrief:question,oneTimeOwner:true,requestedPaperMode:'ceo'}));
+ } catch(e){res.status(409).json({error:e.message});}
+});
 // v6.5: one cross-application case timeline, with explicit missing-link and provenance labels.
 require('./institution/decisionAuditV65').attach(app,{opportunityService:originationV61,committeeService:committeeV60,paperDeskService:paperDeskV62});
 // v6.6: independently recompute fictional paper-trade ledger arithmetic (read only).
@@ -76,6 +114,8 @@ const terminalV691Service=require('./terminalRoutesV691').attach(app);
 const legacyTradeBridgeV703=require('./institution/tradingIntegrityV703').attach(app,{committee:committeeV70Service,terminal:terminalV691Service});
 // v7.0.4: separate public-perpetual reference and paper account. Existing v703 ledger is never touched.
 const perpV704Service=require('./derivativesRoutesV704').attach(app);
+const townGallery=require('./institution/world/gallery').createGallery(paperDeskV62,[['Mode A spot',terminalV691Service.paper],['Mode B derivatives',perpV704Service.paper]]);
+const livingTown=require('./institution/world/routes').attach(app,{committee:committeeV60,paper:paperDeskV62,books:townGallery,jarvisChat:(body,observation)=>jarvisV016Service.localChat(body,observation),officerEvents:()=>haleV022Service.referralIds(),institution:app.locals.institutionGD10,healthy:()=>ownerGovernance.verify()?.healthy});
 // v7.0.5: explicit two-account institutional paper execution; 100% local, no exchange orders.
 const derivativesExecV705=require('./institution/derivativesExecutionV705').create({committee:committeeV70Service,
  perpMarket:perpV704Service.market,perpPaper:perpV704Service.paper,spotPaper:terminalV691Service.paper,legacyBridge:legacyTradeBridgeV703});
@@ -121,6 +161,9 @@ const autonomyV830Service=autonomyV830.create({directory:autonomyDirectory,
  market:perpV704Service.market,alpha:alphaV708Service,
  connect:institutionalConnectV820,workflow:institutionalWorkflowV810});
 autonomyV830.attach(app,{service:autonomyV830Service});
+app.locals.pauseResearchGD10=()=>Object.entries({Rachel:originationV61.cio,committee:committeeV60,proactive:proactiveGD10,autonomy:autonomyV830Service}).map(([worker,service])=>{
+ try{service.configure({enabled:false});return {worker,paused:true};}catch(error){return {worker,paused:false,error:error.message};}
+});
 // OD-EVOLUTION-014 — genuine isolated development worktrees, real test discovery,
 // evidence-linked experience registry. No production auto-edit, broker calls or
 // startup-paid model requests. Never resurrect a paid mandate on restart.

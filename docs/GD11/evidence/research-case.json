@@ -1,0 +1,76 @@
+{
+  "elapsedSeconds": 35.044,
+  "initiative": {
+    "id": "8587cd77-7aef-43de-bac5-77c809035740",
+    "actor": "rachel",
+    "mandate": "27c721e0-f6d6-4aee-a672-68822abb0bcb",
+    "at": 1796379133260,
+    "model": "qwen2.5:7b",
+    "choice": {
+      "action": "research",
+      "reason": "Given the specific scope of analyzing the filing timeline of publicly traded quantum computing company IonQ, a focused study could provide valuable insights into the company's operational efficiency and regulatory compliance. This information can be crucial for portfolio strategy decisions, especially in the volatile and rapidly evolving field of quantum computing. The SEC submissions index is a reliable source, and by formulating a specific evidence-testable question, we can ensure that the research is both actionable and relevant.",
+      "question": "How has the filing timeline of IonQ's quarterly reports and other significant SEC filings changed over the past three years, and what does this trend indicate about the company's internal processes and regulatory compliance?",
+      "reviewer": "ethan",
+      "kind": "research"
+    },
+    "tokens": 473,
+    "case": "world-8587cd77-7aef-43de-bac5-77c809035740",
+    "group": [
+      "sophia",
+      "ethan"
+    ],
+    "researchRun": "a9d1d1b6-78aa-4800-9e76-eb33e3d5349c",
+    "runState": "review",
+    "ended": 1796379165724,
+    "state": "returned"
+  },
+  "research": {
+    "id": "a9d1d1b6-78aa-4800-9e76-eb33e3d5349c",
+    "case": "world-8587cd77-7aef-43de-bac5-77c809035740",
+    "question": "How has the filing timeline of IonQ's quarterly reports and other significant SEC filings changed over the past three years, and what does this trend indicate about the company's internal processes and regulatory compliance?",
+    "state": "review",
+    "sources": [
+      {
+        "kind": "primary observation",
+        "url": "https://data.sec.gov/submissions/CIK0001824920.json"
+      }
+    ],
+    "reports": [
+      {
+        "stage": "independent",
+        "seat": "sophia",
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "tokens": 1534
+      },
+      {
+        "stage": "independent challenge",
+        "seat": "ethan",
+        "model": "llama3.2:3b",
+        "status": "returned",
+        "tokens": 1204
+      },
+      {
+        "stage": "rebuttal",
+        "seat": "ethan",
+        "model": "llama3.2:3b",
+        "status": "returned",
+        "tokens": 1423
+      },
+      {
+        "stage": "revision",
+        "seat": "sophia",
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "tokens": 1809
+      },
+      {
+        "stage": "leadership synthesis",
+        "seat": "dimon",
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "tokens": 2095
+      }
+    ]
+  }
+}

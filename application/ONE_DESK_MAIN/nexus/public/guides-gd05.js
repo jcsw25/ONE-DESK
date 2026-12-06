@@ -1,6 +1,9 @@
 'use strict';
 (() => {
+ // Both world clients provide their own controls and display verbatim player and agent speech.
+ if(document.body.matches('.guest-page')||document.getElementById('cast-rail'))return;
  const guides=[
+ ['view-world','Open Research activity and enable agent-led research so Rachel can choose a topic and a colleague.|Right-click a character or open ⋯ beside their name to start a table or join an active conversation.|When a colleague approaches, choose Review findings. You can also find the report under Agent notifications.'],
  ['command|mission-control','Read Requires your attention or the priority inbox for outstanding work.|Open an assignment to see its evidence and current stage.|Use the workspace links to continue the assignment.'],
  ['view-research','For a new question, open the Meeting Room. Enter a company, market or industry and the decision you want the board to consider.|For an ongoing case, open the Living Research Room to inspect the evidence and assigned desks.|For a preset agenda or a paper proposal, expand the form below. The meeting journal and audit details show what actually ran.'],
  ['watchlist','Start with the opportunity queue and select a lead.|Read Rachel’s and the CEO’s assessments, scores and evidence.|Check whether both approved it and whether one of the three active research places is available.'],
@@ -41,7 +44,7 @@
  if(views.length){for(const v of views){
   if(v.id==='view-tool')continue;
   const c=v.querySelector('#researchMain')||v,head=c.querySelector(':scope > .pagehead,:scope > .hero');
-  insert(c,v.id,head?.querySelector('h1')?.textContent||v.querySelector('h1')?.textContent||'this workspace',head);
+  insert(c,v.id,head?.querySelector('h1')?.textContent||v.querySelector('h1')?.textContent||v.getAttribute('aria-label')||'this workspace',head);
  }}else if(!hasShellGuide&&!document.querySelector('[data-page-guide],#vOrbit,meta[http-equiv="refresh" i]')){
   const main=document.querySelector('main,[role="main"]')||document.body;
   insert(main,location.pathname,document.querySelector('h1')?.textContent.trim()||document.title||'this page');

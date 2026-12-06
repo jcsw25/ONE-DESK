@@ -1,0 +1,410 @@
+{
+  "edition": "GD13 corrected Windows trial",
+  "localDate": "2026-12-06",
+  "timeZone": "Australia/Sydney",
+  "regression": {
+    "tests": 1273,
+    "pass": 1272,
+    "fail": 0,
+    "skipped": 1,
+    "cancelled": 0,
+    "skippedCheck": "Optional constrained Linux container boundary; Windows host"
+  },
+  "research": {
+    "case": "field-f07ae9d8-596e-4c5f-8539-5d308e852517",
+    "question": "How do quarterly and annual filing dates and types affect Apple's stock price volatility?",
+    "source": {
+      "source": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "observed": "2026-12-05T15:27:08.120Z",
+      "turn": "4bb5bd6d-3599-46d3-b23e-b4bfae3fcbec"
+    },
+    "people": [
+      "rachel",
+      "isabel"
+    ],
+    "used": 8,
+    "joined": true,
+    "messages": [
+      {
+        "author": "rachel",
+        "kind": "consultation",
+        "receipt": "d5203857-a020-4267-b797-270ad637fbad"
+      },
+      {
+        "author": "isabel",
+        "kind": "consultation",
+        "receipt": "6a803db8-f1ec-43c3-9b3d-e6cb51c9c4c7"
+      },
+      {
+        "author": "isabel",
+        "kind": "assignment",
+        "receipt": "action-2c17cccce25dbd8e26e075d6b"
+      },
+      {
+        "author": "rachel",
+        "kind": "independent findings",
+        "receipt": "b30788ed-55de-4814-9d2e-985ac892b43d"
+      },
+      {
+        "author": "isabel",
+        "kind": "independent findings",
+        "receipt": "adfda63d-78c1-47c8-bb2c-38515766ff19"
+      },
+      {
+        "author": "isabel",
+        "kind": "cross-examination",
+        "receipt": "f8eac3f0-5cc8-4a2b-a323-c834cc0aceaa"
+      },
+      {
+        "author": "rachel",
+        "kind": "reply and revision",
+        "receipt": "d449ffb2-3132-4bf6-9aa7-e9246ca5b1ce"
+      },
+      {
+        "author": "rachel",
+        "kind": "consolidated findings",
+        "receipt": "614c903d-4410-41d6-8079-d46ca8926995"
+      }
+    ],
+    "reports": [
+      {
+        "seat": "rachel",
+        "receipt": "b30788ed-55de-4814-9d2e-985ac892b43d"
+      },
+      {
+        "seat": "isabel",
+        "receipt": "adfda63d-78c1-47c8-bb2c-38515766ff19"
+      },
+      {
+        "seat": "isabel",
+        "receipt": "f8eac3f0-5cc8-4a2b-a323-c834cc0aceaa"
+      },
+      {
+        "seat": "rachel",
+        "receipt": "d449ffb2-3132-4bf6-9aa7-e9246ca5b1ce"
+      },
+      {
+        "seat": "rachel",
+        "receipt": "614c903d-4410-41d6-8079-d46ca8926995"
+      }
+    ],
+    "table": "research",
+    "notices": [
+      {
+        "id": "n-087a48aa4394324f81110f",
+        "type": "report",
+        "seat": "rachel"
+      }
+    ],
+    "checks": [
+      "Fresh browser: Research activity and unlock opened from the visible mast.",
+      "Arriving researcher offered a real report in the town; Review opened its case."
+    ]
+  },
+  "board": {
+    "meeting": "committee-1796484910313-dd052bca",
+    "result": "SHORT RESEARCH",
+    "turns": [
+      {
+        "actor": "Chairman",
+        "receipt": "local-0a6e9b10-2216-4256-8d36-8833813db7bd",
+        "hash": "1539729aa3f8c66ea07e6271240496f059832d4fa647d92b782ab42d1221a5a8",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Isabel",
+        "receipt": "local-6e307bd1-9844-4e86-a984-90aa6defc431",
+        "hash": "f7f86a0a953d6afb94ab3b87200a6fd84bba8fde5918a3c7586a7b2fbcd4d0b2",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Lucas",
+        "receipt": "local-d2cd7eb3-bf38-4e5c-979b-d570e96b2a7c",
+        "hash": "6c11cd183a9c2ddcd5977c03e7d8821a3c27e6be562976da1549029a122e6036",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Ethan",
+        "receipt": "local-88e9aa14-226e-487f-bfc0-8a8785312aef",
+        "hash": "28085f4da65984a1df541b103890a2e685d9e2afc2485132bac29f4d0e256fd4",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Axiom",
+        "receipt": "local-549995fd-0dcb-4901-b893-c57f0596957f",
+        "hash": "a3835f4dae0acf04483a8f0b1a2b70d5f48ea4abcf35d228eae33f16adfbe226",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Victor",
+        "receipt": "local-9cd640a1-f515-41ec-840c-44a3a4e5d1a3",
+        "hash": "d99e9ff6c48affa8fe832954d40a3027dcab973495be3ecba6487381d0b262fa",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Rachel",
+        "receipt": "local-346f6136-21a1-477b-87b4-2ede59314ab8",
+        "hash": "e173962553bac929b7f408a24eb3cdaf1dbfa864adc12127f42669e47e75b7a1",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Dimon",
+        "receipt": "local-fee07b01-62d7-4346-977c-84468a164db9",
+        "hash": "074481b06da708f29d1085b430855dd163dfa83310682bff1f24be0c9950b7d3",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Chairman",
+        "receipt": "local-32eb4b69-4931-4f0c-84f7-402ac55e4896",
+        "hash": "b0e7481147993a1df323401d10f8e61451c0ecc77617305c615c2cd265cb9f8f",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      },
+      {
+        "actor": "Victor",
+        "receipt": "local-ef5c7d31-2d1b-4f45-b051-40b423ee37ed",
+        "hash": "d74c09033485a610652e0e38fb5c1aadca07d59151c90d8680732acadb67a462",
+        "provider": "Ollama on this PC",
+        "model": "qwen2.5:7b"
+      }
+    ],
+    "maxConfirmedSeated": 8,
+    "matchingVisibleBubbles": [
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 1,
+        "running": true,
+        "direction": null,
+        "actor": "chairman",
+        "receipt": "local-0a6e9b10-2216-4256-8d36-8833813db7bd",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 2,
+        "running": true,
+        "direction": null,
+        "actor": "isabel",
+        "receipt": "local-6e307bd1-9844-4e86-a984-90aa6defc431",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 3,
+        "running": true,
+        "direction": null,
+        "actor": "lucas",
+        "receipt": "local-d2cd7eb3-bf38-4e5c-979b-d570e96b2a7c",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 4,
+        "running": true,
+        "direction": null,
+        "actor": "ethan",
+        "receipt": "local-88e9aa14-226e-487f-bfc0-8a8785312aef",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 5,
+        "running": true,
+        "direction": null,
+        "actor": "axiom",
+        "receipt": "local-549995fd-0dcb-4901-b893-c57f0596957f",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 6,
+        "running": true,
+        "direction": null,
+        "actor": "victor",
+        "receipt": "local-9cd640a1-f515-41ec-840c-44a3a4e5d1a3",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 7,
+        "running": true,
+        "direction": null,
+        "actor": "chairman",
+        "receipt": "local-32eb4b69-4931-4f0c-84f7-402ac55e4896",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 8,
+        "running": true,
+        "direction": null,
+        "actor": "victor",
+        "receipt": "local-ef5c7d31-2d1b-4f45-b051-40b423ee37ed",
+        "match": true
+      },
+      {
+        "id": "committee-1796484910313-dd052bca",
+        "count": 9,
+        "running": true,
+        "direction": null,
+        "actor": "rachel",
+        "receipt": "local-346f6136-21a1-477b-87b4-2ede59314ab8",
+        "match": true
+      }
+    ],
+    "geometry": {
+      "stage": {
+        "x": 1071.046875,
+        "y": 118,
+        "w": 418.9375,
+        "h": 401.5,
+        "right": 1489.984375,
+        "bottom": 519.5
+      },
+      "brief": {
+        "x": 247.390625,
+        "y": 124.9713363647461,
+        "w": 322.265625,
+        "h": 401.4999694824219,
+        "right": 569.65625,
+        "bottom": 526.471305847168
+      },
+      "transcript": {
+        "x": 578.65625,
+        "y": 124.9713363647461,
+        "w": 483.390625,
+        "h": 401.4999694824219,
+        "right": 1062.046875,
+        "bottom": 526.471305847168
+      },
+      "execution": {
+        "x": 1071.046875,
+        "y": 535.4713134765625,
+        "w": 418.9375,
+        "h": 401.5,
+        "right": 1489.984375,
+        "bottom": 936.9713134765625
+      }
+    },
+    "afterReload": [
+      "The completed meeting reopens from HQ after a browser reload."
+    ],
+    "executionPanel": "EXECUTION LOG & POSITION\nRecorded prospective paper orders\n\nNo linked paper order available. A research vote is not authorization.",
+    "browserErrors": []
+  },
+  "issuer": {
+    "meeting": "committee-1796485903467-ebb3353c",
+    "sources": [
+      {
+        "kind": "market-history",
+        "provider": "Yahoo Finance",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TUA.AX?range=1mo&interval=1d",
+        "reportedAt": "2026-12-04T05:10:07.000Z"
+      },
+      {
+        "kind": "issuer-corporate-profile",
+        "provider": "SIMBA Telecom",
+        "url": "https://support.simba.sg/api/v2/help_center/en-us/articles/5667203186713.json",
+        "reportedAt": "2026-07-07T18:32:48Z"
+      }
+    ],
+    "initialClose": {
+      "decision": "INCOMPLETE",
+      "reason": "Substantial wording overlap with Rachel",
+      "receipt": "local-dbccd91f-b9f0-44b8-876a-323536bfaf91"
+    },
+    "ownerRequestedRevision": {
+      "receipt": "local-c5bddff0-088a-4b19-99ad-b04c9a0f1e69",
+      "localProvider": "Ollama on this PC",
+      "result": "LONG",
+      "completedRemarksIncludingRevision": 11
+    },
+    "researchInstrument": {
+      "symbol": "ASX:TUA",
+      "subject": "Tuas Limited",
+      "paperSupported": false,
+      "coverageIssue": "JD-843060C5"
+    },
+    "coverageTicketSeenInJarvis": true,
+    "linkedPaperOrders": 0,
+    "browserErrors": []
+  },
+  "multiplayer": {
+    "separateBrowserProfilesOnSamePC": true,
+    "secondPhysicalNetworkTested": false,
+    "successfulInternetTrial": {
+      "transport": "verified public HTTPS",
+      "checks": [
+        "Owner appearance survived reopening the world.",
+        "Right-clicking both the colleague list and the actual on-map character offered research actions.",
+        "Independent host and guest browsers shared the visit with different appearances. Guest Party access was denied before admission.",
+        "One Party message appeared in both browsers without a model request.",
+        "G-Dragon received the in-game request, the on-device model selected an action, and both players saw the same occupied chair and completion.",
+        "Guest walking position and facing reached the host.",
+        "Guest sit and stand keyboard actions both reached the host.",
+        "Guest reconnected to the same Party history.",
+        "Revocation closed guest Party reads and writes.",
+        "Recorded 18 displayed client frames of an actual walk and turn in HQ.",
+        "JARVIS answered inside the world using a time-stamped, server-observed location."
+      ],
+      "seat": {
+        "room": "hq",
+        "x": 600,
+        "y": 325
+      },
+      "guestMove": {
+        "x": 632.336,
+        "y": 314,
+        "facing": "right",
+        "pose": ""
+      },
+      "motionRange": 48.664000000000215,
+      "jsErrors": []
+    },
+    "sameNetworkTrial": {
+      "transport": "local network",
+      "checks": [
+        "Owner appearance survived reopening the world.",
+        "Right-clicking both the colleague list and the actual on-map character offered research actions.",
+        "Independent host and guest browsers shared the visit with different appearances. Guest Party access was denied before admission.",
+        "One Party message appeared in both browsers without a model request.",
+        "G-Dragon received the in-game request, the on-device model selected an action, and both players saw the same occupied chair and completion.",
+        "Guest walking position and facing reached the host.",
+        "Guest sit and stand keyboard actions both reached the host.",
+        "Guest reconnected to the same Party history.",
+        "Revocation closed guest Party reads and writes.",
+        "Recorded 18 displayed client frames of an actual walk and turn in HQ."
+      ],
+      "precedingPublicInviteError": "Could not open the Internet invite. The public address did not reach this visit (ENOTFOUND). Retry or select Same Wi-Fi on a shared network.",
+      "browserErrors": []
+    },
+    "visitsEndedAfterTests": true
+  },
+  "jarvis": {
+    "text": "I am currently located in the Lotus Café area, near Amelia.",
+    "provider": "Local Ollama",
+    "model": "llama3.2:3b",
+    "observation": {
+      "actor": "jarvis",
+      "at": 1796486196071,
+      "state": "eb48f99890bc164e2e5178655c2399fb7e2c2b5d5dd38ef2925df9864d93aca3"
+    }
+  },
+  "limits": [
+    "No paid Hermes generation in this trial. The on-device model ran the live conversations, board and Party demonstration.",
+    "No friend or device on a separate physical network.",
+    "No live broker trades or authorized paper-order creation in the two research-only meetings.",
+    "Free Internet relay and public data providers may be unavailable.",
+    "Existing actor art uses runtime directional animation. No per-actor, hand-drawn directional atlas or formal reference-art signoff.",
+    "Live scheduled research was tested for one autonomous eight-turn case, not a full unattended day. Event reaction budget and failure behavior were tested with controlled inputs.",
+    "Full Windows regression includes fixtures and simulated external failures. Independent Linux container security execution was skipped."
+  ]
+}

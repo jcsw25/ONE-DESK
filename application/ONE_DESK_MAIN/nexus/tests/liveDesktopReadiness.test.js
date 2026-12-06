@@ -2,16 +2,24 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const base=path.join(__dirname,'..','..');
-const src=fs.readFileSync(path.join(base,'START_LUNA_DESK.bat'),'utf8');
-const demo=fs.readFileSync(path.join(base,'START_LUNA_DESK_DEMO.bat'),'utf8');
-test('default one-click Windows launcher selects ONLY real market sources',()=>{
+const archived=path.join(__dirname,'fixtures','legacy-releases','desktop');
+const src=fs.readFileSync(path.join(archived,'START_LUNA_DESK.bat'),'utf8');
+const demo=fs.readFileSync(path.join(archived,'START_LUNA_DESK_DEMO.bat'),'utf8');
+test('current one-click launcher selects live reference data and disables real trading',()=>{
+ const alias=fs.readFileSync(path.join(base,'START_LUNA_DESK.bat'),'utf8');
+ assert.match(alias,/call "%~dp0START_ONE_DESK_V800\.bat"/i);
+ const actual=fs.readFileSync(path.join(base,'START_ONE_DESK_V800.bat'),'utf8');
+ for(const flag of ['set MOCK=0','set LUNA_DESK_OFFLINE=0','set SOLAR_PUBLIC_QUOTES=1','set LUNA_DESK_NO_REAL_TRADING=1'])assert.ok(actual.includes(flag),flag);
+ assert.match(actual,/Get-NetTCPConnection -LocalPort 3020/);assert.match(actual,/node server\.js/);
+});
+test('archived desktop launcher selects ONLY real market sources',()=>{
  for(const flag of ['set MOCK=0','set LUNA_DESK_OFFLINE=0','set SOLAR_PUBLIC_QUOTES=1','set LUNA_DESK_LAUNCH=live'])assert.ok(src.includes(flag),flag);
  assert.doesNotMatch(src,/set MOCK=1|set LUNA_DESK_OFFLINE=1|set LUNA_DESK_LAUNCH=demo/);
  assert.match(src,/Get-NetTCPConnection -LocalPort 3020/);
  assert.match(src,/print-agent-readiness\.js/);
  assert.match(src,/open-browser\.ps1/);
 });
-test('synthetic data is accessible ONLY via explicitly labelled DEMO launcher',()=>{
+test('archived demonstration is explicitly separated and labelled',()=>{
  assert.match(demo,/set MOCK=1/);assert.match(demo,/set LUNA_DESK_OFFLINE=1/);
  assert.match(demo,/DEMONSTRATION MODE/);
 });

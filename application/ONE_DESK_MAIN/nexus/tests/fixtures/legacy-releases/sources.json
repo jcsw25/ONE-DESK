@@ -1,0 +1,116 @@
+[
+  {
+    "file": "institution/researchRecords/LD-R4-20261117.json",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/institution/researchRecords/LD-R4-20261117.json",
+    "sha256": "cf6405502bdf3738fe05470f959e28c33343ac9d0c5f00e8489fe0d975e07aca"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/STEP6B_INSTALL_FILE_MANIFEST.json",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "STEP6B_INSTALL_FILE_MANIFEST.json",
+    "sha256": "c1e092c3fb3b5d3c14f1dd839107c73bac863dab8b96be6276bb3455b67cf6cb"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/scripts/install-step6b.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "scripts/install-step6b.js",
+    "sha256": "ff597493263c71d246fcbf9ebefc444711066646e71e6871f6d8a6c771f1bd9e"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/scripts/rollback-step6b.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "scripts/rollback-step6b.js",
+    "sha256": "69f7a13ee0e2bc07cd194e92d01d03eb76b3f32db062bdef9c3f9f05dd79b3be"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/scripts/smoke-step6b-installed.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "scripts/smoke-step6b-installed.js",
+    "sha256": "ba633ef166141835916c5523d25d6bfc3a8d786727e553139d8f2ebf3bf0bfeb"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/scripts/patchStep5Readiness.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "scripts/patchStep5Readiness.js",
+    "sha256": "faed0f21de0de678f97dde57361274639f105ccfc4f233c894d66523fcb852b1"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/nexus/governanceRuntime.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/governanceRuntime.js",
+    "sha256": "87d6643cb8c32af8becc4608b2d4e267fdfe12860fd1e386a28e9d9a4acf8d45"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/nexus/public/mission-control.html",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/public/mission-control.html",
+    "sha256": "bee96555ff10c03586cbb4fb88c1ec7bee2939dba29a808ae5366a704afd6377"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/nexus/public/mission-control.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/public/mission-control.js",
+    "sha256": "5821e6d84ed0958418b25df83c50da8ebe8effab1c7f9e82779c19967e95a3d5"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/nexus/institution/researchHandoffsViewer.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/institution/researchHandoffsViewer.js",
+    "sha256": "0839188d3b897e286576b84c282227d1d51dd3751cc8a570b3bd409f5b38cd4b"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/nexus/institution/researchRecords/LD-R4-20261117.json",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/institution/researchRecords/LD-R4-20261117.json",
+    "sha256": "cf6405502bdf3738fe05470f959e28c33343ac9d0c5f00e8489fe0d975e07aca"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/nexus/public/research-handoffs.css",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/public/research-handoffs.css",
+    "sha256": "6717dc266d5b7de23565cade74c1892fb13eadae772a9b06065ba5f1de781575"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/nexus/public/research-handoffs.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/public/research-handoffs.js",
+    "sha256": "e96d3d53318e09435935a975d38a561fe1061c130f6916c1859a47c59c67a1fb"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/baseline/governanceRuntime.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/tests/fixtures/step6b_baseline/governanceRuntime.js",
+    "sha256": "9c514e8d9722957c977153de82d5d5de756903f2d4d41c2cf27e451cacd14ece"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/baseline/public/mission-control.html",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/tests/fixtures/step6b_baseline/public/mission-control.html",
+    "sha256": "747bec8c1359ce7457410fd59c65a788c113cfafbfcbc39d28a7826644675a23"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/baseline/public/mission-control.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/tests/fixtures/step6b_baseline/public/mission-control.js",
+    "sha256": "6e14818624dd65b0a628967d46e096660169e9cb6f7e4898b68eb4ea8dbe6c3c"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/step6b/baseline/server.js",
+    "archive": "LunaDesk_v1_4_Step6B_R2_SelfContained_Viewer_Startup_Smoke.zip",
+    "member": "nexus/tests/fixtures/step6b_baseline/server.js",
+    "sha256": "c7f52614896ab85c8f2b95ebc7064df00aae0bafdb805887e26816869c56c951"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/desktop/START_LUNA_DESK_DEMO.bat",
+    "archive": "LunaDesk_Increment7_Hermes_v1_2_GitHub_Ready (1).zip",
+    "member": "Luna-Desk-Reconciled/START_LUNA_DESK_DEMO.bat",
+    "sha256": "a588645f19a55c8cbdbef42f5c521837fd14ee51877f2726cfed0205a60005a2"
+  },
+  {
+    "file": "tests/fixtures/legacy-releases/desktop/START_LUNA_DESK.bat",
+    "archive": "LunaDesk_Increment7_Hermes_v1_2_GitHub_Ready (1).zip",
+    "member": "Luna-Desk-Reconciled/START_LUNA_DESK.bat",
+    "sha256": "a1410fe2444f18f1f7ccd1753c29cc15a3172bcaddb5a8badfc686c7aec38a2e"
+  }
+]

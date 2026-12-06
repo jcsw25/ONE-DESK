@@ -1,3 +1,5 @@
+GD14 trial: see START_HERE_GD14.md at the top of the extracted download.
+
 LUNA DESK v7.0.7 — TRADING AGENTS + DIMON CEO REVIEW / COMPLETE RELEASE
 
 1. Extract this archive to a NEW folder and preserve v7.0.6.

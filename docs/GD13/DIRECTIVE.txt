@@ -1,0 +1,1040 @@
+
+MASTER DEVELOPMENT DIRECTIVE 013
+ONE DESK — JARVIS GD13
+
+TITLE:
+LIVING WORLD CHARACTER SYSTEM, ANIMATED MOVEMENT,
+AGENT RENAMING & INTEGRATED LIVE BOARDROOM DASHBOARD
+
+PROJECT: ONE DESK
+TARGET VERSION: GD13
+BASELINE: Latest working GD12 local build
+IMPLEMENTATION ENVIRONMENT: Existing ONE DESK repository
+PRIORITY: HIGH
+
+==================================================
+0. EXECUTIVE OBJECTIVE
+==================================================
+
+Upgrade ONE DESK's existing Living World into a
+visually consistent, interactive environment while
+integrating the existing Hourly Meeting Room into
+the world itself.
+
+GD13 has four primary objectives:
+
+1. Rename Victor to Kyle and Eva to Minnie.
+
+2. Give the Owner a customizable animated character
+   matching the existing AI agent character style.
+
+3. Give all characters proper directional walking,
+   visible leg movement, sitting, standing, jumping,
+   and speaking animations.
+
+4. Implement the approved Hourly Meeting dashboard:
+   retain the existing pixel-art boardroom at its
+   CURRENT TOP-RIGHT POSITION while replacing the
+   surrounding office view with live research,
+   transcript, voting, conclusion, and execution
+   panels.
+
+IMPORTANT:
+
+GD13 EXTENDS GD12.
+
+It must not replace, remove, or compromise existing
+GD12 capabilities.
+
+Preserve:
+- Agent perception and awareness
+- Real in-world agent actions
+- Shared authoritative world state
+- Multiplayer invite links
+- Shared party conversations
+- Existing agent identities and permissions
+- Institutional research workflows
+- Owner authority
+- Trading safeguards
+- Research and audit records
+- To-do / improvement room
+- Existing Hourly Meeting backend
+- Existing paper-trading execution controls
+
+Do not simulate functionality with scripted dialogue,
+fake agent activity, or decorative status indicators.
+
+==================================================
+1. BASELINE INSPECTION
+==================================================
+
+Before editing code:
+
+1. Inspect the latest local working tree.
+2. Record the current branch and commit.
+3. Identify uncommitted changes.
+4. Inspect the existing Living World implementation.
+5. Identify the character sprite and animation system.
+6. Identify agent identity and display-name mappings.
+7. Inspect the boardroom's current component structure.
+8. Inspect the Hourly Meeting backend and UI.
+9. Identify existing meeting transcript, attendance,
+   voting, conclusion, and execution data sources.
+10. Inspect multiplayer state synchronization.
+11. Inspect current GD12 tests and known limitations.
+
+Classify findings as:
+
+- VERIFIED EXISTING
+- MISSING
+- PARTIALLY IMPLEMENTED
+- UNCERTAIN
+
+Reuse working components and services.
+
+Do not create duplicate meeting engines, duplicate
+agent identities, or separate fictional world state.
+
+Preserve existing uncommitted work.
+
+==================================================
+2. AGENT RENAMING — KYLE AND MINNIE
+==================================================
+
+Rename:
+
+VICTOR -> KYLE
+EVA -> MINNIE
+
+These are display/persona name changes.
+
+Update visible names throughout:
+
+- Living World
+- Character labels
+- Agent Directory
+- Agent Messenger
+- Party lists
+- Character profiles
+- Hourly Meeting Room
+- Meeting attendance
+- Voting panels
+- Research dashboards
+- New reports
+- New notifications
+- New conversation messages
+
+IMPORTANT:
+
+Preserve existing stable backend agent IDs.
+
+Do not create replacement agent accounts.
+
+Preserve:
+- AI model configurations
+- Existing roles
+- Responsibilities
+- Memories
+- Historical conversations
+- Task assignments
+- Permissions
+- Research records
+- Audit history
+
+Do not rewrite immutable historical records.
+
+Provide backward-compatible aliases where needed.
+
+Verify Kyle and Minnie do not conflict with existing
+agent identities.
+
+DO NOT USE:
+- Sebastian
+- Celeste
+
+Other existing characters retain their established
+identities.
+
+Bobby remains a CAT and Chairman.
+
+Preserve Bobby's recognizable cat face, ears,
+top hat, and formal clothing.
+
+G-Dragon, Rachel, JARVIS, Officer Hale, and other
+existing agents retain their established appearances
+unless an animation compatibility change is required.
+
+==================================================
+3. OWNER CHARACTER CREATION
+==================================================
+
+OBJECTIVE:
+
+The Owner must be able to create a personalized
+playable character that visually belongs in the
+same world as the existing AI agents.
+
+The current generic or mismatched Owner avatar
+must be replaced.
+
+Use the established high-quality chibi pixel-art
+character style shown in the approved references.
+
+Do not use a realistic human rendering or a
+visually unrelated sprite.
+
+--------------------------------------------------
+3.1 CHARACTER CREATION INTERFACE
+--------------------------------------------------
+
+On the Owner's first visit to Living World:
+
+Open a character creation screen.
+
+LAYOUT:
+
+LEFT PANEL:
+Appearance customization controls.
+
+CENTER:
+Large animated preview of the character.
+
+RIGHT PANEL:
+Presets and optional animation previews.
+
+BOTTOM:
+Randomize | Reset | Confirm Character
+
+Use clear left/right selectors to cycle through
+available options.
+
+--------------------------------------------------
+3.2 CUSTOMIZATION OPTIONS
+--------------------------------------------------
+
+A. BASE CHARACTER
+
+Offer several selectable character presets with
+consistent chibi proportions.
+
+B. SKIN TONE
+
+Provide multiple skin tone options.
+
+C. HAIRSTYLE
+
+Examples:
+- Short
+- Medium
+- Long
+- Curly
+- Straight
+- Layered
+
+D. HAIR COLOR
+
+Examples:
+- Black
+- Brown
+- Blonde
+- White
+- Gray
+- Pink
+
+E. EYES
+
+Allow selection of:
+- Eye shape
+- Eye color
+- Facial expression
+
+F. CLOTHING
+
+Include:
+- Business suit
+- Smart casual
+- Casual
+- Streetwear
+- Formal attire
+
+G. ACCESSORIES
+
+Where supported:
+- Glasses
+- Hats
+- Headphones
+- Other compatible accessories
+
+--------------------------------------------------
+3.3 CHARACTER PREVIEW
+--------------------------------------------------
+
+The preview must show the same actual character
+assets that will appear in the game.
+
+Allow preview of:
+
+- Front view
+- Back view
+- Left view
+- Right view
+- Idle
+- Walking
+- Sitting
+- Jumping
+
+Changes must update the preview immediately.
+
+Do not show cosmetic options that cannot be
+rendered in the playable world.
+
+--------------------------------------------------
+3.4 CHARACTER PERSISTENCE
+--------------------------------------------------
+
+When Confirm Character is selected:
+
+1. Validate appearance settings.
+2. Save the configuration to the Owner identity.
+3. Enter the existing Living World.
+4. Spawn the selected character.
+5. Restore the same appearance on future visits.
+
+Add:
+
+Living World Settings -> Edit Character
+
+Editing appearance must not reset:
+- World position
+- Party membership
+- Agent relationships
+- Tasks
+- Research progress
+- Saved world state
+
+Multiplayer guests should have their own appearance
+configuration where guest identity persistence is
+supported.
+
+A guest must never overwrite the Owner's appearance.
+
+==================================================
+4. CHARACTER ANIMATION SYSTEM
+==================================================
+
+OBJECTIVE:
+
+All characters must visibly walk rather than slide
+across the map.
+
+This includes:
+
+- Owner
+- AI agents
+- Multiplayer guests
+
+--------------------------------------------------
+4.1 VISUAL STYLE
+--------------------------------------------------
+
+Maintain the established Living World pixel-art style.
+
+Characters should have:
+
+- Recognizable faces
+- Consistent chibi proportions
+- Visible arms
+- Visible legs
+- Persona-specific clothing
+- Directional facing
+- Walking animations
+- Idle animations
+- Seated poses
+- Readable name labels
+
+Preserve distinctive character features.
+
+Bobby must remain visibly feline.
+
+Do not convert Bobby into a human character.
+
+--------------------------------------------------
+4.2 WALKING ANIMATION
+--------------------------------------------------
+
+Implement walking animations for:
+
+UP
+DOWN
+LEFT
+RIGHT
+
+Prefer 4-8 frames per direction where the available
+art and performance budget support them.
+
+During movement:
+
+- Legs visibly alternate.
+- Arms move naturally.
+- Body motion remains subtle.
+- Character faces the movement direction.
+- Animation speed matches movement speed.
+- Foot movement should not visibly slide.
+
+When movement stops:
+
+Return to the correct directional idle pose.
+
+Do not continue walking animations while stationary.
+
+--------------------------------------------------
+4.3 ADDITIONAL ANIMATIONS
+--------------------------------------------------
+
+IDLE:
+Subtle breathing or blinking.
+
+SITTING:
+Visible transition into seated pose.
+
+STANDING:
+Return to standing pose.
+
+JUMPING:
+Visible takeoff and landing.
+
+TALKING:
+Subtle talking animation when the character
+has an actual active dialogue event.
+
+INTERACTING:
+Short appropriate animation when using objects,
+where supported.
+
+--------------------------------------------------
+4.4 TECHNICAL ARCHITECTURE
+--------------------------------------------------
+
+Separate:
+
+- Authoritative position
+- Navigation and collision
+- Facing direction
+- Animation state
+- Sprite rendering
+
+Animation must reflect actual movement and actions.
+
+Do not use AI model calls to generate every frame.
+
+Use efficient sprite atlases and reusable animation
+definitions where appropriate.
+
+Maintain acceptable performance with multiple agents
+visible simultaneously.
+
+==================================================
+5. AGENT NAVIGATION AND REAL ACTIONS
+==================================================
+
+All agents must continue using GD12's existing
+perception and world action systems.
+
+Example:
+
+Owner asks G-Dragon:
+
+"Go to the boardroom and sit down."
+
+Expected behavior:
+
+1. Agent receives the request.
+2. Runtime validates permissions and destination.
+3. Navigation calculates a reachable path.
+4. Agent starts walking.
+5. Directional walking animation begins.
+6. World position updates.
+7. Agent enters the boardroom.
+8. Agent approaches an available seat.
+9. Agent performs sitting animation.
+10. Confirmed seating state is persisted.
+11. Other connected clients see the result.
+
+Do not allow the agent to claim arrival before
+the world confirms completion.
+
+Preserve:
+- Collision rules
+- Seat occupancy
+- Permission checks
+- Reachability checks
+- Agent action IDs
+- Action status tracking
+- Retry and idempotency protections
+
+==================================================
+6. APPROVED HOURLY MEETING DASHBOARD
+==================================================
+
+THIS IS A CRITICAL GD13 REQUIREMENT.
+
+The Owner has approved the integrated Hourly Meeting
+dashboard design.
+
+The EXISTING PIXEL-ART BOARDROOM must remain in its
+CURRENT TOP-RIGHT LOCATION.
+
+DO NOT:
+- Move the boardroom to the center.
+- Replace it with a static seating diagram.
+- Rebuild the boardroom artwork.
+- Remove the seated characters.
+- Remove live speech bubbles.
+- Replace real meeting data with mock content.
+
+The existing boardroom must remain a live, animated
+part of the Living World.
+
+--------------------------------------------------
+6.1 MEETING TRANSITION
+--------------------------------------------------
+
+When the Owner convenes a meeting:
+
+1. The existing meeting engine creates or resumes
+   the canonical meeting.
+
+2. Required agents receive invitations.
+
+3. Agents navigate toward the boardroom.
+
+4. Their walking animations play.
+
+5. Agents enter and occupy assigned seats.
+
+6. Attendance updates from confirmed world state.
+
+7. When the meeting's required attendance condition
+   is satisfied, the integrated meeting dashboard
+   becomes active.
+
+8. The surrounding office view transitions into
+   the meeting dashboard.
+
+9. The boardroom stays visible at the TOP RIGHT.
+
+10. The live meeting proceeds using the existing
+    backend and research workflow.
+
+If an agent is unavailable, absent, or blocked,
+follow existing attendance rules rather than
+waiting indefinitely.
+
+Do not create a second meeting.
+
+--------------------------------------------------
+6.2 EXACT DASHBOARD LAYOUT
+--------------------------------------------------
+
+Keep the existing ONE DESK sidebar and top bar.
+
+TOP LEFT:
+RESEARCH BRIEF
+
+Show:
+- Investment question
+- Company or market
+- Instrument or ticker when identified
+- Research objective
+- Catalyst and horizon
+- Owner directive
+- Relevant context
+
+TOP CENTER:
+LIVE MEETING PROGRESS AND TRANSCRIPT
+
+Upper section:
+- Current meeting stage
+- Research progress
+- Active speaker
+- Completed and pending stages
+
+Lower section:
+- Chronological agent discussion
+- Speaker identity
+- Timestamps
+- Live responses
+- Completed responses
+- Scrollable transcript
+
+TOP RIGHT:
+EXISTING PIXEL-ART BOARDROOM
+
+Keep:
+- Current room artwork
+- Current table and chairs
+- Existing room decorations
+- Actual seated agent sprites
+- Correct seating positions
+- Character name labels
+- Presence indicators
+- Live speech bubbles
+- Talking animations
+
+The boardroom must stay anchored in this position.
+
+MIDDLE / LOWER LEFT:
+PARTICIPANTS AND VOTES
+
+Show:
+- Agent avatar
+- Agent name
+- Agent role
+- Directional opinion
+- Confidence where available
+- Vote status
+- Completed / pending / abstained state
+
+MIDDLE / LOWER CENTER:
+COMMITTEE CONCLUSION
+
+Show:
+- Final directional research view
+- Supporting rationale
+- Disagreements
+- Conviction or confidence
+- Risk assessment
+- Missing evidence
+- Authorization status
+
+MIDDLE / LOWER RIGHT:
+EXECUTION LOG AND POSITION
+
+Show recorded information:
+- Instrument
+- Direction
+- Entry price
+- Stop loss
+- Take profit
+- Position size
+- Order ID
+- Execution status
+- Price source
+- P&L where applicable
+
+Never fabricate missing execution data.
+
+--------------------------------------------------
+6.3 VISUAL TRANSITION RULES
+--------------------------------------------------
+
+Before meeting:
+Display the normal Living World office.
+
+During agent arrival:
+Display agents walking into the boardroom.
+
+Once meeting mode activates:
+Replace the surrounding office with the
+institutional meeting dashboard.
+
+Keep the boardroom visible in the upper-right
+dashboard region.
+
+Do not destroy the underlying world state.
+
+Do not teleport agents unnecessarily.
+
+Do not replace the live boardroom with a screenshot.
+
+When the Owner exits meeting mode:
+Return to the existing Living World view.
+
+The meeting itself continues according to the
+existing backend lifecycle.
+
+Reopening the meeting dashboard must restore the
+same live meeting, not start another one.
+
+--------------------------------------------------
+6.4 RESPONSIVE LAYOUT
+--------------------------------------------------
+
+Desktop:
+Use the approved multi-panel dashboard.
+
+Smaller screens:
+Reflow or collapse secondary panels while retaining
+access to the live boardroom.
+
+Avoid clipping text or controls.
+
+The boardroom should remain visible where the
+screen size permits.
+
+==================================================
+7. LIVE SPEECH BUBBLES
+==================================================
+
+Restore and preserve the existing in-world speech
+bubble functionality during meetings.
+
+When an agent speaks:
+
+1. Receive the authenticated meeting dialogue event.
+2. Identify the actual speaker.
+3. Display a speech bubble above that character.
+4. Display a readable excerpt.
+5. Add the complete response to the live transcript.
+6. Preserve the correct timestamp and speaker identity.
+
+Examples:
+
+Rachel speaks -> Rachel's bubble appears.
+
+Bobby speaks -> Bobby's cat character displays
+the speech bubble.
+
+G-Dragon speaks -> G-Dragon's bubble appears.
+
+Kyle speaks -> Kyle's bubble appears.
+
+Minnie speaks -> Minnie's bubble appears.
+
+Use the same actual dialogue event for both
+the boardroom and transcript.
+
+Do not generate a second fictional conversation.
+
+Long messages should be summarized visually in
+the speech bubble without changing the stored
+full transcript.
+
+Avoid overlapping bubbles.
+
+Distinguish live drafts from completed published
+responses.
+
+Do not display raw JSON, internal search payloads,
+or tool logs as character dialogue.
+
+==================================================
+8. MEETING ENGINE AND DATA INTEGRATION
+==================================================
+
+DO NOT REBUILD THE EXISTING HOURLY MEETING ENGINE.
+
+The Living World meeting dashboard and existing
+Hourly Meeting Room page must share:
+
+- One canonical meeting ID
+- One research brief
+- One attendance record
+- One transcript
+- One ballot record
+- One committee conclusion
+- One execution journal
+- One authorization state
+
+Reuse existing backend APIs, subscriptions,
+selectors, and components wherever possible.
+
+Do not trigger duplicate agent responses when
+the user opens a different view.
+
+Do not create separate meeting histories.
+
+Preserve GD12's instrument discovery improvements.
+
+A missing ticker in the trading terminal must
+not prevent research or a directional conclusion.
+
+For example:
+
+The Owner requests analysis of Simba Telecom
+(TUAS, subject to entity verification).
+
+The committee should:
+
+1. Identify the company and relevant instrument.
+2. Research the company.
+3. Gather available evidence.
+4. Debate the investment thesis.
+5. Produce a directional research conclusion.
+6. State data limitations.
+7. State whether the instrument is supported
+   for trading.
+8. Request missing integration or market data
+   through the existing improvement workflow.
+
+Research and execution are separate.
+
+A meeting decision does not automatically
+authorize a trade.
+
+Preserve all Owner approval requirements and
+paper-trading safeguards.
+
+==================================================
+9. MULTIPLAYER CHARACTER SYNCHRONIZATION
+==================================================
+
+Preserve the existing GD12 multiplayer architecture.
+
+When a friend joins through the invite link:
+
+- Their character appears in the same world.
+- Their appearance is visible to the Owner.
+- Their position synchronizes.
+- Their walking animation is visible.
+- Their facing direction synchronizes.
+- Their sitting and standing states synchronize.
+- Their authorized interactions remain available.
+
+Do not broadcast every rendered animation frame.
+
+Synchronize authoritative movement and action state.
+
+Animate locally on each client.
+
+Preserve:
+- Party membership rules
+- Shared party conversations
+- Private chat separation
+- Guest permissions
+- Reconnection behavior
+- Duplicate-action protections
+
+Guest access must not grant Owner-only authority.
+
+==================================================
+10. PERFORMANCE REQUIREMENTS
+==================================================
+
+Keep the Living World lightweight.
+
+Prioritize:
+
+1. Responsive movement
+2. Smooth character animation
+3. Consistent visual style
+4. Correct multiplayer synchronization
+5. Readable meeting dashboard
+6. Reliable meeting transitions
+7. Stable backend subscriptions
+
+Use efficient rendering and asset caching.
+
+Avoid unnecessary model calls.
+
+Avoid duplicate subscriptions and redundant
+component mounting.
+
+Do not introduce heavy 3D rendering.
+
+The intended style remains 2D pixel art.
+
+==================================================
+11. IMPLEMENTATION PHASES
+==================================================
+
+PHASE 1 — INSPECTION
+
+- Inspect latest GD12.
+- Record baseline revision.
+- Identify current character assets.
+- Inspect meeting architecture.
+- Inspect multiplayer synchronization.
+- Identify reusable components.
+
+PHASE 2 — AGENT RENAMING
+
+- Victor -> Kyle.
+- Eva -> Minnie.
+- Update visible names.
+- Preserve backend identities.
+- Verify backward compatibility.
+
+PHASE 3 — CHARACTER CREATION
+
+- Build customization screen.
+- Add appearance presets.
+- Implement preview.
+- Save and restore appearance.
+- Add Edit Character settings.
+
+PHASE 4 — ANIMATION
+
+- Add directional walking.
+- Add visible leg movement.
+- Add idle, sit, stand, and jump.
+- Connect animation to actual movement.
+- Validate multiplayer synchronization.
+
+PHASE 5 — MEETING DASHBOARD
+
+- Preserve top-right boardroom.
+- Implement office-to-dashboard transition.
+- Reuse existing meeting data.
+- Bind transcript, votes, conclusions, and
+  execution records.
+- Restore live speech bubbles.
+- Implement responsive layout.
+
+PHASE 6 — TESTING
+
+- Run existing regression tests.
+- Test character customization.
+- Test animated movement.
+- Test real agent navigation.
+- Test live meeting transition.
+- Test transcript synchronization.
+- Test multiplayer.
+- Test trading safeguards.
+
+==================================================
+12. REQUIRED ACCEPTANCE TESTS
+==================================================
+
+TEST A — CHARACTER CREATION
+
+Expected:
+- Customization opens for first-time Owner.
+- Options change the preview.
+- Preview uses playable assets.
+- Confirm saves the appearance.
+- Appearance persists after reopening.
+
+TEST B — ANIMATED WALKING
+
+Expected:
+- Visible leg movement.
+- Correct facing direction.
+- Smooth idle transitions.
+- No stationary walking.
+- No obvious sliding.
+
+TEST C — AGENT MOVEMENT
+
+Ask an agent to travel and sit.
+
+Expected:
+- Actual pathfinding.
+- Animated walking.
+- Confirmed seating.
+- Correct world state.
+- No fabricated arrival.
+
+TEST D — AGENT RENAMING
+
+Expected:
+- Kyle replaces Victor.
+- Minnie replaces Eva.
+- No identity conflicts.
+- Historical records remain intact.
+
+TEST E — MEETING TRANSITION
+
+Convene a real meeting.
+
+Expected:
+- Agents walk to the boardroom.
+- Agents occupy seats.
+- Meeting mode activates.
+- Office becomes dashboard.
+- Boardroom remains TOP RIGHT.
+- No duplicate meeting.
+
+TEST F — LIVE DISCUSSION
+
+Expected:
+- Correct agent speaks.
+- Correct speech bubble appears.
+- Transcript shows the same response.
+- Votes update from actual records.
+- Conclusion updates from actual records.
+
+TEST G — RESEARCH AND EXECUTION
+
+Expected:
+- Missing tradable ticker does not block research.
+- Directional conclusion is recorded.
+- Data limitations are disclosed.
+- No unauthorized trade occurs.
+- Actual paper orders appear only when recorded.
+
+TEST H — MULTIPLAYER
+
+Expected:
+- Both players see correct character appearances.
+- Movement synchronizes.
+- Sitting synchronizes.
+- Party chat remains functional.
+- Guest permissions remain enforced.
+- No duplicate actors.
+
+TEST I — GD12 REGRESSION
+
+Verify:
+- Agent perception
+- World actions
+- Party management
+- Invite links
+- Shared party chat
+- Meeting journal
+- To-do / improvement room
+- Research workflows
+- Trading controls
+- Owner authority
+- Audit and integrity safeguards
+
+==================================================
+13. DELIVERY REQUIREMENTS
+==================================================
+
+At completion, provide:
+
+1. Baseline commit and branch.
+2. Summary of implemented changes.
+3. Exact files modified.
+4. Character customization screenshots.
+5. Walking animation evidence.
+6. Integrated meeting dashboard screenshot.
+7. Proof that the boardroom remains top right.
+8. Results of acceptance tests.
+9. Known limitations and blockers.
+10. Instructions for launching and testing GD13.
+
+Do not claim completion based only on code inspection.
+
+Verify behavior in the running application.
+
+Do not report GD13 as complete until the relevant
+acceptance tests have passed.
+
+==================================================
+FINAL PRODUCT REQUIREMENT
+==================================================
+
+ONE DESK GD13 must feel like one coherent,
+interactive Living World.
+
+The Owner has a personalized animated character.
+
+Agents visibly walk, sit, stand, and communicate.
+
+Kyle and Minnie replace Victor and Eva.
+
+Bobby remains a recognizable cat Chairman.
+
+The existing boardroom remains at the TOP RIGHT
+during meetings.
+
+The surrounding office becomes a live institutional
+meeting dashboard showing real research, dialogue,
+votes, conclusions, and recorded execution data.
+
+Preserve GD12 functionality, institutional controls,
+Owner authority, and data integrity.
+
+END MASTER DEVELOPMENT DIRECTIVE 013

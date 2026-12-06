@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
 // Self-contained baseline fixture; never depend on a neighbouring Step 6A-R4 folder.
-const stage=path.resolve(__dirname,'..','..'),baseline=path.join(__dirname,'fixtures','step6b_baseline');
+const stage=path.join(__dirname,'fixtures','legacy-releases','step6b'),baseline=path.join(stage,'baseline');
 const installer=require(path.join(stage,'scripts','install-step6b.js'));
 const digest=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 function fakeInstalled(t){const target=path.join(t,'LunaDesk_MAIN'),nex=path.join(target,'nexus');

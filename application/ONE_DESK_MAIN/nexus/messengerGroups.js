@@ -42,6 +42,7 @@ function create({directory=path.join(__dirname,'data','messenger-groups'), now=D
     job.status='interrupted';job.error='Application restarted. Explicit Owner retry required.';
   }
   const active=new Set();let timer=null;
+  let worldHooks=null;
   const intel=evidenceService||require('./institution/liveIntelligenceV58').getService();
   const record=(event,detail={})=>{
     db.events.push({at:stamp(now),event,...detail});
@@ -77,20 +78,29 @@ function create({directory=path.join(__dirname,'data','messenger-groups'), now=D
   }
   const isAllowed=()=>allowDispatch?allowDispatch():
     process.env.LUNA_HERMES_PROBE==='1' && require('./hermesGatewayProbe').hasAttachConfig();
-  function send(id,{body,images}={}){
+  function send(id,{body,images,worldRequest,worldSender,worldGrant,target}={}){
     const g=group(id),text=trim(body,6000,'Message');
     const validatedImages=media.inspect(images);
+    if(worldRequest&&g.messages.some(m=>m.worldRequest===worldRequest))return {message:g.messages.find(m=>m.worldRequest===worldRequest),queued:0};
+    const recipients=target?g.members.filter(n=>n===target):g.members;
+    if(!recipients.length)throw Error('No eligible participant.');
     if(!isAllowed())throw Error('Hermes is not configured. Use START_LUNADESK_HERMES.bat and verify the local gateway first.');
     if(g.messages.length>=15000)throw Error('Group message archive limit reached');
     if(db.jobs.filter(j=>['queued','running'].includes(j.status)).length+g.members.length>160)
       throw Error('Too many pending group replies. Finish existing requests first.');
     const attachments=media.save(validatedImages,mediaDirectory);
-    const msg={id:uuid(),author:'Human',role:'user',body:text,attachments,createdAt:stamp(now),to:[...g.members],status:'sent'};
+    const msg={id:uuid(),author:worldSender||'Human',role:'user',body:text,worldRequest:worldRequest||undefined,worldGrant:worldGrant||undefined,attachments,createdAt:stamp(now),to:[...recipients],status:'sent'};
     g.messages.push(msg);g.updatedAt=stamp(now);
-    for(const name of g.members)db.jobs.push({id:uuid(),groupId:id,messageId:msg.id,agent:name,status:'queued',createdAt:stamp(now),attempts:0,error:null});
+    for(const name of recipients)db.jobs.push({id:uuid(),groupId:id,messageId:msg.id,agent:name,status:'queued',createdAt:stamp(now),attempts:0,error:null});
     record('group.message.sent',{groupId:id,messageId:msg.id,recipients:[...g.members]});
     if(timerEnabled)setImmediate(()=>void tick());
-    return {message:msg,queued:g.members.length};
+    return {message:msg,queued:recipients.length};
+  }
+  function worldPost(id,request,author,body,role='user'){
+    const g=group(id),prior=g.messages.find(m=>m.worldRequest===request);if(prior)return {message:prior,queued:0};
+    if(g.messages.length>=15000)throw Error('Group message archive limit reached');
+    const msg={id:uuid(),author,role,body:trim(body,6000,'Message'),worldRequest:request,attachments:[],createdAt:stamp(now),to:[],status:'sent'};
+    g.messages.push(msg);g.updatedAt=msg.createdAt;record('group.world-message',{groupId:id,messageId:msg.id});return {message:msg,queued:0};
   }
   function retry(id){
     const j=db.jobs.find(x=>x.id===id);if(!j||!['failed','interrupted'].includes(j.status))throw Error('Job cannot be retried');
@@ -115,7 +125,7 @@ function create({directory=path.join(__dirname,'data','messenger-groups'), now=D
       ` Personal and off-topic conversation is allowed. Avoid repetitive formal introductions.\n\n`+
       `RECENT GROUP DISCUSSION:\n${context||'(no earlier messages)'}\n\n`+
       require('./institution/liveIntelligenceV58').packContext(m.liveEvidence)+
-      `LATEST OWNER MESSAGE:\n${m.body}\n\n`+
+      `LATEST AUTHORIZED CONVERSATION MESSAGE (${m.author}):\n${m.body}\n\n`+
       (g.members.indexOf(job.agent)===0?'FIRST ANALYST: establish the relevant sourced facts, assumptions and contrary evidence. ':
       g.members.indexOf(job.agent)===g.members.length-1?'FINAL SPECIALIST: address the actual previous specialists, challenge weak arguments and synthesize unresolved disagreements. ':
       'REVIEWING SPECIALIST: respond to a real earlier specialist argument, challenge one assumption, and add your distinct expertise. ')+
@@ -144,12 +154,14 @@ function create({directory=path.join(__dirname,'data','messenger-groups'), now=D
       if(preflight.required && preflight.status==='unavailable')throw Error('Live public research sources unavailable. No paid group agent request was made.');
       if(preflight.required && preflight.plan?.event && preflight.status!=='covered')throw Error('Leadership/event premise not verified by a current official document. Group response blocked until sources are available.');
       const images=media.fromSaved(source?.attachments||[],mediaDirectory).map(x=>({name:x.name,mime:x.mime,data:x.base64}));
+      const world=worldHooks?.context(g.id,j.agent,source);
       await run(j.agent,makePrompt(g,j),[],event=>{
         if(event.type==='done' && event.message?.status==='complete')completed=event.message.content;
-      },{storageDirectory:path.join(sessionDirectory,g.id),safeResearchOnly:true,images,liveEvidence:preflight});
+      },{storageDirectory:path.join(sessionDirectory,g.id),safeResearchOnly:true,images,liveEvidence:preflight,worldContext:world});
       if(typeof completed!=='string'||!completed.trim())throw Error('No observed completed Hermes response. Nothing was published.');
       if(!g.members.includes(j.agent)){j.status='cancelled';j.error='Member removed while responding; response suppressed';}
       else {
+        if(world)completed=worldHooks.finish(g.id,j.agent,j.id,completed,source);
         const grade=require('./institution/intelReviewV58').review(preflight,completed);
         g.messages.push({id:uuid(),author:j.agent,role:'assistant',body:completed.slice(0,20000),
           createdAt:stamp(now),inReplyTo:j.messageId,modelOrigin:'hermes-observed',status:'complete',researchReview:grade});
@@ -163,7 +175,7 @@ function create({directory=path.join(__dirname,'data','messenger-groups'), now=D
   function stop(){if(timer)clearInterval(timer);timer=null;}
   // Save interrupted markers immediately, without overwriting valid backups or silently replaying work.
   record('group.service.opened');
-  return {list,view,add,update,send,retry,tick,start,stop,directory};
+  return {list,view,add,update,send,worldPost,retry,tick,start,stop,directory,setWorldHooks:h=>{worldHooks=h;}};
 }
 function attach(app,{service=create()}={}){
   const safe=fn=>(req,res)=>{try{res.json(fn(req));}catch(e){res.status(400).json({error:e.message});}};
@@ -171,8 +183,8 @@ function attach(app,{service=create()}={}){
   app.post('/api/luna-messenger/groups',safe(req=>service.add(req.body)));
   app.get('/api/luna-messenger/groups/:id',safe(req=>service.view(req.params.id)));
   app.patch('/api/luna-messenger/groups/:id',safe(req=>service.update(req.params.id,req.body)));
-  app.post('/api/luna-messenger/groups/:id/messages',safe(req=>service.send(req.params.id,req.body)));
+  app.post('/api/luna-messenger/groups/:id/messages',safe(req=>service.send(req.params.id,{body:req.body?.body,images:req.body?.images})));
   app.post('/api/luna-messenger/groups/:id/retry',safe(req=>service.retry(req.body?.jobId)));
-  service.start();return service;
+  app.locals&&(app.locals.worldMessengerGroups=service);service.start();return service;
 }
-module.exports={create,attach,eligible,members};
+module.exports={create,attach,eligible,members,caseThread:require('./institution/world/case-thread').caseThread};

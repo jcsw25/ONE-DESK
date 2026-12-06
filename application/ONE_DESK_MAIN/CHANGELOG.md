@@ -1,3 +1,7 @@
+# GD14 Living World release candidate
+
+Actor-scoped observation, authenticated direct world commands, bounded invitations, independent recipient replies and World intelligence controls. See the release report for provider and acceptance limits.
+
 ## v8.2.0 — INSTITUTIONAL CONNECT (Directive 012)
 - Source-backed institutional context, six evidence packet types, recorded specialist collaboration and dissent in existing ONE DESK.
 - Frozen, timestamp-safe existing Alpha research memory in the original authorised committee; additional context in Meridian/Circuit and focused Dimon chat.

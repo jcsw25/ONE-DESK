@@ -1,15 +1,6 @@
 'use strict';
 (() => {
-  const assets = [
-    ['Equities','NASDAQ:AAPL','Apple'], ['ETFs','AMEX:SPY','SPDR S&P 500'],
-    ['Indices','TVC:SPX','S&P 500'], ['FX','FX:EURUSD','Euro / US dollar'],
-    ['Crypto','COINBASE:BTCUSD','Bitcoin / US dollar'], ['Futures','CME_MINI:ES1!','E-mini S&P 500'],
-    ['Commodities','COMEX:GC1!','Gold futures'], ['Rates','TVC:US10Y','US 10-year yield'],
-    ['Indices','NASDAQ:NDX','Nasdaq 100'],['Indices','TVC:DJI','Dow Jones'],['Indices','CBOE:VIX','Volatility index'],['Indices','TVC:DXY','US dollar index'],
-    ['Equities','NASDAQ:MSFT','Microsoft'],['Equities','NASDAQ:NVDA','NVIDIA'],['Equities','NASDAQ:TSLA','Tesla'],['Equities','NASDAQ:NFLX','Netflix'],['Equities','NASDAQ:AMZN','Amazon'],['Equities','NASDAQ:GOOGL','Alphabet'],['Equities','ASX:BHP','BHP Australia'],
-    ['ETFs','NASDAQ:QQQ','Nasdaq 100 ETF'],['ETFs','AMEX:IWM','Russell 2000 ETF'],['FX','FX:GBPUSD','British pound'],['FX','FX:USDJPY','Japanese yen'],['FX','FX:AUDUSD','Australian dollar'],
-    ['Crypto','COINBASE:ETHUSD','Ether'],['Crypto','COINBASE:SOLUSD','Solana'],['Commodities','NYMEX:CL1!','WTI crude'],['Commodities','COMEX:SI1!','Silver'],['Futures','CME_MINI:NQ1!','E-mini Nasdaq'],['Rates','TVC:US30Y','US 30-year yield']
-  ];
+  const assets = window.OneDeskMarkets;
   const el = id => document.getElementById(id);
   const symbolPattern = /^[A-Z0-9_]{1,24}:[A-Z0-9_.!/-]{1,44}$/;
   function select(group, symbol, name) {
@@ -18,6 +9,7 @@
     el('gdName').textContent = name;
     el('gdSymbol').value = symbol;
     el('gdExternal').href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol);
+    el('tvPaperMarket').href=el('gdExternal').href;
     for (const b of el('gdUniverse').children) b.setAttribute('aria-pressed', String(b.dataset.symbol === symbol));
     // The vendor script runs in an opaque sandbox, without access to local ONE DESK APIs or storage.
     const config = {symbol,interval:'D',allow_symbol_change:true,autosize:true,theme:'dark',style:'1',
@@ -33,7 +25,10 @@
   for (const [group,symbol,name] of assets) {
     const b=document.createElement('button'), label=document.createElement('strong'), ticker=document.createElement('span');
     label.textContent=symbol.split(':').at(-1); ticker.textContent='Loading';ticker.className='gd-price';b.title=name;b.dataset.group=group; b.dataset.symbol=symbol;
-    b.append(label,ticker);b.onclick=()=>select(group,symbol,name);el('gdUniverse').append(b);
+    const title=document.createElement('small');title.textContent=group+' · '+name;
+    b.append(title,label,ticker);b.onclick=()=>{select(group,symbol,name);const paperTicker=group==='Crypto'?symbol.split(':')[1].replace(/USD$/,''):null;
+      if(paperTicker&&Array.from(el('symbol').options).some(o=>o.value===paperTicker)&&el('symbol').value!==paperTicker){el('symbol').value=paperTicker;el('symbol').dispatchEvent(new Event('change'));}
+      el('gdSelectedChart').scrollIntoView({block:'start'});};el('gdUniverse').append(b);
   }
   for(const group of new Set(assets.map(a=>a[0])))el('gdGroup').add(new Option(group,group));
   el('gdGroup').onchange=()=>{for(const b of el('gdUniverse').children)b.hidden=el('gdGroup').value!=='All markets'&&el('gdGroup').value!==b.dataset.group};
@@ -59,11 +54,12 @@
   function workspace(markets) {
     el('gdMarkets').setAttribute('aria-pressed',String(markets));
     el('gdExecution').setAttribute('aria-pressed',String(!markets));
-    el('gdResearch').hidden=!markets;el('gdPaper').hidden=markets;
+    if(!markets)el('manualStation').open=true;el(markets?'gdResearch':'gdPaper').scrollIntoView({block:'start'});
     if(!markets)window.dispatchEvent(new Event('resize'));
   }
+  el('gdPositions').onclick=()=>el('gdBoardOrders').scrollIntoView({block:'start'});
   el('gdMarkets').onclick=()=>workspace(true);el('gdExecution').onclick=()=>workspace(false);
-  if(location.hash && el(decodeURIComponent(location.hash.slice(1)))) workspace(false);
+  if(location.hash)el(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   function expanded(on){
     document.body.classList.toggle('gd-expanded',on);
     el('gdFull').setAttribute('aria-pressed',String(on));

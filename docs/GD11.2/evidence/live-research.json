@@ -1,0 +1,408 @@
+{
+  "runtime": "Local Ollama qwen2.5:7b",
+  "scope": "Disposable trial-only records. No provider keys, owner sessions or personal player data. Attendance is computed by the world pathfinder. Model receipts contain provider-reported usage.",
+  "checkedCase": {
+    "case": "desk-source-1796468368058",
+    "topic": "Does the Coinbase BTC/USD spot snapshot establish a trend or do we need a time series? Quantify what one observed trade and spread can establish, challenge each assumption, and identify the evidence still needed.",
+    "initiator": "rachel",
+    "participants": [
+      "rachel",
+      "alpha"
+    ],
+    "state": "review",
+    "table": "research",
+    "sourceEvidence": [
+      {
+        "id": "coinbase-btc-ticker",
+        "provider": "Coinbase Exchange",
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/ticker",
+        "retrievedAt": "2026-12-05T10:59:57.580Z",
+        "contentSha256": "a041b516ee56db1d17f6acf2ea5879c498d520724d0362520315743e64bd8c82"
+      }
+    ],
+    "chartObservations": [],
+    "tasks": [
+      {
+        "id": "action-b59ce1f8d0f763e33646acf65",
+        "title": "Schedule a shared research session to discuss the assumptions and required data for a more thorough analysis.",
+        "seat": "alpha",
+        "state": "proposed"
+      }
+    ],
+    "report": "33416385-b50d-4e9a-8228-d2767b85cf77",
+    "validated": true,
+    "referral": "board-33416385-b50d-4e9a-8228-d2767b85cf77",
+    "turns": [
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "b71905a153d87efc511df369e4d3670e99b48508268d15466ac00bf283ed1ecf",
+        "id": "6eabdda8-ad60-4fe6-aac5-dbaf8cedddd4",
+        "agent": "rachel",
+        "stage": "partner selection",
+        "usage": {
+          "prompt_tokens": 539,
+          "completion_tokens": 86,
+          "total_tokens": 625
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "dc71525c5e5c5433e37f1778a585a2483cbb088c7324a3dcef8d8ea880c80228",
+        "id": "7a184189-2d8a-4935-a5b8-873e16acb4f1",
+        "agent": "alpha",
+        "stage": "consultation reply",
+        "usage": {
+          "prompt_tokens": 1037,
+          "completion_tokens": 105,
+          "total_tokens": 1142
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "a1f1e574a949580a443f4896b4eda6bcf4f918c75c68c0e4be3dc69b8210d536",
+        "reportReceipt": "da464387-3782-4c72-a877-2887dd278c37",
+        "id": "71e9717b-e4d3-4d79-9905-7de50249e704",
+        "agent": "rachel",
+        "stage": "independent findings",
+        "usage": {
+          "prompt_tokens": 1279,
+          "completion_tokens": 160,
+          "total_tokens": 1439
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "fd591332ed4f62a830cb610a7aad0edf811ad828e6545657d9dcaebc1b34f643",
+        "reportReceipt": "4b1ff0cd-dd75-4af1-9509-427761fedcf9",
+        "id": "fe7e07e4-63e7-453a-8297-9773842e008d",
+        "agent": "alpha",
+        "stage": "independent findings",
+        "usage": {
+          "prompt_tokens": 1279,
+          "completion_tokens": 170,
+          "total_tokens": 1449
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "a3a5fdfbc5806d49c1e47ad7f006044e38d5e3bf3c9ecdcc3d9e472ab318e03a",
+        "reportReceipt": "33336415-1464-474f-8a21-37c7b6e750d0",
+        "id": "bdb1ec01-37bd-4bef-a253-914d3bb909a9",
+        "agent": "alpha",
+        "stage": "cross-examination",
+        "usage": {
+          "prompt_tokens": 1622,
+          "completion_tokens": 173,
+          "total_tokens": 1795
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "50aebdb6dace4f50e7e5c99b4422ee82ae0cda3c59ac5fd1eeccb703b16cc80e",
+        "reportReceipt": "455abec8-af61-42ac-bed5-812eec0132ce",
+        "id": "2de6b83f-c91c-452b-ad90-bb8ee75ce1fd",
+        "agent": "rachel",
+        "stage": "reply and revision",
+        "usage": {
+          "prompt_tokens": 1625,
+          "completion_tokens": 137,
+          "total_tokens": 1762
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "ad82d6c56ce571f71d854e3c424ab67479848ebb6d4eb1f0c08c4ccff62db1af",
+        "reportReceipt": "564e1400-093d-4604-beea-f4d33ae23346",
+        "id": "6a2ee8bb-4567-406b-8f5e-d50732f3df84",
+        "agent": "rachel",
+        "stage": "consolidated findings",
+        "usage": {
+          "prompt_tokens": 1946,
+          "completion_tokens": 175,
+          "total_tokens": 2121
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "ea066c4d936965a44da31b27d57fe04474e7018aaa2639a7ba065952ac808c75",
+        "id": "116dd051-cd66-4cae-a3d5-741a7eab6d7c",
+        "agent": "alpha",
+        "stage": "addressed reply",
+        "usage": {
+          "prompt_tokens": 1951,
+          "completion_tokens": 148,
+          "total_tokens": 2099
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 11278,
+      "completion_tokens": 1154,
+      "total_tokens": 12432
+    },
+    "totalAdmissions": 8,
+    "hasUnconfirmedAdmissions": false,
+    "reviewSeatExpiryRecorded": false
+  },
+  "cafeCase": {
+    "case": "table-69e009c1c7b41a4f8ca1bdb2",
+    "topic": "Which conclusions about Apple investment in equipment are supported by current SEC filing metadata, and what would we have to read to assess research spending?",
+    "initiator": "Owner",
+    "participants": [
+      "chairman",
+      "dimon",
+      "jarvis"
+    ],
+    "state": "review",
+    "table": "cafe-east",
+    "sourceEvidence": [
+      {
+        "id": "sec-aapl-filings",
+        "provider": "SEC EDGAR",
+        "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+        "retrievedAt": "2026-12-05T11:30:25.613Z",
+        "contentSha256": "ca5b426d5a337ffab725490acd7d096fdeb0a345e85daa845fcb111101db780a"
+      }
+    ],
+    "chartObservations": [
+      {
+        "symbol": "NASDAQ:AAPL",
+        "range": "1M",
+        "source": "Yahoo Finance",
+        "retrieved": "2026-12-05T11:30:05.083Z",
+        "barCount": 21,
+        "lastBarAt": 1796394600000
+      }
+    ],
+    "tasks": [
+      {
+        "id": "action-8a9aa73d4b90f9d1acf53845d",
+        "title": "Verify the reporting dates against the filed fiscal-year statements.",
+        "seat": "jarvis",
+        "state": "proposed"
+      }
+    ],
+    "report": "d0869922-fbff-4622-b357-1ca51b6e8fd5",
+    "validated": false,
+    "referral": "board-d0869922-fbff-4622-b357-1ca51b6e8fd5",
+    "turns": [
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "47e515e18afb4f1441ece8617ce5722936e54e4c91d4acb55b2027dd4e372070",
+        "reportReceipt": "ef8a26de-3994-4e3d-871b-b0e7a40003f6",
+        "id": "f61ec863-f34f-46af-9d2a-2ee258b8ddca",
+        "agent": "chairman",
+        "stage": "independent findings",
+        "usage": {
+          "prompt_tokens": 2195,
+          "completion_tokens": 114,
+          "total_tokens": 2309
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "3dc7d84c4d9badc3e1df1b5524d370718d8c49ed4455be45600f70026a83ffce",
+        "reportReceipt": "16fc4c50-f35b-4ea2-a1ba-ff1ce843ae46",
+        "id": "0dc94f13-7df7-44c6-96f0-e62967861c3b",
+        "agent": "dimon",
+        "stage": "independent findings",
+        "usage": {
+          "prompt_tokens": 2191,
+          "completion_tokens": 121,
+          "total_tokens": 2312
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "047735ea2f08623b6e6de98f22d378a9872feb8268d524918ad2fb8ab2d43890",
+        "reportReceipt": "adb9f0ef-6d17-4d99-bcaa-8be897b6d34c",
+        "id": "f5bf5af5-fd4e-4ce8-9b67-4b8f7b98cc8d",
+        "agent": "jarvis",
+        "stage": "independent findings",
+        "usage": {
+          "prompt_tokens": 2177,
+          "completion_tokens": 94,
+          "total_tokens": 2271
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "f56ab8c670991e4a48c7df894790222af9acfbc201bd23e5009f5db4a1abf3ad",
+        "reportReceipt": "6f9db4f1-0591-4189-b46f-65be7ca46c78",
+        "id": "6a0fdbc5-d3d7-43d4-9261-85cc649e3e79",
+        "agent": "dimon",
+        "stage": "cross-examination",
+        "usage": {
+          "prompt_tokens": 2541,
+          "completion_tokens": 121,
+          "total_tokens": 2662
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "030e44abc8b5e0540716ddab8bc5c2dd612af36ed7eb9db9520c16efde162689",
+        "reportReceipt": "39749e46-c999-4852-b6bb-ba9fcba1f775",
+        "id": "a0938862-4a15-405f-a11b-315e5931032e",
+        "agent": "chairman",
+        "stage": "reply and revision",
+        "usage": {
+          "prompt_tokens": 2444,
+          "completion_tokens": 111,
+          "total_tokens": 2555
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "f3feec2c06d595b13f2386443c98eece68ab77a015d61e52d3a0d2aca59ae82d",
+        "reportReceipt": "2e3c3058-f55b-4f2c-b799-570ee8a97978",
+        "id": "3df4450c-050c-43ae-ae9a-c844cc4aca75",
+        "agent": "dimon",
+        "stage": "consolidated findings",
+        "usage": {
+          "prompt_tokens": 2788,
+          "completion_tokens": 122,
+          "total_tokens": 2910
+        }
+      },
+      {
+        "model": "qwen2.5:7b",
+        "status": "returned",
+        "inputHash": "ee81c7cbc6cc7c52d45baa2d2864d78313a2cad5212a4500a0cf6e2d70de320c",
+        "id": "ea8ad7e0-55da-4fc0-a8d2-b8935d44326b",
+        "agent": "dimon",
+        "stage": "addressed reply",
+        "usage": {
+          "prompt_tokens": 2664,
+          "completion_tokens": 117,
+          "total_tokens": 2781
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 17000,
+      "completion_tokens": 800,
+      "total_tokens": 17800
+    },
+    "totalAdmissions": 7,
+    "hasUnconfirmedAdmissions": false,
+    "reviewSeatExpiryRecorded": true
+  },
+  "integratedElapsed": [
+    {
+      "state": "selecting",
+      "seconds": 1.033
+    },
+    {
+      "state": "consulting",
+      "seconds": 2.174
+    },
+    {
+      "state": "answering",
+      "seconds": 12.451
+    },
+    {
+      "state": "planning",
+      "seconds": 13.584
+    },
+    {
+      "state": "assembling",
+      "seconds": 26.097
+    },
+    {
+      "state": "investigating",
+      "seconds": 30.657
+    },
+    {
+      "state": "review",
+      "seconds": 42.058
+    }
+  ],
+  "checkedOwnerFollowUp": {
+    "observationCalls": 0,
+    "referralAndMemory": true
+  },
+  "allResearchTrials": [
+    {
+      "installation": "development trial",
+      "id": "desk-source-1796468193762",
+      "status": "blocked",
+      "admissions": 4,
+      "hasUnconfirmedAdmissions": true,
+      "prompt_tokens": 1680,
+      "completion_tokens": 536,
+      "total_tokens": 2216
+    },
+    {
+      "installation": "development trial",
+      "id": "desk-source-1796468368058",
+      "status": "review",
+      "admissions": 8,
+      "hasUnconfirmedAdmissions": false,
+      "prompt_tokens": 11278,
+      "completion_tokens": 1154,
+      "total_tokens": 12432
+    },
+    {
+      "installation": "development trial",
+      "id": "table-visual-1796468815561",
+      "status": "review",
+      "admissions": 7,
+      "hasUnconfirmedAdmissions": false,
+      "prompt_tokens": 17207,
+      "completion_tokens": 888,
+      "total_tokens": 18095
+    },
+    {
+      "installation": "development trial",
+      "id": "table-9304bb2d8371501f86fdf1bb",
+      "status": "review",
+      "admissions": 7,
+      "hasUnconfirmedAdmissions": false,
+      "prompt_tokens": 21609,
+      "completion_tokens": 1179,
+      "total_tokens": 22788
+    },
+    {
+      "installation": "development trial",
+      "id": "table-ad72ae5ca11b3edf7eeb23e9",
+      "status": "review",
+      "admissions": 7,
+      "hasUnconfirmedAdmissions": false,
+      "prompt_tokens": 21271,
+      "completion_tokens": 1079,
+      "total_tokens": 22350
+    },
+    {
+      "installation": "fresh cumulative installation",
+      "id": "table-69e009c1c7b41a4f8ca1bdb2",
+      "status": "review",
+      "admissions": 7,
+      "hasUnconfirmedAdmissions": false,
+      "prompt_tokens": 17000,
+      "completion_tokens": 800,
+      "total_tokens": 17800
+    }
+  ],
+  "allMeasuredResearchUsage": {
+    "admissions": 40,
+    "prompt_tokens": 90045,
+    "completion_tokens": 5636,
+    "total_tokens": 95681
+  },
+  "paidHermesRequests": 0,
+  "unmeasured": "An incomplete model attempt may have used tokens the provider did not confirm. Reported usage is a lower bound. Chart and public-source network reads are distinct from model calls."
+}

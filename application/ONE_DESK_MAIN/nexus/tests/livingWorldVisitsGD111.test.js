@@ -1,0 +1,33 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os');
+const {createVisits}=require('../institution/world/visits'),{appearance}=require('../institution/world/store');
+const root=path.join(__dirname,'../public');
+const post=(base,p,body,cookie)=>fetch(base+p,{method:'POST',headers:{Origin:base,'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(body)});
+test('Two players join by invitation, keep separate appearances, walk between rooms, chat and finish one shared visit',async t=>{
+ let clock=Date.now();const visits=createVisits({publicRoot:root,directory:os.tmpdir(),networks:()=>['127.0.0.1'],now:()=>clock});t.after(()=>visits.shutdown());
+ const profile={created:true,look:appearance,pos:{room:'town',x:555,y:277}};
+ const open=await visits.start('owner',profile,{mode:'lan',name:'Visitor One'});const u=new URL(open.link),base=u.origin;
+ assert.equal(visits.view('other').active,false);
+ let r=await post(base,'/visit/join',{invite:u.hash.slice(1)});assert.equal(r.status,200);
+ const cookie=r.headers.get('set-cookie').split(';')[0];assert.match(r.headers.get('set-cookie'),/HttpOnly/);
+ assert.equal((await post(base,'/visit/join',{invite:u.hash.slice(1)})).status,403);
+ assert.equal((await fetch(base+'/visit/world')).status,401);
+ assert.equal((await fetch(base+'/api/governance/gd8/session')).status,404);
+ assert.equal((await fetch(base+'/world/art/candy.webp')).status,404);
+ assert.equal((await fetch(base+'/visit/art/candy.webp')).status,401);
+ assert.equal((await fetch(base+'/visit/art/candy.webp',{headers:{Cookie:cookie}})).status,200);
+ r=await post(base,'/visit/profile',{name:'Friend Two',look:{...appearance,hair:5,style:2}},cookie);assert.equal((await r.json()).look.hair,5);
+ const host=visits.hostSync('owner',{pos:{room:'hq',x:400,y:475},event:{id:'host-msg-0001',kind:'chat',text:'Meet me at HQ.'}});
+ assert.equal(host.players.length,2);assert.equal(host.players[0].look.hair,appearance.hair);
+ const guest=await (await post(base,'/visit/sync',{pos:{room:'hq',x:414,y:478},event:{id:'friend-msg-0001',kind:'chat',text:'Here I am.'}},cookie)).json();
+ assert.equal(guest.players.find(p=>p.id==='host').pos.room,'hq');assert.deepEqual(guest.messages.map(m=>m.text),['Meet me at HQ.','Here I am.']);
+ const hostAgain=visits.hostSync('owner',{after:guest.messages[0].id,event:{id:'host-msg-0001',kind:'chat',text:'Meet me at HQ.'}});
+ assert.equal(hostAgain.messages.length,1);assert.equal(hostAgain.players.find(p=>p.id==='friend').pos.x,414);
+ clock+=10001;assert.equal(visits.hostSync('owner',{}).players.find(p=>p.id==='friend').online,false);
+ assert.equal((await (await fetch(base+'/visit/session',{headers:{Cookie:cookie}})).json()).joined,true);
+ assert.equal((await fetch(base+'/visit/profile',{method:'POST',headers:{Origin:'http://unrelated.test',Cookie:cookie,'Content-Type':'application/json'},body:'{}'})).status,403);
+ const next=visits.replace('owner');assert.ok(next.link);assert.equal((await fetch(base+'/visit/world',{headers:{Cookie:cookie}})).status,401);
+ clock+=21*60000;assert.equal((await post(base,'/visit/join',{invite:new URL(next.link).hash.slice(1)})).status,403);
+ visits.stop('owner');assert.equal(visits.view('owner').active,false);assert.equal(visits.hostSync('owner',{}).active,false);
+});
+

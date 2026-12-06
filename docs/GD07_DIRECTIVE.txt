@@ -1,0 +1,365 @@
+MASTER IMPLEMENTATION PROMPT — ONE DESK RESEARCH OPERATING SYSTEM
+
+1. OBJECTIVE
+
+Implement an auditable research operating workflow for One Desk / Luna Desk.
+
+The goal is to connect institutional priorities to accountable research, evidence, independent review and recorded decisions. Do not merely add another dashboard or rewrite agent prompts.
+
+Deliver a working vertical slice:
+
+Priority → research task → evidence → submission → independent review → recorded decision → completion or revision → reopening when warranted.
+
+The CEO must be able to determine:
+  What matters now?
+  Who is accountable?
+  What is blocked?
+  Which claims have evidence?
+  What has passed independent review?
+  Which decisions require the Owner?
+  What changed since the last review?
+
+Implement within the existing architecture wherever practical. Do not assume missing visibility means a capability is missing from the backend.
+
+2. AUTHORITY AND SAFETY BOUNDARIES
+
+Treat this prompt as a requested implementation scope, not proof of production deployment authority, a governance amendment or permission to access private information.
+
+Before making changes, inspect repository instructions, existing permissions, architecture, tests and applicable governance records.
+
+Proceed with reversible development and automated testing only where the execution environment authorises them. Ask for approval before destructive migrations, production deployment, paid services, external messaging or other actions requiring separate permission.
+
+Preserve these institutional boundaries:
+  The human Owner retains ultimate approval authority.
+  Bobby is the public name of the fictional Chairman persona.
+  G-Dragon is the public name of the fictional CEO persona on persistent key dimon.
+  Rachel is CIO; Alex is COO.
+  Preserve persistent identity keys, historical attribution and existing records.
+  There are 29 registered seats; 28 are eligible for ordinary shared research/advisory messaging.
+  Hale remains isolated and unavailable to the shared research runtime.
+  Warden is a governance mechanism, not another registered agent.
+  Detailed reporting lines and delegation are not authorised merely because a role title exists.
+  Live trading, brokerage access, real orders and portfolio changes remain disabled.
+  Paper trading and strategy experiments remain separately gated.
+
+Do not enable autonomous scheduling, additional tools, paid model calls or external communications as a side effect.
+
+Do not expose private conversations or private oversight records through new views, logs, search indexes, exports or agent context.
+
+Institutional snapshots, agent-generated text and user-interface controls must not substitute for authenticated backend authorisation.
+
+3. DISCOVERY BEFORE IMPLEMENTATION
+
+Inspect the actual system and produce a concise implementation map:
+  Existing task, project, evidence, review and decision models.
+  Existing dashboards, APIs and agent integrations.
+  Identity, authentication and authorisation mechanisms.
+  Source-retrieval capabilities and failure handling.
+  Database migration conventions.
+  Test infrastructure and deployment boundaries.
+
+For each requested capability classify it as:
+  Already implemented and verified.
+  Present but incomplete.
+  Missing.
+  Blocked by an approval or integration dependency.
+
+Reuse and extend working components. Avoid duplicate task systems, parallel identity registries or competing sources of truth.
+
+Continue from discovery into implementation unless a genuine blocker prevents safe progress. Do not stop after delivering a plan.
+
+4. SHARED PRIORITY AND RESEARCH QUEUE
+
+Create or extend a persistent queue linking research work to explicit institutional priorities.
+
+Each research task must support:
+  Stable ID and descriptive title.
+  Research question and decision it informs.
+  Linked institutional priority.
+  One accountable research lead.
+  Contributors, if applicable.
+  Independent reviewer assignment.
+  Status, priority and due date.
+  Explicit “not scheduled” state when no due date is set.
+  Expected deliverable and acceptance criteria.
+  Evidence links and dependencies.
+  Blocker details.
+  Created, updated, submitted and completed timestamps.
+  Record version and audit history.
+
+Do not allow shared accountability to obscure the single accountable lead. A reviewer may be assigned later, but must be eligible and distinct from the author before review is accepted.
+
+Configure an initial work-in-progress limit of three active institutional priorities. This is a proposed operating default, not an amendment to the charter:
+  Keep the setting configurable.
+  Require explicit Owner approval before activating the policy in production.
+  Do not delete or silently demote existing priorities.
+  If existing work exceeds the limit, display the conflict and require reconciliation.
+  An authorised exception must record its approver and rationale.
+
+Do not create 28 separate agendas simply because 28 seats are eligible.
+
+5. ENFORCED TASK LIFECYCLE
+
+Use the existing state model if it meets these requirements; otherwise implement equivalent states:
+  Proposed.
+  Approved/queued.
+  In progress.
+  Blocked.
+  Ready for review.
+  Changes requested.
+  Reviewed.
+  Awaiting decision, where required.
+  Completed.
+  Cancelled.
+
+Support reopening with a mandatory reason and preserved history.
+
+Define permitted transitions explicitly and enforce them server-side. A client, direct API call or agent instruction must not bypass them.
+
+Distinguish research completion from approval of a recommendation. A rigorously rejected hypothesis may be valid completed research. A positive review is not permission to trade, publish externally or change a portfolio.
+
+6. EVIDENCE AND RESEARCH SUBMISSION STANDARD
+
+A submission must contain:
+  Research question.
+  Findings and their supporting evidence.
+  Material assumptions.
+  Opposing thesis or strongest contrary evidence.
+  Falsification test.
+  Confidence assessment and limitations.
+  Next verification action, including “none” with justification where appropriate.
+  Accountable lead and record version.
+  Reproducibility materials where quantitative claims are made.
+
+Evidence records must support:
+  Stable ID.
+  Source URL or authorised internal record reference.
+  Publisher or provenance.
+  Publication date when available.
+  Actual retrieval or observation timestamp.
+  Supporting passage, data reference or permitted snapshot.
+  Linked claims.
+  Source type: primary, secondary, discovery lead or other clearly defined category.
+  Retrieval and verification status.
+  Relevant freshness requirements.
+
+Publication, retrieval and event dates are different fields. Unknown dates must remain unknown.
+
+A URL alone does not prove retrieval. A responding provider does not independently validate every claim. A search result is not equivalent to an opened primary source.
+
+Record failed retrievals, unavailable integrations, conflicting evidence and coverage gaps. Never convert these into “no event occurred” or fabricated evidence.
+
+When required current evidence is unavailable:
+  Mark affected claims UNVERIFIED.
+  Display the limitation prominently.
+  Block evidence-dependent completion unless an explicitly permitted, audited exception applies.
+  Never label the output verified or decision-ready solely because an exception was approved.
+
+For quantitative research, retain sufficient provenance to reproduce results: dataset version, code or commit reference, configuration, methodology and test outputs as applicable. Never invent historical runs.
+
+Use approved source integrations only. Do not silently introduce external services or send private institutional material in public search queries.
+
+7. INDEPENDENT REVIEW AND COMPLETION GATES
+
+Implement a structured review record tied to an exact submission version.
+
+Review outcomes:
+  Accepted.
+  Changes requested.
+  Rejected.
+
+The reviewer must assess:
+  Whether the evidence supports the conclusions.
+  Whether assumptions and uncertainty are explicit.
+  Whether contrary evidence is addressed.
+  Whether falsification criteria are meaningful.
+  Whether quantitative results are reproducible, where applicable.
+  Any unresolved limitations.
+
+Prevent self-review, including alternate sessions using the same persistent identity.
+
+A review of an older version must not silently approve a materially revised submission. Conservatively require renewed review after content or evidence changes unless the system has an explicitly defined, auditable non-material-change policy.
+
+Completion must require:
+  The required submission fields.
+  Appropriate evidence or clearly identified unresolved limitations.
+  An accepted independent review of the applicable version.
+  Recorded disposition of material objections.
+  Any required decision or approval.
+  No unresolved blocking condition.
+
+Do not allow an agent to manufacture a reviewer’s consent. If no eligible reviewer is available, surface that blocker.
+
+8. DELEGATION AND BACKEND AUTHORISATION
+
+Create or extend a versioned delegation matrix covering:
+  Proposing and approving priorities.
+  Commissioning research.
+  Assigning and reassigning accountable leads.
+  Assigning reviewers.
+  Submitting reviews.
+  Closing or reopening tasks.
+  Recording and approving decisions.
+  Approving policy exceptions.
+
+Represent separately:
+  Proposed delegation.
+  Owner-approved delegation.
+  Backend-enforced effective permission.
+
+Only effective, authenticated permissions authorise an action.
+
+Do not automatically grant all operational permissions to the CEO, CIO, COO or any adviser. Preserve existing valid permissions; leave new authority inactive pending approval.
+
+The Owner approval workflow must record approver identity, scope, policy version and timestamp. Agent-written text claiming “Owner approved” is not approval.
+
+Test enforcement at the API/service layer, not just by hiding buttons.
+
+9. CEO READ-ONLY OPERATING DASHBOARD
+
+Provide a CEO operating view containing:
+  Active priorities and work-in-progress limit.
+  Accountable lead and next deliverable.
+  Status, due date and overdue flag.
+  Blockers and dependency links.
+  Evidence coverage and freshness warnings.
+  Pending reviews and review age.
+  Changes-requested items.
+  Decisions awaiting the Owner.
+  Reopened work and its reason.
+  Last successful refresh and underlying data timestamp.
+
+Support drill-down into authorised shared records.
+
+Distinguish:
+  No records.
+  Not configured.
+  Permission denied.
+  Integration unavailable.
+  Stale data.
+  Successful retrieval.
+
+Never present an outage as an empty, healthy queue.
+
+Make the dashboard read-only by default. Any later action controls must enforce the delegation matrix.
+
+Generate a CEO summary from actual authorised records:
+  Top priorities.
+  Changes since a specified checkpoint.
+  Delivery and evidence risks.
+  Decisions required.
+  Proposed next actions with accountable leads.
+
+Label proposals as proposals. Every factual status statement must link to its supporting record. Do not invent activity to populate an otherwise empty summary.
+
+10. DECISION AND ESCALATION LOG
+
+Implement durable decision records containing:
+  Decision ID.
+  Question and considered options.
+  Linked task and submission version.
+  Supporting and contrary evidence.
+  Recommendation.
+  Decision-maker and required approval class.
+  Outcome and rationale.
+  Recorded dissent.
+  Decision timestamp.
+  Revisit date or reopening triggers.
+
+Record rejected recommendations and decisions to defer, not only approvals.
+
+Implement an escalation queue for:
+  Missing accountable lead.
+  Overdue or blocked work.
+  Missing independent reviewer.
+  Material evidence conflicts.
+  Unavailable required sources.
+  Permission or governance blockers.
+  Decisions requiring Owner approval.
+
+Use configurable thresholds and deduplication. Internal escalation must not automatically send external messages or activate agents.
+
+Bobby’s independent Chairman role must not become an operational approval shortcut or expose private Chairman–Owner communications.
+
+11. AUDITABILITY, RELIABILITY AND METRICS
+
+Audit material transitions, assignments, evidence changes, review verdicts, decisions, exceptions and permission changes.
+
+Record actor identity, timestamp, affected record/version and the change made. Protect audit history using the system’s established append-only or tamper-evident controls.
+
+Handle retries without duplicate tasks, reviews or decisions. Prevent stale concurrent updates from silently overwriting newer work.
+
+Measure:
+  Active priorities versus limit.
+  Missing accountable leads.
+  Overdue and blocked work.
+  Time awaiting review.
+  Time awaiting decisions.
+  Evidence gaps.
+  Reopened work.
+
+Define each metric and its denominator. These are process diagnostics, not proof of research quality or a leaderboard rewarding message volume.
+
+12. MIGRATION AND EXISTING RECORDS
+
+Use additive, reversible migrations wherever practical.
+
+Preserve IDs, history and attribution. Do not relabel legacy work as reviewed, approved or compliant without evidence.
+
+Mark incomplete historical records explicitly. Exclude them from compliant-completion metrics unless they genuinely meet the standard.
+
+Provide migration and rollback instructions. Test against synthetic or authorised data, never another agent’s private conversations.
+
+13. REQUIRED TESTS AND ACCEPTANCE CRITERIA
+
+Add automated tests proving:
+  Authorised users can access the appropriate shared records.
+  Unauthorised users cannot read or mutate protected records.
+  Hale and private oversight data remain inaccessible through all new paths.
+  Self-review fails.
+  Unapproved delegation fails even through direct API calls.
+  Invalid state transitions fail.
+  Incomplete submissions cannot pass completion gates.
+  Stale reviews cannot approve changed submissions.
+  Rejected hypotheses can complete through valid review and disposition.
+  Retrieval failures produce unavailable/unverified states, not verified findings.
+  Priority limits and approved exceptions behave correctly.
+  Reopening preserves the prior decision and review history.
+  Concurrent updates and retries do not corrupt or duplicate records.
+  Existing identity keys, history and trading restrictions remain intact.
+  Migrations and rollback behave as documented.
+
+Include one synthetic end-to-end demonstration:
+  Create priority and task.
+  Assign accountable lead.
+  Add evidence and submission.
+  Request independent review.
+  Request changes.
+  Revise and accept the correct version.
+  Record the required decision.
+  Complete the task.
+  Reopen it using a recorded trigger.
+  Confirm the dashboard and audit trail reflect every stage.
+
+Clearly label all demonstration data synthetic.
+
+14. DELIVERY STANDARD
+
+Implementation is complete only when the working path is connected across persistence, backend validation, authorisation, UI and tests—not when placeholder screens or prompt text exist.
+
+Run the relevant tests, type checks, linting and builds available in the repository. Report exact commands and actual outcomes. Distinguish passed, failed and not run.
+
+Do not claim production readiness from local tests alone. Do not deploy without separate authority.
+
+Finish with a concise report:
+  Implemented changes and affected files.
+  Verified behaviours and test results.
+  Migration and rollback status.
+  Remaining gaps or failures.
+  Owner approvals required.
+  Deployment status.
+
+If blocked, deliver the safe, functioning subset and identify the precise blocker and next required action. Never say “implemented” when you have only proposed a design, added an unwired screen or written unexecuted tests.
+
+The success criterion is not more agent activity. It is a traceable route from a worthwhile question to an independently reviewed conclusion, with clear responsibility and preserved human control.
+

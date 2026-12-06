@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-05T11:31:32.2127867Z",
+  "seconds": 20.74,
+  "checks": {
+    "dashboard": true,
+    "launcher": "OPEN_ONE_DESK_GD11_2.bat",
+    "brand": true,
+    "checkpoint": true,
+    "worldVersion": "GD11.2",
+    "worldColleagues": 33,
+    "officerService": "one-desk-officer",
+    "officerConnection": "ready"
+  }
+}

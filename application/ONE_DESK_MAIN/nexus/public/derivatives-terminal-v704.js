@@ -30,15 +30,15 @@
   by('tradeOriginSummary').textContent='Recorded orders · '+manual+' manual / '+agent+' agent';
   updateTicket();
  }catch(e){msg('Account status unavailable: '+e.message,true);by('health').textContent='ACCOUNT UNAVAILABLE';by('place').disabled=true;}}
- async function loadQuote(){try{const data=await api('/quote/'+encodeURIComponent(symbol));if(data.symbol!==symbol)return;quote=data;
+ async function loadQuote(){const selected=symbol;try{const data=await api('/quote/'+encodeURIComponent(symbol));if(data.symbol!==symbol)return;quote=data;
   by('mark').textContent=money(data.markPx);by('bid').textContent=money(data.bid);by('ask').textContent=money(data.ask);
   by('funding').textContent=Number.isFinite(data.fundingRate)?(data.fundingRate*100).toFixed(5)+'%':'—';
   by('oi').textContent=Number.isFinite(data.openInterestBase)?price(data.openInterestBase)+' '+symbol:'—';
   by('marketTime').textContent='Observed order book: '+new Date(data.at).toLocaleString()+' · context mark has no exchange timestamp';
   updateTicket();
- }catch(e){quote=null;by('mark').textContent='Unavailable';by('health').textContent='PUBLIC MARKET OFFLINE';by('place').disabled=true;msg('Verified derivatives quote unavailable: '+e.message+'. Paper orders remain blocked.',true);}}
- async function loadCandles(){try{const data=await api('/candles/'+encodeURIComponent(symbol)+'?interval='+encodeURIComponent(interval));bars=data.bars||[];hover=-1;render();}
-  catch(e){bars=[];hover=-1;render();msg('Historical perpetual chart unavailable: '+e.message,true);}}
+ }catch(e){if(selected!==symbol)return;quote=null;by('mark').textContent='Unavailable';by('health').textContent='PUBLIC MARKET OFFLINE';by('place').disabled=true;msg('Verified derivatives quote unavailable: '+e.message+'. Paper orders remain blocked.',true);}}
+ async function loadCandles(){const selected=symbol,period=interval;try{const data=await api('/candles/'+encodeURIComponent(symbol)+'?interval='+encodeURIComponent(interval));if(symbol!==selected||interval!==period)return;bars=data.bars||[];hover=-1;render();}
+  catch(e){if(symbol!==selected||interval!==period)return;bars=[];hover=-1;render();msg('Historical perpetual chart unavailable: '+e.message,true);}}
  const sma=(values,p)=>values.map((_,i)=>i<p-1?null:values.slice(i-p+1,i+1).reduce((a,b)=>a+b,0)/p);
  const ema=(values,p)=>{const a=2/(p+1),out=[];let prev=null;for(let i=0;i<values.length;i++){prev=prev===null?values[i]:a*values[i]+(1-a)*prev;out.push(i<p-1?null:prev);}return out;};
  const rsi=(values,p=14)=>{let gain=0,loss=0;const out=Array(values.length).fill(null);for(let i=1;i<values.length;i++){
@@ -110,6 +110,20 @@
   if(x.reconciliation.status!=='RECONCILED')msg('Ledger integrity discrepancy: '+x.reconciliation.errors.join('; '),true);
   else msg('Financial journal arithmetic reconciles. This does not verify simulated fills, venue funding or profitability.');}
   catch(e){by('auditStatus').textContent='Audit failed';msg('Audit could not run: '+e.message,true);}});
+ let directory=Array.from(by('symbol').options,o=>o.value);
+ function filterContracts(){
+  const term=by('contractFilter').value.trim().toLowerCase();
+  const matches=directory.filter(s=>s.toLowerCase().includes(term));
+  by('symbol').replaceChildren(...[...new Set([symbol,...matches])].map(s=>new Option(s,s,false,s===symbol)));
+ }
+ async function loadDirectory(){
+  try{const data=await api('/markets');directory=data.symbols;filterContracts();
+   by('contractDirectoryStatus').textContent=directory.length+' listed contracts. Choose a contract in the Market selector.'+(data.unavailable.length?' Coverage incomplete: '+data.unavailable.join(', '):'');
+  }catch{by('contractDirectoryStatus').textContent='Market directory unavailable. Retry with Refresh markets. Orders still require a fresh book.';}
+ }
+ by('contractFilter').addEventListener('input',filterContracts);
+ by('marketDirectoryRefresh').addEventListener('click',loadDirectory);
+ loadDirectory();
  preview();updateLimit();render();
  async function first(){if(active)return;active=true;await loadStatus();await Promise.all([loadQuote(),loadCandles()]);pricePoll=setInterval(()=>{void loadQuote();void loadStatus();},10000);chartPoll=setInterval(()=>void loadCandles(),60000);}
  first();window.addEventListener('beforeunload',()=>{clearInterval(pricePoll);clearInterval(chartPoll);});

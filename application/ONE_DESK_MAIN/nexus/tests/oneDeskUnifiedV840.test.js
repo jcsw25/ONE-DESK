@@ -9,13 +9,13 @@ const read=name=>fs.readFileSync(path.join(pub,name),'utf8');
 const html=read('one-desk.html');
 const pageNames=['messaging.html','hourly-meeting-room.html','derivatives-terminal-v704.html'];
 
-test('eight approved primary shortcuts including GD04-C Watchlist and fixed shared nav',()=>{
+test('twenty grouped primary shortcuts including GD04-C Watchlist and fixed shared nav',()=>{
  const nav=html.match(/<nav id="primaryNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];assert.ok(nav);
- assert.equal((nav.match(/<a /g)||[]).length,8);
- for(const [name,href] of [['Command Center','#command'],['Research Committee','#research'],['Watchlist','#watchlist'],['Hourly Meeting Room','#meeting'],['Agent Messenger','#agents'],['JARVIS','#messenger'],['Community','#community'],['Trading Desk','#trading']]){
+ assert.equal((nav.match(/<a /g)||[]).length,21);
+ for(const [name,href] of [['Command Center','#command'],['Research Committee','#research'],['Watchlist','#watchlist'],['Hourly Meeting Room','#meeting'],['Agent Messenger','#agents'],['JARVIS','#messenger'],['Hale','#hale'],['Community','#community'],['Trading Terminal','#trading']]){
   assert.ok(nav.includes(name));assert.ok(nav.includes(`href="${href}"`));
  }
- assert.doesNotMatch(nav,/Performance|System &amp; Operations|Legacy/);
+ assert.match(nav,/Performance (?:&amp;|&) Learning/);assert.equal((nav.match(/class="nav-group"/g)||[]).length,5);assert.doesNotMatch(nav,/Legacy/);
  assert.equal((html.match(/id="primaryNav"/g)||[]).length,1);
 });
 test('research and meeting are two views of the same durable institution, not duplicate services',()=>{

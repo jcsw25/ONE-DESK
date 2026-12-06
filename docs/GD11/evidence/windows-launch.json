@@ -1,0 +1,20 @@
+{
+  "install": "gd11-launchcheck",
+  "checkedAt": "2026-12-04T14:44:27.6763056Z",
+  "seconds": 16.53,
+  "isolatedPorts": [
+    19185,
+    19186
+  ],
+  "checks": {
+    "dashboard": true,
+    "launcher": "OPEN_ONE_DESK_GD11.bat",
+    "brand": true,
+    "checkpoint": true,
+    "worldVersion": "GD11",
+    "worldColleagues": 33,
+    "officerService": "one-desk-officer",
+    "officerConnection": "ready"
+  },
+  "error": null
+}

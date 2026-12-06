@@ -59,7 +59,7 @@ test('Messaging sidebar and Hermes-powered composer are available while preservi
   const shell=fs.readFileSync(path.join(root,'solar-shell.js'),'utf8');
   assert.match(home,/href="\/messaging\.html"/);
   assert.match(shell,/\['Messaging','\/messaging\.html'/);
-  assert.match(page,/Messaging/);
+  assert.match(page,/Agent Messenger|Messages/);
   assert.match(page,/id="msgContactList"/);
   assert.match(page,/id="msgMessages"/);
   assert.match(page,/id="msgForm"/);

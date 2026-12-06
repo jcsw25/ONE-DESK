@@ -16,7 +16,7 @@ test('Genesis UI uses real backend actions and recognises unverified evidence',(
 });
 test('Permanent dark-teal theme preserved and no white palette injected into Genesis workspace',()=>{
  const css=read('public/one-desk-genesis-v900.css');assert.match(css,/#102631/);assert.match(css,/#0d212d/);assert.match(css,/#63dfca/);assert.doesNotMatch(css,/background:\s*#fff(?:fff)?\b/i);
- const html=read('public/one-desk.html');for(const n of ['Command Center','Research Committee','Hourly Meeting Room','Messenger','Community','Trading Desk'])assert.ok(html.includes(n),n);
+ const html=read('public/one-desk.html');for(const n of ['Command Center','Research Committee','Hourly Meeting Room','Messenger','Community','Trading Terminal'])assert.ok(html.includes(n),n);
 });
 test('Backend mounts actual persistent Genesis service without modifying paper engine or Hermes provider',()=>{
  const server=read('server.js');assert.match(server,/require\('\.\/institution\/genesisV900'\)/);assert.match(server,/genesisV900\.attach/);assert.match(server,/autonomyV830\.hermesAdapter/);

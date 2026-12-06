@@ -6,7 +6,7 @@ const flush=async()=>{for(let i=0;i<14;i++)await new Promise(r=>setImmediate(r))
 function bootstrap(){
  const ids=[...HTML.matchAll(/\bid="([a-zA-Z0-9_-]+)"/g)].map(m=>m[1]);const elements=new Map(),tf=[];let paint=0;
  function make(id){const listeners=new Map(),classes=new Set();
-  const e={id,checked:id==='sma'||id==='ema',hidden:false,disabled:false,value:({symbol:'BTC',orderType:'MARKET',notional:'1000',leverage:'5',stop:'1',take:'2'})[id]||'',
+  const e={id,options:[],replaceChildren(...items){this.options=items;},checked:id==='sma'||id==='ema',hidden:false,disabled:false,value:({symbol:'BTC',orderType:'MARKET',notional:'1000',leverage:'5',stop:'1',take:'2'})[id]||'',
    textContent:'',innerHTML:'',dataset:{},getBoundingClientRect(){return {width:820,height:id==='candles'?330:id==='volume'?65:65}},
    getContext(){return {setTransform(){},clearRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){paint++},fillRect(){paint++},fillText(){paint++},setLineDash(){},
     fillStyle:'',strokeStyle:'',font:'',textAlign:'',lineWidth:1}},
@@ -23,12 +23,12 @@ function bootstrap(){
  const sandbox={document:{getElementById(id){if(!elements.has(id))throw Error('Unknown DOM id '+id);return elements.get(id)},querySelectorAll(selector){if(selector==='[data-tf]')return tf;throw Error('Bad selector '+selector)}},
   window:{devicePixelRatio:1,addEventListener(n,f){winListeners.set(n,f)}},
   fetch:async(url,options={})=>{calls.push({url,options});let value;if(url.endsWith('/status'))value=markets.status;
-   else if(url.includes('/quote/'))value=markets.quote;else if(url.includes('/candles/'))value=markets.candles;
+   else if(url.endsWith('/markets'))value={symbols:['BTC','XRP'],unavailable:[]};else if(url.includes('/quote/'))value=markets.quote;else if(url.includes('/candles/'))value=markets.candles;
    else if(url.endsWith('/audit'))value={reconciliation:{status:'RECONCILED',eventsChecked:5,errors:[]},performance:{provisionalCloses:0,uncertainCloses:0}};
    else if(url.endsWith('/paper/order'))value={order:{id:'paper-123',status:'FILLED'}};
    else if(url.endsWith('/paper/control'))value={enabled:true};else if(url.endsWith('/paper/observe'))value={status:'OBSERVED'};else value={};
    return {ok:true,json:async()=>value};},
-  setInterval:()=>42,clearInterval(){},crypto:{randomUUID:()=> '00000000-0000-4000-8000-000000000001'},confirm:()=>true,console,Number,Date,Math,Promise,encodeURIComponent};
+  Option:class {constructor(text,value){this.text=text;this.value=value;}},setInterval:()=>42,clearInterval(){},crypto:{randomUUID:()=> '00000000-0000-4000-8000-000000000001'},confirm:()=>true,console,Number,Date,Math,Promise,encodeURIComponent};
  vm.createContext(sandbox);vm.runInContext(CODE,sandbox,{filename:'derivatives-terminal-v704.js'});
  return {elements,tf,paint:()=>paint,calls,sandbox};
 }
@@ -46,3 +46,4 @@ test('actual derivatives terminal order and audit buttons dispatch explicit pape
  assert(x.calls.some(c=>c.url.endsWith('/paper/order')&&JSON.parse(c.options.body).confirm==='PAPER ORDER'));
  await x.elements.get('audit').click();await flush();assert.match(x.elements.get('auditStatus').textContent,/RECONCILED/);
 });
+

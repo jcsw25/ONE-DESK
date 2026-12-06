@@ -1,3 +1,14 @@
+# GD14 installation and Hermes
+
+1. Install Node.js 24 and Git for Windows. [Download the Windows trial ZIP](https://github.com/jcsw25/ONE-DESK/releases/download/GD14-RC/ONE_DESK_GD14_WINDOWS_RC.zip), extract it into a new folder and close the previous ONE DESK launcher.
+2. To enable research agents, configure your model provider with `hermes setup`. Check it with `hermes doctor` and `hermes gateway status`. If the gateway is stopped, run `hermes gateway run` and keep its window open.
+3. Launch **OPEN_ONE_DESK_GD14.bat** from the extracted folder. Open **Agent Messenger**, select G-Dragon and send a short question. A completed reply verifies the gateway and model together. Provider charges may apply.
+4. For in-world activities, open **Living World**. The [trial walkthrough](START_HERE_GD14.md) covers Owner access, movement and invitations. The [multiplayer guide](START_HERE_GD13_1.md) covers guest setup and reconnection.
+
+If Hermes discovery fails, follow the [Windows gateway setup](docs/GD11/HERMES.md) and use the GD14 launcher when returning to ONE DESK.
+
+## Archived setup instructions for earlier releases
+
 # GD06-02 quick start
 
 [Download the current Windows ZIP](https://github.com/jcsw25/ONE-DESK/releases/download/GD06-02/ONE_DESK_JARVIS_GD06-02.zip). Install Node.js 24, extract the ZIP into a fresh folder, stop the previous server and launch **OPEN_ONE_DESK_GD06.bat**. The existing Hermes connection steps appear below. For the new local-only pilot see the [Owner manual](docs/GD06_OWNER_MANUAL.md).

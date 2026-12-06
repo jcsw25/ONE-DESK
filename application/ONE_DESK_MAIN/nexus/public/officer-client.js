@@ -3,15 +3,22 @@
 // It never submits the Officer token to the research app on port 3020.
 (() => {
  const $=id=>document.getElementById(id);
- const API='http://127.0.0.1:3041/api/officer/';
- let token='',interval=null;
+ if(document.getElementById('claimForm')&&window.parent!==window)window.parent.postMessage('gd10-hale-station-ready','*');
+ const API=document.getElementById('claimForm')?'/api/officer/':'http://127.0.0.1:3041/api/officer/';
+ let token='',interval=null,epoch=0;
  const fmt=at=>at?new Date(at).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'}):'None recorded';
  async function request(path,{method='GET',body}={}){
-  const r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(12000)});
-  let result=await r.json().catch(()=>({}));if(!r.ok)throw Error(r.status===401?'Incorrect Officer token':result.error||('Officer HTTP '+r.status));return result;
+  const generation=epoch;const r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(path==='chat'?50000:12000)});
+  let result=await r.json().catch(()=>({}));if(generation!==epoch)throw Error("Session changed");if(!r.ok)throw Error(r.status===401?'Incorrect Officer token':result.error||('Officer HTTP '+r.status));return result;
  }
  const add=(parent,tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=String(text);parent.appendChild(n);return n;};
+ const cases=$('haleCaseReview'),caseBody=$('haleCaseRecords');
+ if(cases)cases.ontoggle=async()=>{if(!cases.open)return;caseBody.replaceChildren();try{const data=await request('research-cases');
+  if(!data.cases.length)add(caseBody,'p','', 'No case has been shared for Officer inspection.');
+  for(const c of data.cases){const b=add(caseBody,'button','st-button',c.topic);b.onclick=async()=>{try{const d=await request('research-cases?case='+encodeURIComponent(c.id));caseBody.replaceChildren();add(caseBody,'strong','',d.topic);for(const m of d.messages)add(caseBody,'p','',m.author+' · '+m.text);}catch(e){caseBody.textContent=e.message;}};}
+ }catch(e){caseBody.textContent=e.message;}};
  function disconnected(message){
+  if(cases){cases.open=false;caseBody.replaceChildren();}
   $('officerState').textContent='OFFLINE';$('officerState').className='st-badge st-danger';
   $('haleChatState').textContent='NOT CONNECTED';$('haleConnection').textContent=message;
   $('haleHeartbeat').textContent='No live heartbeat';$('haleInvestigations').textContent='Unavailable';$('haleChecks').textContent='Unavailable';
@@ -29,6 +36,7 @@
   const isolationMessage=s.isolation==='distinct_windows_sid_with_local_acl_preflight'?'Separate Windows SID and restricted directory passed local preflight; full independent security certification remains outstanding.':'Separate process only; Windows OS-level account and ACL separation not verified.';
   $('officerDescription').textContent=healthy?`Hale's separate service is reading the research ledger (${s.observedEvents} event positions observed). Last scan: ${fmt(s.lastScanAt)}. ${isolationMessage}`:`Hale service is reachable, but source status is ${s.sourceStatus}. ${s.sourceError||'Monitoring may be incomplete.'} ${isolationMessage}`;
   $('haleConnection').textContent=`Officer authentication accepted. Signed private log verified: ${s.signedOfficerLog?'yes':'no'}. Checkpoint: ${s.checkpointIntegrity||'unknown'}. ${isolationMessage}`;
+  if(s.world)$('officerDescription').textContent+=' Town audit: '+s.world.state+' · '+(s.world.events??0)+' verified events'+(s.world.discrepancy?' · discrepancy at event '+s.world.discrepancy:'')+'.';
   $('haleConnectForm').hidden=true;$('haleMessage').placeholder='Ask Hale about monitoring, integrity checks or recorded flags';
   $('haleMessage').disabled=false;$('haleSend').disabled=false;$('haleRunCheck').disabled=false;
  }
@@ -48,9 +56,9 @@
   catch(e){disconnected('Officer service disconnected: '+e.message+' — leave START_OFFICER_HALE.bat open.');}
  }
  $('haleConnectForm').addEventListener('submit',async event=>{
-  event.preventDefault();token=$('haleToken').value.trim();$('haleToken').value='';
+  event.preventDefault();epoch++;token=$('haleToken').value.trim();$('haleToken').value='';
   if(interval)clearInterval(interval);
-  try{const s=await request('status');showStatus(s);await refresh();interval=setInterval(refresh,15000);}
+  try{const s=await request('status');showStatus(s);if($('claimForm')){const log=await request('conversation');const host=$('haleConversation');host.replaceChildren();for(const pair of log.messages){for(const [author,msg,cls] of [['Owner',pair.question,'st-hale-owner'],['Officer Hale',pair.reply,'st-hale-reply']]){const bubble=add(host,'div','st-hale-bubble '+cls);add(bubble,'strong','',author);add(bubble,'p','',msg);}}host.scrollTop=host.scrollHeight;}await refresh();interval=setInterval(refresh,15000);}
   catch(e){token='';disconnected('Connection failed: '+e.message+'. Run START_OFFICER_HALE.bat and use OPEN_HALE_TOKEN.bat.');}
  });
  $('haleChatForm').addEventListener('submit',async event=>{
@@ -60,12 +68,14 @@
   const user=add(host,'div','st-hale-bubble st-hale-owner');add(user,'strong','','Owner');add(user,'p','',question);
   field.disabled=true;$('haleSend').disabled=true;
   try{const answer=await request('chat',{method:'POST',body:{text:question}});const reply=add(host,'div','st-hale-bubble st-hale-reply');add(reply,'strong','','Officer Hale');add(reply,'p','',answer.reply);add(reply,'small','',answer.grounding==='model_advisory_not_evidence'?'Local model advisory; verify factual claims':'Grounded in signed Officer status');field.value='';await refresh();}
-  catch(e){const error=add(host,'p','st-auth-error','Officer reply unavailable: '+e.message);setTimeout(()=>error.remove(),9000);}
-  finally{field.disabled=false;$('haleSend').disabled=false;host.scrollTop=host.scrollHeight;}
+  catch(e){if(!token)return;const error=add(host,'p','st-auth-error','Officer reply unavailable: '+e.message);setTimeout(()=>error.remove(),9000);}
+  finally{field.disabled=!token;$('haleSend').disabled=!token;host.scrollTop=host.scrollHeight;}
  });
  $('haleRunCheck').addEventListener('click',async()=>{
   if(!token)return;const button=$('haleRunCheck');button.disabled=true;
-  try{await request('check',{method:'POST',body:{}});await refresh();}catch(e){$('haleConnection').textContent='Manual audit unavailable: '+e.message;}finally{button.disabled=false;}
+  try{await request('check',{method:'POST',body:{}});await refresh();}catch(e){$('haleConnection').textContent='Manual audit unavailable: '+e.message;}finally{button.disabled=!token;}
  });
- disconnected('Start START_OFFICER_HALE.bat in a second terminal, then enter the token shown by OPEN_HALE_TOKEN.bat.');
+ $('haleLock')?.addEventListener('click',()=>{epoch++;token='';clearInterval(interval);$('haleConversation').replaceChildren();$('haleActivity').replaceChildren();$('claimResult').textContent='';$('haleMessage').value='';disconnected('Station locked. Reconnect to view private records.');});
+ $('claimForm')?.addEventListener('submit',async e=>{e.preventDefault();try{if(!token)throw Error('Connect to Hale first');const result=await request('verify',{method:'POST',body:{phrase:e.target.elements.phrase.value}});$('claimResult').textContent=JSON.stringify(result,null,2);}catch(err){$('claimResult').textContent=err.message;}});
+ disconnected('Start START_OFFICER_HALE.bat in a second terminal, then enter the token copied by OPEN_HALE_TOKEN.bat.');
 })();

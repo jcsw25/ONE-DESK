@@ -68,13 +68,19 @@ test('Mission Control renders agent strings as text only; supports full transcri
  const pub=path.join(__dirname,'..','public');const js=fs.readFileSync(path.join(pub,'research-handoffs.js'),'utf8');
  const html=fs.readFileSync(path.join(pub,'mission-control.html'),'utf8');const client=fs.readFileSync(path.join(pub,'mission-control.js'),'utf8');
  assert.ok(js.includes('textContent=String(value)'));assert.ok(!js.includes('innerHTML'));assert.ok(!js.includes('insertAdjacentHTML'));
- assert.ok(html.includes('id="researchHandoffs"'));assert.ok(html.includes('research-handoffs.js'));
- assert.ok(html.includes('not empirical BTC evidence'));assert.ok(client.includes("fetchOwner('/api/governance/research-handoffs')"));
+ const receiptLink=html.match(/href="(\/research-handoffs-preview\.html)"/);
+ assert.ok(receiptLink,'Mission Control links to the archived receipt viewer');
+ const viewer=fs.readFileSync(path.join(pub,receiptLink[1].slice(1)),'utf8');
+ assert.ok(viewer.includes('id="researchHandoffs"'));assert.ok(viewer.includes('research-handoffs.js'));
+ assert.ok(viewer.includes('not empirical BTC evidence'));assert.ok(client.includes("fetchOwner('/api/governance/research-handoffs')"));
 });
 test('no new privileged routes or credentials shipped with pilot',()=>{
  const root=path.join(__dirname,'..');const server=fs.readFileSync(path.join(root,'server.js'),'utf8');
- assert.ok(!server.includes('institution/researchDispatch'));assert.ok(!fs.existsSync(path.join(root,'.owner')));
- assert.ok(!fs.existsSync(path.join(root,'data')));
+ assert.ok(!server.includes('institution/researchDispatch'));
+ // Runtime tests create their own local state. Inspect the distribution's file inventory.
+ const release=JSON.parse(fs.readFileSync(path.join(root,'..','RELEASE_SHA256.json'),'utf8'));
+ assert.ok(Object.keys(release.files).length>100);
+ assert.ok(!Object.keys(release.files).some(p=>/^nexus\/(?:\.owner|data)\//.test(p)));
  const view=fs.readFileSync(path.join(root,'institution','researchHandoffsViewer.js'),'utf8');
  assert.ok(!view.includes('app.post('));assert.ok(!view.includes('app.put('));assert.ok(!view.includes('app.delete('));
 });

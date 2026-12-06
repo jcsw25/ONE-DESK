@@ -1,0 +1,98 @@
+{
+  "id": "committee-1796379953008-eb544518",
+  "agenda": "IonQ (NYSE: IONQ): what do its latest SEC filings actually establish about liquidity, operating cash use and commercial demand? Debate the evidence and the strongest counterargument.",
+  "status": "blocked",
+  "error": "HERMES_AGENT_CHAIRMAN_FAILED: Hermes turn ended with status error",
+  "decision": null,
+  "world": {
+    "running": false,
+    "id": "committee-1796379953008-eb544518",
+    "title": "IonQ (NYSE: IONQ): what do its latest SEC filings actually establish about liquidity, operating cash use and commercial demand? Debate the evidence and the strongest counterargument.",
+    "status": "blocked",
+    "nextAt": null,
+    "participants": [
+      "chairman",
+      "isabel",
+      "lucas",
+      "ethan",
+      "axiom",
+      "victor",
+      "rachel",
+      "dimon"
+    ],
+    "turns": [],
+    "count": 0,
+    "speaker": null,
+    "remark": null,
+    "direction": null
+  },
+  "participants": [
+    "Chairman",
+    "Isabel",
+    "Lucas",
+    "Ethan",
+    "Axiom",
+    "Victor",
+    "Rachel",
+    "Dimon"
+  ],
+  "researchOnly": true,
+  "planned": 10,
+  "used": 1,
+  "scheduled": 0,
+  "attendance": [],
+  "evidence": [
+    {
+      "provider": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IONQ?range=1mo&interval=1d"
+    }
+  ],
+  "turns": [
+    {
+      "name": "Chairman",
+      "phase": "independent",
+      "replyTo": null,
+      "status": "failed",
+      "receipt": false,
+      "sha": null,
+      "characters": 0,
+      "vote": null
+    }
+  ],
+  "timeline": [
+    {
+      "after": 1.9,
+      "id": "committee-1796379953008-eb544518",
+      "worldId": "committee-1796379953008-eb544518",
+      "state": "running",
+      "remarks": 0,
+      "speaker": null,
+      "count": 0,
+      "arrived": 0,
+      "receiptMatches": null
+    },
+    {
+      "after": 7.7,
+      "id": "committee-1796379953008-eb544518",
+      "worldId": "committee-1796379953008-eb544518",
+      "state": "running",
+      "remarks": 0,
+      "speaker": "Bobby",
+      "count": 0,
+      "arrived": 0,
+      "receiptMatches": null
+    },
+    {
+      "after": 11.5,
+      "id": "committee-1796379953008-eb544518",
+      "worldId": "committee-1796379953008-eb544518",
+      "state": "blocked",
+      "remarks": 0,
+      "speaker": null,
+      "count": 0,
+      "arrived": 0,
+      "receiptMatches": null
+    }
+  ],
+  "elapsedSeconds": 11.511
+}

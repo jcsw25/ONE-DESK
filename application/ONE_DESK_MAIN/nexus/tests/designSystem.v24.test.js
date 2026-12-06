@@ -8,7 +8,7 @@ test('historical v24 design remains preserved, and ONE DESK 8.4 consistently ove
  assert.match(css,/--ld-bg:#0a0e13/);assert.match(css,/prefers-reduced-motion/);assert.match(css,/focus-visible/);
  assert.match(css,/@media\(max-width:760px\)/);
  for(const f of pages){const html=read(f);assert.match(html,/data-luna-ui="v24"/);assert.match(html,/href="\/luna-design-v24\.css\?v=24"/);const styles=[...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map(match=>match[0]);
-   assert.match(styles.at(-1),/desk-charcoal\.css/,'The active theme loads last on '+f);
+   assert.match(styles.at(-1),/institution-gd10\.css/,'The cumulative institutional theme loads last on '+f);
    if(html.includes('one-desk-embedded-v840.css')) assert(html.indexOf('luna-design-v24.css')<html.indexOf('one-desk-embedded-v840.css'));
  }
 });

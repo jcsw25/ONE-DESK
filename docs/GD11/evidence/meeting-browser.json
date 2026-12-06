@@ -1,0 +1,18 @@
+{
+  "id": "committee-1796379953008-eb544518",
+  "fromTown": "http://127.0.0.1:18796/one-desk.html#meeting&meeting=committee-1796379953008-eb544518",
+  "transcriptUrl": "http://127.0.0.1:18796/hourly-meeting-room.html?embed=one-desk&meeting=committee-1796379953008-eb544518",
+  "localSourceVisible": true,
+  "checks": [
+    "Town connected",
+    "Created",
+    "Travel map for ONE DESK Headquarters",
+    "ONE DESK Headquarters located",
+    "Inside HQ",
+    "Council record linked",
+    "Same canonical record in the dashboard",
+    "Meeting frame",
+    "Canonical live transcript",
+    "First recorded public contribution"
+  ]
+}

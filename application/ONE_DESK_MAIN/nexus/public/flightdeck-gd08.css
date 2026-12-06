@@ -1,0 +1,81 @@
+/* Living World studio palette. The established attribute also covers standalone and embedded workspaces. */
+html[data-flightdeck] {
+ color-scheme:dark;--night:#181723;--hull:#242130;--instrument:#302b40;--rim:#51485f;
+ --phosphor:#d3b7ff;--signal:#bcb7ff;--caution:#e8bd77;--white:#f6f1fa;--quiet:#c3b9ce;
+ --console-font:Consolas,"Cascadia Mono",monospace;
+}
+html[data-flightdeck] body,html[data-flightdeck] body.ld8,html[data-flightdeck].od840-embed {
+ --desk-ground:var(--night);--desk-surface:var(--hull);--desk-inset:#211f2c;--desk-line:var(--rim);
+ --desk-ink:var(--white);--desk-muted:var(--quiet);--desk-amber:var(--phosphor);
+ --od-bg:var(--night);--od-panel:var(--hull);--od-teal:var(--phosphor);--od-teal-strong:#e6d6ff;
+ --od-text:var(--white);--od-line:var(--rim);--od-muted:var(--quiet);--od-tint:#473753;
+ --bg:var(--night);--panel:var(--hull);--card:var(--instrument);--text:var(--white);--muted:var(--quiet);--line:var(--rim);--gold:var(--phosphor);--accent:var(--phosphor);
+ color:var(--white);background-color:var(--night)!important;font-family:"Segoe UI",system-ui,sans-serif;
+}
+html[data-flightdeck] body,html[data-flightdeck] body.ld8 .workspace {
+ background-image:linear-gradient(90deg,#44365017 1px,transparent 1px),linear-gradient(#44365017 1px,transparent 1px),radial-gradient(ellipse at 86% 0,#342b48 0,transparent 52%)!important;background-size:38px 38px,38px 38px,100% 100%!important;background-color:var(--night)!important;
+}
+html[data-flightdeck] body :is(.rail,.masthead,.bar,.topbar,.foot,.gd-head,.msg-titlebar) {
+ background:linear-gradient(105deg,#282234,#31273f 78%,#45334f)!important;color:var(--white);border-color:var(--rim)!important;
+}
+html[data-flightdeck] body .rail{border-right:1px solid var(--rim);box-shadow:inset -1px 0 #cfbaf120}
+html[data-flightdeck] body .logotype .monogram {color:var(--phosphor);background:#473852;border:1px solid #9882b1;clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,22% 100%,0 78%);border-radius:0}
+html[data-flightdeck] body .logotype strong span{color:var(--phosphor)}
+html[data-flightdeck] body .nav a{color:#ded3e5;border-radius:2px;transition:background-color .12s}
+html[data-flightdeck] body .nav a:is(.active,[aria-current=page]){background:linear-gradient(90deg,#503b69,#352b44)!important;border-color:#8d72a8!important;color:var(--phosphor)!important;box-shadow:inset 3px 0 var(--phosphor)!important}
+html[data-flightdeck] body :is(.pagehead,.hero,.hc-header,.gd-head,.mast,.msg-chat-header){border-bottom:1px solid var(--rim);padding-bottom:.65rem}
+html[data-flightdeck] body :is(h1,h2,h3) {color:var(--white);font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:-.028em}
+html[data-flightdeck] body h1 em{font:inherit;color:var(--phosphor)}
+html[data-flightdeck] body :is(.overline,.eyebrow,.kicker,.hc-overline,.gd-brand,.msg-kicker,.section-label,.masthead small) {font:650 11px/1.45 var(--console-font);letter-spacing:.12em;text-transform:uppercase;color:var(--phosphor)!important}
+html[data-flightdeck] body :is(.card,.panel,.hc-panel,.stat,.callout,.gd-board-orders,.gd-chart,.gd-chat,.gd-universe,.inspection,.room-item,.msg-workspace,.msg-settings-dialog,.ticket,.supervisor,.pd-card,.jarvis-panel,.research-card,.metrics article,.metricbar>div) {
+ background:linear-gradient(130deg,#373041,#2b2636 68%,#272331)!important;border:1px solid var(--rim)!important;border-radius:4px!important;box-shadow:inset 0 1px #e2c9ef13,0 4px 14px #0002!important;
+}
+html[data-flightdeck] body :is(.stat,.gd-head,.safe-mode,.flight-strip,.hc-panel.v63-live) {border-top:2px solid #aa82c7!important}
+html[data-flightdeck] body :is(.stat strong,.metrics strong,.flight-strip strong,.gd-reference strong){font-family:var(--console-font);color:var(--phosphor)!important;font-variant-numeric:tabular-nums}
+html[data-flightdeck] body :is(.msg-inbox,.msg-chat,.msg-messages,.msg-thread,.msg-form,.msg-composer-area,.workflow-row,.workflow-detail,.check,.v63-live-scroll,.flight-values div,.gd-reference article,.msg-chat-header,.utility-grid a){background:#282431!important;border-color:var(--rim)!important;color:var(--white)}
+html[data-flightdeck] body :is(.msg-contact.active,.msg-contact.selected,.msg-contact[aria-current=true],.chosen){box-shadow:inset 3px 0 var(--phosphor);background:#493850!important}
+html[data-flightdeck] body :is(.msg-bubble,.bubble,.hc-speech,.v63-turn){border-color:#5a4b64;background-color:#362e44;color:var(--white)}
+html[data-flightdeck] body :is(.quiet,.hc-icon-btn,.secondary,.msg-sync,.pill,.paper-badge,.gd-head button,.hc-button,.primary-action,button:not([class])) {background-color:#3b3049;border:1px solid #715f82;color:#e8ddeb;border-radius:3px}
+html[data-flightdeck] body :is(.primary-action,.hc-button,button.primary,.gd-head button[aria-pressed=true]){background:#d3b3f1!important;color:#32213c!important;border:1px solid #dcc0fa!important;font-weight:700}
+html[data-flightdeck] body :is(button,a,summary):hover{filter:brightness(1.12)}
+html[data-flightdeck] body :is(button:disabled,input:disabled){opacity:.56;cursor:not-allowed}
+html[data-flightdeck] body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background:#201d2b!important;color:var(--white)!important;border:1px solid #635570;border-radius:3px;accent-color:var(--phosphor)}
+html[data-flightdeck] body :is(a,summary){color:#dfc8f2}
+html[data-flightdeck] body :is(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--signal)!important;outline-offset:2px}
+html[data-flightdeck] body input[aria-invalid=true]{border-color:var(--caution)!important;box-shadow:0 0 0 1px var(--caution)}
+html[data-flightdeck] body table th{background:#372d43!important;color:#dbbee9!important;font:650 11px/1.4 var(--console-font);letter-spacing:.04em}
+html[data-flightdeck] body table td{border-color:#473d52;font-variant-numeric:tabular-nums}
+html[data-flightdeck] body :is(.muted,.hint,.empty,.hero p,.msg-composer-note){color:var(--quiet)}
+html[data-flightdeck] body :is(.hc-alert,.alert[role=alert],#bracketIssues,#flightResult){color:#ffcf8d}
+html[data-flightdeck] body [data-page-guide],html[data-flightdeck] body .gd-guide{background:#302838;border-color:#5f4e69}
+html[data-flightdeck] body #gdUniverse button[aria-pressed=true]{background:#513961!important;color:#ead5ff!important;box-shadow:inset 3px 0 var(--phosphor)}
+html[data-flightdeck] body .flight-strip {background:linear-gradient(95deg,#442f4c,#2f283c)!important}
+html[data-flightdeck] body :is(.gd-head,.masthead){background-image:linear-gradient(110deg,#33273e,#372c45 70%,#483551)!important}
+html[data-flightdeck] body ::selection{background:#795893;color:#fff}
+@media(max-width:680px){html[data-flightdeck] body .pagehead{gap:.6rem}html[data-flightdeck] body .flight-strip div{min-width:0}html[data-flightdeck] body .flight-values{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}}
+@media(prefers-reduced-motion:reduce){html[data-flightdeck] body .nav a{transition:none}}
+html[data-flightdeck] body :is(.od-guide,.guide-fold){background:#2f293b!important;border:1px solid #584962;border-radius:4px}
+html[data-flightdeck] body :is(.od-guide summary,.guide-fold summary,.od-guide li:before,#topicList strong){color:var(--phosphor)!important}
+html[data-flightdeck] #singleBracket{display:grid;grid-template-columns:repeat(4,minmax(80px,150px));gap:8px 14px;padding:12px 16px;margin:12px 0;border:1px solid var(--rim);background:#24202d}
+html[data-flightdeck] #singleBracket[hidden]{display:none}
+html[data-flightdeck] #singleBracket label{display:grid;gap:4px;font:600 11px/1.4 var(--console-font);color:var(--quiet)}
+html[data-flightdeck] #singleBracket label input{box-sizing:border-box;width:100%;padding:7px 9px;font:600 15px var(--console-font)}
+html[data-flightdeck] #singleBracket :is(p,button){grid-column:1/-1;margin:0;justify-self:start}
+html[data-flightdeck] #singleBracket legend{color:var(--phosphor);padding:0 6px}
+html[data-flightdeck] #bracketIssues:empty{display:none}
+html[data-flightdeck] :is(#gd8Remember,#gd8Lock,#bracketDefaults){padding:6px 9px}
+@media(max-width:650px){html[data-flightdeck] #singleBracket{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html[data-flightdeck] body .logotype .monogram{clip-path:none;border-radius:10px}
+html[data-flightdeck] body :is(.card,.panel,.hc-panel,.stat,.callout,.gd-chart,.gd-chat,.gd-universe,.msg-workspace,.ticket,.jarvis-panel,.research-card){border-radius:10px!important}
+html[data-flightdeck] body .nav a{border-radius:8px}
+html[data-flightdeck] body.ld8 .rail{background:#f5f0fb!important;color:#372d42;border-color:#cfc1da!important}
+html[data-flightdeck] body.ld8 .rail :is(.logotype strong,.nav a,.nav-group summary,.subnav a,.rail-bottom summary){color:#4d3e5c}
+html[data-flightdeck] body.ld8 .rail .logotype :is(span,small){color:#745589}
+html[data-flightdeck] body.ld8 .rail .monogram{color:#644789;background:#e6d7f4;border-color:#c2aeda}
+html[data-flightdeck] body.ld8 .rail .nav a:is(.active,[aria-current=page]){background:#e4d8f4!important;color:#52396d!important;box-shadow:inset 3px 0 #81629e!important;border-color:#c8b3d8!important}
+html[data-flightdeck] body.ld8 .rail .nav a:hover{background:#ede6f5}
+html[data-flightdeck] body.ld8:has(#view-world:not([hidden])) .workspace{background:#e8e3ee!important}
+html[data-flightdeck] #main:has(#view-world:not([hidden])){padding:0;max-width:none;width:100%}
+html[data-flightdeck] #view-world:not([hidden]){padding:0;width:100%;max-width:none;margin:0}
+html[data-flightdeck] #townFrame{border-radius:0!important;border:0!important;vertical-align:top}

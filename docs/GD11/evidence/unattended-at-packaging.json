@@ -1,0 +1,2164 @@
+{
+  "startedAt": "2026-12-04T10:16:09.049Z",
+  "asOf": "2026-12-04T14:44:13.525Z",
+  "elapsedSeconds": 16084,
+  "targetHours": 24,
+  "complete": false,
+  "reason": "Observation in progress",
+  "successfulSamples": 269,
+  "failedSamples": 0,
+  "polls": [
+    {
+      "at": "2026-12-04T10:16:09.050Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 0
+    },
+    {
+      "at": "2026-12-04T10:17:09.108Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:18:09.198Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:19:09.236Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:20:09.257Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:21:09.272Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:22:09.296Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:23:09.314Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:24:09.323Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:25:09.339Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:26:09.358Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:27:09.370Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:28:09.391Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:29:09.405Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:30:09.419Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:31:09.445Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:32:09.464Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:33:09.476Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:34:09.488Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:35:09.502Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:36:09.517Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:37:09.530Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:38:09.548Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:39:09.562Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:40:09.579Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:41:09.587Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:42:09.602Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:43:09.623Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:44:09.630Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:45:09.638Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:46:09.651Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:47:09.666Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:48:09.677Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:49:09.697Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:50:09.704Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:51:09.715Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:52:09.729Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:53:09.746Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:54:09.803Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:55:09.818Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:56:09.836Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:57:09.848Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:58:09.865Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T10:59:09.883Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:00:09.897Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:01:09.914Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:02:09.924Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:03:09.940Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:04:09.955Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:05:09.971Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:06:09.986Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:07:09.999Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:08:10.017Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:09:10.033Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:10:10.045Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:11:10.057Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:12:10.072Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:13:10.090Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:14:10.098Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:15:10.115Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:16:10.126Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:17:10.146Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:18:10.167Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:19:10.183Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:20:10.202Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:21:10.213Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:22:10.226Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:23:10.244Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:24:10.258Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:25:10.277Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:26:10.287Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:27:10.332Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:28:10.352Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:29:10.361Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:30:10.373Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:31:10.390Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:32:10.411Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:33:10.433Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:34:10.449Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:35:10.463Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:36:10.481Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:37:10.503Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:38:10.518Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:39:10.533Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:40:10.545Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:41:10.561Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:42:10.582Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:43:10.590Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:44:10.600Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:45:10.621Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:46:10.642Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:47:10.663Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:48:10.675Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:49:10.696Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:50:10.714Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:51:10.733Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:52:10.742Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:53:10.756Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:54:10.775Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:55:10.787Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:56:10.807Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:57:10.822Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:58:10.838Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T11:59:10.863Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:00:10.884Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:01:10.899Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:02:10.908Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:03:10.922Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:04:10.933Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:05:10.955Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:06:10.974Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:07:10.995Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:08:11.006Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:09:11.022Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:10:11.033Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:11:11.048Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:12:11.064Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:13:11.085Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:14:11.097Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:15:11.113Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:16:11.138Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:17:11.156Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:18:11.168Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:19:11.180Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:20:11.200Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:21:11.211Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:22:11.218Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:23:11.238Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:24:11.250Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:25:11.267Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:26:11.280Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:27:11.300Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:28:11.316Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:29:11.332Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:30:11.355Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:31:11.373Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:32:11.387Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:33:11.397Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:34:11.408Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:35:11.418Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:36:11.439Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:37:11.461Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:38:11.472Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:39:11.485Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:40:11.504Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:41:11.514Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:42:11.527Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:43:11.538Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:44:11.553Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:45:11.567Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:46:11.588Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:47:11.600Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:48:11.614Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:49:11.621Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:50:11.641Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:51:11.663Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:52:11.674Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:53:11.695Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:54:11.711Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:55:11.725Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:56:11.739Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:57:11.750Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:58:11.765Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T12:59:11.780Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:00:11.801Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:01:11.810Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:02:11.822Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:03:11.841Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:04:11.943Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:05:11.960Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:06:11.976Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:07:11.996Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:08:12.016Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:09:12.037Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:10:12.051Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:11:12.072Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:12:12.084Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:13:12.103Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:14:12.125Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:15:12.142Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:16:12.152Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:17:12.159Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:18:12.187Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:19:12.198Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:20:12.212Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:21:12.225Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:22:12.242Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:23:12.257Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:24:12.266Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:25:12.278Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:26:12.290Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:27:12.303Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:28:12.324Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:29:12.337Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:30:12.349Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:31:12.369Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:32:12.390Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:33:12.412Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:34:12.429Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:35:12.449Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:36:12.467Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:37:12.488Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:38:12.502Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:39:12.520Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:40:12.535Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:41:12.552Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:42:12.573Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:43:12.584Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:44:12.600Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:45:12.614Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:46:12.638Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:47:12.648Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:48:12.669Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:49:12.683Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:50:12.702Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:51:12.722Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:52:12.744Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:53:12.755Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:54:12.766Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:55:12.778Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:56:12.800Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:57:12.819Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:58:12.832Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T13:59:12.844Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:00:12.854Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:01:12.867Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:02:12.877Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:03:12.889Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:04:12.911Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:05:12.934Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:06:12.954Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:07:12.972Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:08:12.987Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:09:12.998Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:10:13.012Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:11:13.028Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:12:13.045Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:13:13.065Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:14:13.076Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:15:13.094Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:16:13.113Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:17:13.133Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:18:13.153Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:19:13.166Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:20:13.189Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:21:13.209Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:22:13.225Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:23:13.233Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:24:13.247Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:25:13.266Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:26:13.280Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:27:13.301Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:28:13.316Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:29:13.334Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:30:13.344Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:31:13.355Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:32:13.375Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:33:13.387Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:34:13.397Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:35:13.407Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:36:13.419Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:37:13.437Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:38:13.447Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:39:13.473Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:40:13.483Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:41:13.491Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:42:13.506Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:43:13.514Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    },
+    {
+      "at": "2026-12-04T14:44:13.522Z",
+      "ok": true,
+      "colleagues": 33,
+      "meeting": "No meeting recorded",
+      "worldIssue": null,
+      "environmentObjects": 1
+    }
+  ]
+}

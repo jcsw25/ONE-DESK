@@ -100,6 +100,9 @@ test('Independent HTTP service rejects main Owner token, cross-origin requests a
   const s=await r.json();assert.equal(s.signedOfficerLog,true);assert.equal(s.isolation,'separate_process_only_windows_acl_not_verified');
   r=await fetch(base+'/api/officer/chat',{method:'POST',headers:{Authorization:'Bearer '+f.token,'Content-Type':'application/json'},body:JSON.stringify({text:'How many checks are recorded?'})});
   assert.equal(r.status,200);assert.match((await r.json()).reply,/check/i);
+  assert.equal((await get('/api/officer/conversation')).status,401);
+  const history=await (await get('/api/officer/conversation',f.token)).json();assert.equal(history.messages.at(-1).question,'How many checks are recorded?');
+  const station=await get('/');assert.match(await station.text(),/id="claimForm"/);assert.match(station.headers.get('content-security-policy'),/frame-ancestors/);
   r=await fetch(base+'/api/officer/check',{method:'POST',headers:{Authorization:'Bearer '+f.token,'Content-Type':'application/json'},body:'{}'});assert.equal(r.status,200);
   assert.equal(f.officer.verifyLog().healthy,true);
  }finally{await svc.stop();f.cleanup();}

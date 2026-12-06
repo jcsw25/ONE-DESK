@@ -4,6 +4,10 @@ const http=require('node:http');
 const path=require('node:path');
 const {create}=require('./officerCore');
 const {assessIsolation}=require('./officerIsolation');
+const discovery=require('./officerStationGD10');
+const deskPort=Number(process.env.PORT||3020);
+const allowedPorts=[3020,3024,...(Number.isInteger(deskPort)&&deskPort>0&&deskPort<=65535?[deskPort]:[])];
+const parents=[...new Set(allowedPorts.flatMap(p=>['http://localhost:'+p,'http://127.0.0.1:'+p]))];
 const PORT=Number(process.env.LUNA_OFFICER_PORT||3041);
 const ADDRESS='127.0.0.1';
 const ORIGINS=new Set(['http://127.0.0.1:3020','http://localhost:3020']);
@@ -24,15 +28,22 @@ function service({core,port=PORT}={}){
  const handler=async(req,res)=>{
   const origin=req.headers.origin;
   // CORS never grants an unrelated website access to the Officer token.
-  if(origin&&!ORIGINS.has(origin))return send(res,403,{error:'Origin not permitted'});
+  if(origin&&origin!=='http://'+req.headers.host&&!ORIGINS.has(origin))return send(res,403,{error:'Origin not permitted'});
   if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');res.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS');}
   if(req.method==='OPTIONS'){res.statusCode=204;return res.end();}
   if(!['127.0.0.1','::ffff:127.0.0.1','::1'].includes(req.socket.remoteAddress))return send(res,403,{error:'Loopback only'});
   if(!['127.0.0.1','localhost'].includes(String(req.headers.host||'').split(':')[0]))return send(res,403,{error:'Local Host required'});
+  if(req.method==='GET'&&req.url===discovery.endpoint)return send(res,200,discovery.marker);
+  const assets={'/':['hale-station.html','text/html'],'/station.css':['hale-station.css','text/css'],'/flight.css':['public/flightdeck-gd08.css','text/css'],'/officer.js':['public/officer-client.js','application/javascript'],'/hale.webp':['public/agent-avatars/hale.webp','image/webp']};
+  if(req.method==='GET'&&Object.hasOwn(assets,req.url)){
+   const [file,mime]=assets[req.url];res.setHeader('Content-Type',mime);res.setHeader('Cache-Control','no-store');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors "+parents.join(" ")+"; base-uri 'none'; form-action 'self'");return res.end(require('node:fs').readFileSync(path.join(__dirname,file)));
+  }
   if(!req.url.startsWith('/api/officer/'))return send(res,404,{error:'Unknown endpoint'});
   try{engine.requireOwner(String(req.headers.authorization||'').replace(/^Bearer /,''));}catch{return send(res,401,{error:'Independent Officer Owner token required'});}
   try{
-   if(req.method==='GET'&&req.url==='/api/officer/status')return send(res,200,engine.status());
+   if(req.method==='GET'&&req.url.split('?')[0]==='/api/officer/research-cases')return send(res,200,require('./institution/world/officer-case-read').inspect(path.join(__dirname,'data/gd06/research.sqlite'),new URL(req.url,'http://localhost').searchParams.get('case')));
+   if(req.method==='GET'&&req.url==='/api/officer/conversation')return send(res,200,{messages:engine.conversation()});
+   if(req.method==='GET'&&req.url==='/api/officer/status')return send(res,200,{...engine.status(),world:engine.worldAudit?engine.worldAudit(path.join(__dirname,'data/gd11/world.sqlite')):require('./institution/world/officer-read').inspect(path.join(__dirname,'data/gd11/world.sqlite'))});
    if(req.method==='GET'&&req.url.startsWith('/api/officer/activity'))return send(res,200,{entries:engine.activity()});
    if(req.method==='POST'&&['/api/officer/chat','/api/officer/verify','/api/officer/check'].includes(req.url)){
     let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>5000)return send(res,413,{error:'Request too large'});}
@@ -66,7 +77,7 @@ function service({core,port=PORT}={}){
    engine.scan();
    scanner=setInterval(()=>engine.scan(),15000);scanner.unref?.();
    // Service heartbeat is a live HTTP response; an absent process cannot fake it.
-   heartbeat=setInterval(()=>engine.verifyLog(),30000);heartbeat.unref?.();
+   heartbeat=setInterval(()=>{const verified=engine.verifyLog();if(verified.healthy&&engine.worldAudit)engine.worldAudit(path.join(__dirname,'data/gd11/world.sqlite'));},30000);heartbeat.unref?.();
    scheduleNextSpot();
    return {address:server.address(),engine};
   },

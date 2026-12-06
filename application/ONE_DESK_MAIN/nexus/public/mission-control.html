@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html data-flightdeck="gd08" lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e13"><title>ONE DESK / Mission Control</title>
-<link rel="stylesheet" href="/studio.css"><script src="/studio.js" defer></script>
+<link rel="stylesheet" href="/studio.css"><script src="/studio.js" defer></script><script src="/live-readiness.js" defer></script>
 <link rel="stylesheet" href="/core-ui-v706.css?v=706"><script defer src="/core-ui-v706.js?v=706"></script>
 <link rel="stylesheet" href="/luna-design-v24.css?v=24">
-<link rel="stylesheet" href="/guides-gd05.css"><link rel="stylesheet" href="/desk-charcoal.css"><script defer src="/guides-gd05.js"></script></head>
+<link rel="stylesheet" href="/guides-gd05.css"><link rel="stylesheet" href="/desk-charcoal.css"><script defer src="/guides-gd05.js"></script><link rel="stylesheet" href="/flightdeck-gd08.css"><link rel="stylesheet" href="/institution-gd10.css"></head>
 <body data-luna-ui="v24">
 <div class="app-shell">
 <aside class="sidebar" aria-label="Main navigation">
@@ -36,6 +36,15 @@
       <section class="card systems"><div class="section-header"><div><div class="eyebrow muted">REAL SYSTEM STATUS</div><h2>Services & boundaries</h2></div><button class="refresh" id="refreshStatus" title="Refresh now">↻ Refresh</button></div><div class="system-list"><div class="system-row"><span class="sys-icon">◈</span><div><strong>Hermes connection</strong><small>Authenticated read-only local diagnostic</small></div><span id="serviceHermes" class="status-pill neutral">Checking</span></div><div class="system-row"><span class="sys-icon">◉</span><div><strong>Agent replies</strong><small>Requires authorised Hermes gateway setup</small></div><span id="serviceCalls" class="status-pill neutral">Checking</span></div><div class="system-row"><span class="sys-icon">◱</span><div><strong>Public data mode</strong><small>Real/delayed/unavailable shown without substitution</small></div><span id="serviceData" class="status-pill neutral">Checking</span></div><div class="system-row"><span class="sys-icon">▧</span><div><strong>Broker execution</strong><small>No model-initiated live orders</small></div><span class="status-pill off">OFF</span></div></div><p class="system-note" id="systemNote">Service labels reflect observed endpoints or explicit configuration—not invented agent activity.</p></section>
       <section class="card evidence"><div class="section-header"><div><div class="eyebrow muted">RESEARCH QUALITY</div><h2>Evidence over activity</h2></div><span class="evidence-icon">✳</span></div><div class="evidence-body"><span class="stage-tag">STAGED CASE STUDY</span><h3>BTC volatility research protocol</h3><p>Rachel → Alpha → Sigma → Rachel. Four recorded model turns; methodological disagreement preserved.</p><div class="evidence-divider"></div><div class="evidence-line"><span>Source lineage</span><strong>Local pilot transcript</strong></div><div class="evidence-line"><span>Empirical backtest</span><strong class="dim">Not performed</strong></div><div class="evidence-line"><span>Broker execution</span><strong class="dim">Disabled</strong></div><a href="/research-handoffs-preview.html" class="evidence-link">Inspect archived receipts <span>↗</span></a></div></section>
     </div>
+    <section id="liveReadiness" class="card systems" aria-label="Connection details">
+      <details><summary>Check local model and quote connections</summary>
+        <div class="system-row"><strong>Data mode</strong><span id="lunaMode">Checking…</span></div>
+        <div class="system-row"><strong>Local model</strong><span id="lunaModel">Checking…</span></div>
+        <div class="system-row"><strong>Observed quotes</strong><span id="lunaQuotes">Checking…</span></div>
+        <button class="refresh" id="lunaProbe" type="button">Test local model reply</button>
+        <p id="lunaProbeResult" role="status" aria-live="polite"></p>
+      </details>
+    </section>
     <footer class="bottomline"><span>◈ ONE DESK <b>STUDIO</b> <i>·</i> v7.0.6</span><span id="lastChecked">Not yet connected</span><span>Private localhost · No live trading</span></footer>
   </main>
 </div>

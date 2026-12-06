@@ -11,14 +11,18 @@ function findIssuer(directory,subject){
  if(distinct.length!==1)return [];
  return inside;
 }
-async function identify(subject){
+async function listedSecurities(){
  if(!directory||Date.now()>expires){
   const response=await fetch('https://www.sec.gov/files/company_tickers_exchange.json',{signal:AbortSignal.timeout(5000)});
   if(!response.ok)throw Error('HTTP '+response.status);
   const {data,fields}=await response.json();const col=k=>fields.indexOf(k);
   if(!Array.isArray(data)||['name','ticker','exchange'].some(k=>col(k)<0))throw Error('Unrecognized directory');
-  directory=data.map(row=>({name:normalize(row[col('name')]),symbol:row[col('ticker')],exchange:String(row[col('exchange')]).toUpperCase()}));expires=Date.now()+86400000;
+  directory=data.map(row=>({name:normalize(row[col('name')]),displayName:row[col('name')],symbol:row[col('ticker')],exchange:String(row[col('exchange')]).toUpperCase()}));expires=Date.now()+86400000;
  }
+ return directory;
+}
+async function identify(subject){
+ const directory=await listedSecurities();
  const matches=findIssuer(directory,subject);
  if(matches.length===1)return matches[0];
  // Some issuers also list warrants. Confirm the common stock's security description before using it.
@@ -32,4 +36,18 @@ async function identify(subject){
  }
  return null;
 }
-module.exports={identify,findIssuer};
+// Verify an operator's reported parent from its own published record. A name in a
+// question is never sufficient evidence of a listing or an executable quote.
+async function operatorReference(subject,request=fetch){
+ if(!/\b(?:simba\s+telecom|tuas\s+limited)\b/i.test(subject))return null;
+ const url='https://support.simba.sg/api/v2/help_center/en-us/articles/5667203186713.json';
+ const response=await request(url,{signal:AbortSignal.timeout(6500)});
+ if(!response.ok)throw Error('SIMBA company record HTTP '+response.status);
+ const {article}=await response.json();
+ const body=String(article?.body||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;|\u00a0/g,' ').replace(/\s+/g,' ');
+ const verified=body.match(/SIMBA Telecom\s+is the primary business entity of\s+(Tuas Limited)\s*\(\s*ASX\s*:\s*([A-Z]{2,5})\s*\)/i);
+ if(!verified||!Number.isFinite(Date.parse(article?.updated_at)))throw Error('The operator document does not establish a dated listed-parent relationship.');
+ return {name:verified[1],exchange:'ASX',symbol:verified[2].toUpperCase(),provider:'SIMBA Telecom',url,reportedAt:article.updated_at,
+  excerpt:'In its corporate profile, SIMBA Telecom identifies '+verified[1]+' (ASX:'+verified[2].toUpperCase()+') as its listed parent. This document supports the reported entity relationship. Current trading status, financial performance and executable price require separate evidence.'};
+}
+module.exports={identify,findIssuer,operatorReference,listedSecurities,normalize};

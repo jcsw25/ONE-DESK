@@ -116,6 +116,7 @@ function create({directory,now=Date.now,onIssue=null,rules=RULES}={}){
   evidence:db.evidence.slice(-100).reverse().map(copy),incidents:db.incidents.slice(-100).reverse().map(copy),
   counters:{verified:db.evidence.filter(x=>x.decision==='VERIFIED').length,rejected:db.evidence.filter(x=>x.decision==='BLOCKED').length,open:db.incidents.filter(x=>x.status==='OPEN').length},
   liveIndependentHermesHale:'NOT_VERIFIED',financialAuthority:'NONE',revision:'GD03-D022'};}
- return {inspect,checked,gate,incident,examine,refer,status,verify,file};
+ function referralIds(){return db.incidents.filter(i=>i.status==='REFERRED'&&i.referral?.jarvisIssueId).map(i=>i.referral.jarvisIssueId);}
+ return {inspect,checked,gate,incident,examine,refer,status,verify,file,referralIds};
 }
 module.exports={create,validateObservation,RULES};

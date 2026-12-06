@@ -29,7 +29,7 @@ const SOURCE_FILES=[
 ];
 const DEFAULT_TESTS=['nexus/tests/genesisV900.test.js','nexus/tests/oneDeskUnifiedV840.test.js'];
 function sydneyParts(date){const p=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(date);return Object.fromEntries(p.filter(v=>v.type!=='literal').map(v=>[v.type,v.value]));}
-function create({root=path.resolve(__dirname,'../..'),directory,genesis,now=Date.now,autoTimer=false,intervalMs=1800000,tests=DEFAULT_TESTS,strategy=null}={}){
+function create({root=path.resolve(__dirname,'../..'),directory,genesis,now=Date.now,autoTimer=false,intervalMs=1800000,tests=DEFAULT_TESTS,strategy=null,localConversation=require("./jarvisConversationGD10").create()}={}){
  if(!genesis||typeof genesis.status!=='function'||typeof genesis.observe!=='function')throw Error('JARVIS_GENESIS_REQUIRED');
  root=path.resolve(root);directory=directory||path.join(root,'nexus','data','jarvis-v016');
  const file=path.join(directory,'jarvis.json');
@@ -143,6 +143,26 @@ function create({root=path.resolve(__dirname,'../..'),directory,genesis,now=Date
   if(db.messages.length>300)db.messages=db.messages.slice(-280);
   store('JARVIS_MESSAGE_RECORDED',{ownerId:user.id,responseId:response.id});return {message:copy(response),status:status()};
  }
+ const currentLocal=new Set();
+ async function localChat({text,model,requestId}={},worldObservation=null){
+  text=clean(text,1600);if(!text)throw Error('Enter a question for JARVIS.');
+  if(typeof requestId!=='string'||!/^[a-f0-9-]{36}$/i.test(requestId))throw Error('Missing chat request ID.');
+  const existing=db.messages.find(m=>m.requestId===requestId&&m.role==='JARVIS');
+  if(existing){if(existing.questionHash!==hash(text)||existing.actualModel!==model)throw Error('Request ID conflict.');return {message:copy(existing),status:status()};}
+  if(currentLocal.size)throw Error('A local JARVIS reply is in progress. Wait for it to finish.');
+  currentLocal.add(requestId);
+  try{
+   const snapshot=status();
+   const context={observedAt:stamp(),...(worldObservation?{livingWorld:worldObservation}:{}),workerRunning:snapshot.workerRunning,monitoringEnabled:snapshot.enabled,lastHealth:snapshot.cycles.health||null,verifiedCandidates:snapshot.genesis.reviewReady,
+    openIssues:snapshot.issues.filter(i=>i.status==='PROPOSED').sort((a,b)=>b.priority-a.priority).slice(0,5).map(({id,title,description,source})=>({id,title,description:description.slice(0,400),source}))};
+   const answer=await localConversation.chat({model,history:snapshot.messages,text,context});
+   const user={id:crypto.randomUUID(),role:'OWNER',text,at:stamp(),requestId};
+   const response={id:crypto.randomUUID(),role:'JARVIS',text:answer.text,at:stamp(),requestId,questionHash:hash(text),verifiedAgentExecution:true,provider:'Local Ollama',actualModel:answer.model,usage:answer.usage,...(worldObservation?{worldObservation:{actor:worldObservation.actor,at:worldObservation.timestamp,state:worldObservation.worldStateHash}}:{})};
+   db.messages.push(user,response);if(db.messages.length>300)db.messages=db.messages.slice(-280);
+   store('LOCAL_CHAT_RECORDED',{requestId,model,questionHash:response.questionHash,responseId:response.id});
+   return {message:copy(response),status:status()};
+  }finally{currentLocal.delete(requestId);}
+ }
  async function ask(text){
   text=clean(text,1600);if(!text)throw Error('JARVIS_EMPTY_MESSAGE');
   if(!strategy)throw Error('JARVIS_STRATEGIC_ENGINE_NOT_CONNECTED');
@@ -169,13 +189,15 @@ function create({root=path.resolve(__dirname,'../..'),directory,genesis,now=Date
  if(!db.audit){historicalAudit();seedEvidenceBacklog();}
  if(autoTimer){timer=setInterval(()=>{try{cycle();}catch(e){db.lastError=clean(e.message,220);store('TIMER_FAILURE',{error:db.lastError});}},Math.max(30000,intervalMs));timer.unref?.();}
  function stop(){stopped=true;if(timer)clearInterval(timer);}
- return {status,send,ask,scan,cycle,plan,releasePreview,historicalAudit,addIssue,setIssue,toggle,stop,file};
+ return {status,send,ask,localChat,listLocalModels:localConversation.list,scan,cycle,plan,releasePreview,historicalAudit,addIssue,setIssue,toggle,stop,file};
 }
 function attach(app,{service}={}){
  if(!service)throw Error('JARVIS_SERVICE_REQUIRED');app.use('/api/jarvis',localOnly);
  const respond=fn=>async(req,res)=>{try{res.set('Cache-Control','no-store');res.json(await fn(req));}catch(error){res.status(409).json({error:clean(error.message,220)});}};
  app.get('/api/jarvis/status',respond(()=>service.status()));
  app.post('/api/jarvis/message',respond(req=>service.send(req.body?.text)));
+ app.get('/api/jarvis/local-models',respond(async()=>({models:await service.listLocalModels()})));
+ app.post('/api/jarvis/local-chat',respond(req=>service.localChat(req.body)));
  app.post('/api/jarvis/ask',respond(req=>service.ask(req.body?.text)));
  app.post('/api/jarvis/scan',respond(req=>service.scan({runTrustedTests:req.body?.runTrustedTests===true})));
  app.post('/api/jarvis/audit',respond(()=>service.historicalAudit()));

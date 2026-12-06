@@ -1,0 +1,97 @@
+{
+  "checks": [
+    "Integrated world opens from ONE DESK dashboard",
+    "World creator and 33 complete agent sprite assets",
+    "Host avatar persisted",
+    "Travel opens for ONE DESK Headquarters",
+    "Modern headquarters reached on foot",
+    "Bobby opens canonical private chat in world",
+    "Clicking the actual G-Dragon sprite opens his conversation",
+    "Two named colleagues added to permanent party panel",
+    "Canonical party thread opens in bottom chat",
+    "HQ has one-time research agenda and Owner control",
+    "Ideas Studio lists contributors and an honest empty board",
+    "JARVIS uses the installed on-device chat model",
+    "Real on-device JARVIS reply in native chat and an overhead balloon",
+    "Host can create a shareable invite using existing Owner access",
+    "A real single-use guest URL is ready",
+    "Independent browser opens guest character creator",
+    "Guest avatar and art load using her own session",
+    "Host sees the independent guest join",
+    "Friends chat stays in the permanent bottom panel",
+    "Host message received in guest browser",
+    "Guest reply received as a speech bubble and chat history",
+    "Host crosses into HQ",
+    "Guest independently travels into host room",
+    "Guest keyboard walk changes her own position",
+    "Guest movement transmitted and visible in host viewport",
+    "Wave interaction reaches the host",
+    "Host high five reaches guest chat and the shared scene",
+    "Guest reconnects to same character without reusing invite",
+    "Mobile guest viewport, chat and joystick fit",
+    "Host has explicit end-visit control",
+    "Guest listener stopped and link withdrawn"
+  ],
+  "errors": [],
+  "shots": [
+    "GD11.1-Town.png",
+    "GD11.1-Headquarters.png",
+    "GD11.1-In-game-chat.png",
+    "GD11.1-Multiplayer-host.png",
+    "GD11.1-Multiplayer-guest.png",
+    "GD11.1-Mobile.png"
+  ],
+  "started": "2026-12-05T09:51:11.986Z",
+  "provider": {
+    "paidHermesRequests": 0,
+    "jarvis": {
+      "provider": "Local Ollama",
+      "model": "llama3.2:3b",
+      "verified": true,
+      "words": 29
+    }
+  },
+  "partyGroup": true,
+  "revoked": true,
+  "result": "passed",
+  "internetRoundTrip": {
+    "timestamp": "2026-12-05T09:45:22.446Z",
+    "scope": "Disposable two-human guest service with empty cast and no ONE DESK database",
+    "checks": [
+      "Verified official helper started and allocated a temporary HTTPS hostname.",
+      "Guest page reachable through the public HTTPS edge.",
+      "Public guest admission, independent character creation, both positions and two-way chat verified."
+    ],
+    "edgeAttempts": {},
+    "result": "passed",
+    "closed": true
+  },
+  "internetBrowser": {
+    "checks": [
+      "Integrated world opens from ONE DESK dashboard",
+      "World creator and 33 complete agent sprite assets",
+      "Host avatar persisted",
+      "Host can create a shareable invite using existing Owner access",
+      "A real single-use guest URL is ready",
+      "Independent browser opens guest character creator",
+      "Guest avatar and art load using her own session",
+      "Host sees the independent guest join",
+      "Friends chat stays in the permanent bottom panel",
+      "Host message received in guest browser",
+      "Guest reply received as a speech bubble and chat history",
+      "Host crosses into HQ",
+      "Guest independently travels into host room",
+      "Guest keyboard walk changes her own position",
+      "Guest movement transmitted and visible in host viewport",
+      "Wave interaction reaches the host",
+      "Host high five reaches guest chat and the shared scene",
+      "Guest reconnects to same character without reusing invite",
+      "Mobile guest viewport, chat and joystick fit",
+      "Host has explicit end-visit control",
+      "Guest listener stopped and link withdrawn"
+    ],
+    "started": "2026-12-05T09:53:13.993Z",
+    "revoked": true,
+    "result": "passed"
+  }
+}

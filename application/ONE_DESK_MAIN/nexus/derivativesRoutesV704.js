@@ -9,6 +9,7 @@ function attach(app,{market=marketModule.create(),paper=paperModule.create(),tim
   quoteFeed:'Public Hyperliquid /info metadata+book; derivatives-referenced fictional orders',
   spotLedger:'UNCHANGED: v7.0.3 /api/terminal-v691; accounts are completely separate',
   exchangeOrders:'DISABLED',fundingSettlement:'NOT VERIFIED',riskModel:'ASSUMED NOT EXCHANGE EQUIVALENT'})));
+ app.get('/api/derivatives-v704/markets',safe(()=>market.markets()));
  app.get('/api/derivatives-v704/quote/:symbol',safe(req=>market.quote(req.params.symbol,{force:true})));
  app.get('/api/derivatives-v704/candles/:symbol',safe(req=>market.candles(req.params.symbol,req.query.interval||'1m')));
  app.get('/api/derivatives-v704/audit',safe(()=>paper.audit()));

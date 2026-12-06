@@ -15,7 +15,12 @@
    const src=iframe.dataset.src;if(!src)return;loaded.add(key);iframe.src=src;
  }
  function sync(){const hash=location.hash.slice(1);
-   if(hash==='meeting')ensureFrame('meeting');
+   const [route,...args]=hash.split('&'),params=new URLSearchParams(args.join('&'));
+   if(route==='meeting'||route==='agents'){
+    const field=route==='meeting'?'meeting':'agent',frame=document.getElementById(page[route]),value=params.get(field);
+    if(value&&value.length<=100&&frame){const src=frame.dataset.src+'&'+field+'='+encodeURIComponent(value);if(frame.getAttribute('src')!==src){loaded.add(route);frame.src=src;}}
+    else ensureFrame(route);
+   }
    if(hash==='agents')ensureFrame('agents');
    if(hash==='community')ensureFrame('community');
    if(hash==='trading')ensureFrame('trading');

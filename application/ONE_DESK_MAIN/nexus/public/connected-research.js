@@ -26,7 +26,7 @@ async function openRecord(){
  by('audit').textContent=JSON.stringify({evidence:r.source,calculation:r.calculation,tasks:r.tasks,decision:r.decision,history:r.events},null,2);
  by('reports').replaceChildren();
  for(const [stage,entry] of Object.entries(r.reports)){
-  const box=document.createElement('details'),head=document.createElement('summary');head.textContent=stage+' · '+({dimon:'G-Dragon',sophia:'Sophia',victor:'Victor'}[entry.ref.seat])+' · v'+entry.ref.version;box.append(head);
+  const box=document.createElement('details'),head=document.createElement('summary');head.textContent=stage+' · '+({dimon:'G-Dragon',sophia:'Sophia',victor:'Kyle'}[entry.ref.seat])+' · v'+entry.ref.version;box.append(head);
   for(const [field,value] of Object.entries(entry.report)){const p=document.createElement('p');p.textContent=field+' · '+(Array.isArray(value)?value.map(x=>x.id+' '+x.text+' ['+x.refs.join(', ')+']').join('\n'):value);box.append(p);}
   by('reports').append(box);
  }

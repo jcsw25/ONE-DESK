@@ -9,10 +9,11 @@ const {write}=require('../persistJSON');
 const {localOnly}=require('../hermesGatewayProbe');
 const ROOT=path.join(__dirname,'..','data','primary-sources-v54');
 const FORMAT='luna-primary-sources-v54-1';
-const SEC_COMPANIES=Object.freeze({'sec-nvda-filings':{cik:1045810,name:'NVIDIA'},'sec-aapl-filings':{cik:320193,name:'Apple'},'sec-msft-filings':{cik:789019,name:'Microsoft'}});
+const SEC_COMPANIES=Object.freeze({'sec-ionq-filings':{cik:1824920,name:'IonQ'},'sec-nvda-filings':{cik:1045810,name:'NVIDIA'},'sec-aapl-filings':{cik:320193,name:'Apple'},'sec-msft-filings':{cik:789019,name:'Microsoft'}});
 const TICKER_ASSETS=Object.freeze({'coinbase-btc-ticker':'BTC','coinbase-eth-ticker':'ETH','coinbase-sol-ticker':'SOL','coinbase-doge-ticker':'DOGE'});
 const sha=x=>crypto.createHash('sha256').update(Buffer.isBuffer(x)||typeof x==='string'?x:JSON.stringify(x)).digest('hex');
 const SOURCES=Object.freeze({
+ 'sec-ionq-filings':Object.freeze({provider:'SEC EDGAR',category:'company-filings',url:'https://data.sec.gov/submissions/CIK0001824920.json',license:'Public filing metadata; filing title and date do not establish business performance.'}),
  'sec-nvda-filings':Object.freeze({provider:'SEC EDGAR',category:'company-filings',url:'https://data.sec.gov/submissions/CIK0001045810.json',license:'Public SEC submissions metadata; form presence does not verify filing contents.'}),
  'sec-aapl-filings':Object.freeze({provider:'SEC EDGAR',category:'company-filings',url:'https://data.sec.gov/submissions/CIK0000320193.json',license:'Apple SEC submissions; form presence does not verify filing contents.'}),
  'sec-msft-filings':Object.freeze({provider:'SEC EDGAR',category:'company-filings',url:'https://data.sec.gov/submissions/CIK0000789019.json',license:'Microsoft SEC submissions; form presence does not verify filing contents.'}),
@@ -27,7 +28,7 @@ function fail(code){const e=Error(code);e.code=code;throw e;}
 function normalize(id,value){
  if(SEC_COMPANIES[id]){
   const company=SEC_COMPANIES[id];
-  if(value?.cik!==company.cik||!value.filings?.recent)fail('SEC_REPORT_SCHEMA_CHANGED');
+  if((!/^[0-9]{1,10}$/.test(String(value?.cik))||Number(value.cik)!==company.cik)||!value.filings?.recent)fail('SEC_REPORT_SCHEMA_CHANGED');
   const q=value.filings.recent;
   if(![q.form,q.filingDate,q.accessionNumber,q.primaryDocument].every(Array.isArray))fail('SEC_REPORT_SCHEMA_CHANGED');
   const n=Math.min(q.form.length,q.filingDate.length,q.accessionNumber.length,q.primaryDocument.length);
@@ -141,3 +142,4 @@ function attach(app,{service,ownerCheck}={}){
  return service;
 }
 module.exports={SOURCES,FORMAT,normalize,retrieve,create,attach};
+

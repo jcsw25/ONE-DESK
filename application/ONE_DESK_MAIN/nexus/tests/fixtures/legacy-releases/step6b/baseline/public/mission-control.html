@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>Luna Desk · Mission Control</title>
+  <link rel="stylesheet" href="/mission-control.css?v=6">
+  <link rel="stylesheet" href="/live-readiness.css">
+  <script src="/mission-control.js?v=6" defer></script>
+  <script src="/officer-client.js" defer></script>
+  <script src="/live-readiness.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="st-header">
+  <a href="/mission-control.html" class="st-brand" aria-label="Luna Desk Mission Control"><span class="st-brand-symbol" aria-hidden="true">✧</span><span>Luna<span class="st-brand-light">Desk</span><small>INTELLIGENCE SYSTEM</small></span></a>
+  <div class="st-header-right">
+    <span class="st-header-status" id="systemStatus" data-status="unknown" role="status"><i aria-hidden="true"></i><span id="systemText">State unavailable</span></span>
+    <button type="button" class="st-security-tab" id="securityTab" aria-controls="securityView" aria-pressed="false"><span aria-hidden="true">⬡</span> Security <span class="st-hale-tag">OFFICER HALE</span></button>
+    <span class="st-owner-pill">OWNER VIEW</span>
+  </div>
+</header>
+<div class="st-layout">
+  <aside class="st-sidebar" aria-label="Main navigation">
+    <div class="st-sidebar-caption">WORKSPACE</div>
+    <a class="st-nav st-active" id="missionNav" href="/mission-control.html" aria-current="page"><span aria-hidden="true">◈</span> Mission Control</a>
+    <a class="st-nav" href="/messaging.html"><span aria-hidden="true">✉</span> Messaging</a>
+    <a class="st-nav" href="/investments.html"><span aria-hidden="true">▤</span> Investments</a>
+    <a class="st-nav" href="/desk.html"><span aria-hidden="true">◇</span> Market Desk</a>
+    <a class="st-nav" href="/forum.html"><span aria-hidden="true">◎</span> Investment Council</a>
+    <a class="st-nav" href="/research.html"><span aria-hidden="true">⌁</span> Research Lab</a>
+    <div class="st-sidebar-caption st-space">RESEARCH &amp; OVERSIGHT</div>
+    <a class="st-nav" href="/pipeline.html"><span aria-hidden="true">▥</span> Data Sources</a>
+    <a class="st-nav" href="/knowledge.html"><span aria-hidden="true">⌕</span> Evidence Library</a>
+    <a class="st-nav" href="/requests.html"><span aria-hidden="true">▧</span> Owner Requests</a>
+    <button type="button" class="st-nav st-nav-button" id="securityNav"><span aria-hidden="true">⬡</span> Security <span class="st-nav-dot" aria-hidden="true"></span></button>
+    <div class="st-sidebar-foot"><span>RESEARCH MODE</span><strong>No trade execution</strong><small>Read-only operational overview</small></div>
+  </aside>
+  <main id="main" class="st-main">
+    <section id="authPanel" class="st-access-tray st-panel" aria-labelledby="authTitle">
+      <div class="st-access-intro"><span class="st-access-lock">◇</span><div><p class="st-kicker">SECURE OWNER WORKSPACE</p><h2 id="authTitle">Connect your Mission Control</h2><p>This dashboard is real, but private metrics remain locked until authenticated.</p></div></div>
+      <form id="authForm"><label for="ownerToken">Owner authentication token</label><div class="st-auth-fields"><input type="password" id="ownerToken" autocomplete="off" spellcheck="false" required placeholder="Paste your local Owner token"><button type="submit" class="st-button">Unlock dashboard ↗</button></div></form>
+      <p class="st-auth-error" id="authError" role="alert"></p><p class="st-access-help">Open <code>OPEN_OWNER_TOKEN.bat</code> on this PC to find the token. Never share it. Use the localhost website, not an HTML file or Google Drive preview.</p>
+    </section>
+    <div id="dashboard">
+      <section id="missionView" aria-labelledby="missionTitle">
+        <div class="st-heading">
+          <div><p class="st-kicker"><span class="st-kicker-mark"></span> COMMAND CENTRE / RESEARCH OPERATIONS · REBUILT INTERFACE</p><h1 id="missionTitle">Mission Control<span class="st-heading-period">.</span></h1><p>One clear view of your agents, their research, the evidence and the decisions awaiting you.</p></div>
+          <div class="st-heading-actions"><span id="lastUpdated">Private data locked · connect to view</span><button class="st-button st-button-secondary" id="refreshBtn" type="button" disabled>↻ Refresh</button></div>
+        </div>
+        <section id="liveReadiness" class="st-live-readiness st-panel" aria-label="Live connections and public quotes" role="status"><div><strong>LIVE CONNECTIONS</strong><p id="lunaMode">Checking data mode…</p></div><div><strong>LOCAL AI MODEL</strong><p id="lunaModel">Checking Ollama…</p></div><div class="st-live-prices"><strong>PUBLIC MARKET PULSE</strong><p id="lunaQuotes">Waiting for public quote feeds…</p></div><button class="st-button st-button-secondary" type="button" id="lunaProbe">Test model reply</button><p class="st-live-readiness-detail" id="lunaProbeResult" aria-live="polite"></p></section>
+        <section class="st-panel st-connections" aria-labelledby="connectionsTitle"><div class="st-section-head"><div><p class="st-kicker">SYSTEM OPERATIONS / ACTIONABLE DIAGNOSTICS</p><h2 id="connectionsTitle">Live connections &amp; fixes</h2></div><span class="st-meta">Owner data · updates every 10 seconds</span></div><div class="st-connections-grid" id="lunaSystemConnections" aria-live="polite"><p class="st-empty">Connect your Owner account to verify services.</p></div></section>
+        <section class="st-summary-strip st-panel" aria-label="Live system overview">
+          <div class="st-summary-title"><span class="st-orbit-mark">✺</span><div><strong>SYSTEM OVERVIEW</strong><small>Authenticated operational state</small></div></div>
+          <div class="st-stat"><div class="st-stat-label">AVAILABLE AGENTS</div><div class="st-stat-value" id="agentCount">—</div><p id="agentNote">Owner access required</p></div>
+          <div class="st-stat"><div class="st-stat-label">RUNNING TASKS</div><div class="st-stat-value" id="taskCount">—</div><p id="taskNote">No session connected</p></div>
+          <div class="st-stat"><div class="st-stat-label">RECOMMENDATIONS</div><div class="st-stat-value" id="recommendationCount">—</div><p id="recommendationNote">Awaiting source records</p></div>
+          <div class="st-stat"><div class="st-stat-label">UNRESOLVED DEBATES</div><div class="st-stat-value" id="debateCount">—</div><p id="debateNote">Not yet connected</p></div>
+          <div class="st-stat"><div class="st-stat-label">OWNER DECISIONS</div><div class="st-stat-value" id="decisionCount">—</div><p id="decisionNote">Not yet connected</p></div>
+          <div class="st-stat"><div class="st-stat-label">DATA HEALTH</div><div class="st-stat-value" id="sourceCount">—</div><p id="sourceNote">Not yet connected</p></div>
+        </section>
+        <div class="st-command-grid">
+          <section class="st-panel st-section st-focus" aria-labelledby="focusTitle"><div class="st-section-head"><div><p class="st-kicker">DECISION INTELLIGENCE</p><h2 id="focusTitle">Pending recommendations</h2></div><a class="st-text-link" href="/investments.html">Investment workbench ↗</a></div><div id="recommendations" class="st-recommendations"><div class="st-empty-decision"><div class="st-empty-sigil">◈</div><strong>Connect your Owner account</strong><p>Saved research recommendations will appear here with evidence, risks and dissenting opinions.</p></div></div></section>
+          <section class="st-panel st-section st-feeds" aria-labelledby="sourcesTitle"><div class="st-section-head"><div><p class="st-kicker">DATA INFRASTRUCTURE</p><h2 id="sourcesTitle">Data health</h2></div><a class="st-text-link" href="/pipeline.html">All feeds ↗</a></div><div id="sources" class="st-list"><p class="st-empty">Connect to view source health and freshness.</p></div></section>
+          <section class="st-panel st-section st-live" aria-labelledby="alertsTitle"><div class="st-section-head"><div><p class="st-kicker">LIVE ACTIVITY / ALERTS</p><h2 id="alertsTitle">Attention required</h2></div><span class="st-counter" id="alertCount">—</span></div><div id="alerts" class="st-list"><p class="st-empty">No Owner session connected.</p></div></section>
+          <section class="st-panel st-section st-evidence" aria-labelledby="evidenceTitle"><div class="st-section-head"><div><p class="st-kicker">RESEARCH RIGOUR</p><h2 id="evidenceTitle">Evidence coverage</h2></div><span class="st-meta">Saved cards only</span></div><div class="st-evidence-body"><div class="st-gauge" id="evidenceGauge" role="img" aria-label="Evidence coverage awaiting Owner data"><div class="st-gauge-centre"><strong id="evidenceValue">—</strong><small>With linked evidence</small></div></div><div class="st-evidence-legend"><span><i class="st-dot violet"></i> With evidence <b id="withEvidence">—</b></span><span><i class="st-dot amber"></i> Without evidence <b id="withoutEvidence">—</b></span><p>Coverage is not an evidence quality score.</p></div></div></section>
+          <section class="st-panel st-section st-outcomes" aria-labelledby="outcomeTitle"><div class="st-section-head"><div><p class="st-kicker">OUTCOME ACCOUNTABILITY</p><h2 id="outcomeTitle">Research evaluations</h2></div><a class="st-text-link" href="/investments.html">Full audit ↗</a></div><div class="st-outcome-values"><div><small>EVALUATED</small><strong id="evaluatedCount">—</strong></div><div><small>AWAITING REVIEW</small><strong id="pendingEvalCount">—</strong></div></div><div class="st-outcome-rail" aria-hidden="true"><div id="outcomeProgress"></div></div><p class="st-outcome-caption" id="outcomeCaption">Not enough verified data to chart research outcomes. No simulated returns are displayed.</p></section>
+          <section class="st-panel st-section st-flow" aria-labelledby="pipelineTitle"><div class="st-section-head"><div><p class="st-kicker">RESEARCH FLOW</p><h2 id="pipelineTitle">Decision pipeline</h2></div><span class="st-meta" id="caseSummary">—</span></div><div class="st-pipeline" id="decisionPipeline"><p class="st-empty">Connect to see saved decision stages.</p></div><p class="st-footnote">Stages reflect saved recommendation records, not decorative progress bars.</p></section>
+          <section class="st-panel st-section st-team" aria-labelledby="agentsTitle"><div class="st-section-head"><div><p class="st-kicker">SPECIALIST NETWORK</p><h2 id="agentsTitle">Investment council</h2></div><a class="st-text-link" href="/desk.html">View illustrated offices ↗</a></div><div id="agentGrid" class="st-agent-grid"><p class="st-empty">Agent availability appears after Owner authentication.</p></div><div class="st-presence-key" aria-label="Agent presence light legend"><span><i data-state="working"></i>Green: executing</span><span><i data-state="error"></i>Red: error / attention</span><span><i data-state="idle"></i>Grey: idle</span><span><i data-state="blocked"></i>Orange: primary task blocked</span></div><p class="st-footnote">Presence is driven by live process execution and saved task state. A queued task or animation does not mean an agent is working.</p></section>
+          <section class="st-panel st-section st-govern" aria-labelledby="governanceTitle"><div class="st-section-head"><div><p class="st-kicker">VERIFIABLE HISTORY</p><h2 id="governanceTitle">Governance</h2></div><span class="st-meta" id="ledgerStatus">Ledger: unverified</span></div><div id="governanceSummary" class="st-governance"><p class="st-empty">Owner authentication required.</p></div><p class="st-footnote">Open reviews are allegations, not findings. Independent Officer status is shown in Security after separate authentication.</p></section>
+          <section class="st-panel st-section st-board" aria-labelledby="activityTitle"><div class="st-section-head"><div><p class="st-kicker">RESEARCH TRANSPARENCY</p><h2 id="activityTitle">Council activity</h2></div><a class="st-text-link" href="/forum.html">Open discussion ↗</a></div><div id="activity" class="st-list"><p class="st-empty">Recorded council activity will appear here after login.</p></div></section>
+        </div>
+      </section>
+      <section id="securityView" hidden aria-labelledby="securityTitle">
+        <div class="st-heading"><div><p class="st-kicker"><span class="st-kicker-mark"></span> OWNER-ONLY / SECURITY DIVISION</p><h1 id="securityTitle"><img src="/portraits/Hale.svg" width="68" height="68" alt="Fictional Officer Hale portrait" style="border-radius:13px;vertical-align:middle;margin-right:12px;border:1px solid #56617f">Officer Hale<span class="st-heading-period">.</span></h1><p>Separate security process and signed private records. Windows account isolation still requires verification.</p></div><button id="backToMission" class="st-button st-button-secondary" type="button">← Mission Control</button></div>
+        <div class="st-security-grid">
+          <section class="st-panel st-section st-security-main"><div class="st-section-head"><div><p class="st-kicker">INDEPENDENT OFFICER</p><h2>Security operations</h2></div><span class="st-badge st-neutral" id="officerState">NOT DEPLOYED</span></div>
+            <div class="st-officer-portrait" aria-hidden="true"><span>⬡</span><div><b>HALE</b><small>SECURITY / INTEGRITY OVERSIGHT</small></div></div>
+            <p id="officerDescription">Start the separate Officer service using START_OFFICER_HALE.bat, then authenticate below. No activity is displayed until the signed service is reachable.</p>
+            <div class="st-security-facts"><div><small>PROCESS HEARTBEAT</small><strong id="haleHeartbeat">Not available</strong></div><div><small>ACTIVE INVESTIGATIONS</small><strong id="haleInvestigations">Unavailable</strong></div><div><small>COMPLETED CHECKS</small><strong id="haleChecks">Unavailable</strong></div></div>
+            <p class="st-footnote">Separate process and cryptographically signed Officer storage are implemented for local evaluation. Full Windows account isolation, evidence judgments and detention controls are not yet certified.</p>
+          </section>
+          <section class="st-panel st-section st-security-chat"><div class="st-section-head"><div><p class="st-kicker">PRIVATE OWNER CHANNEL</p><h2>Talk to Officer Hale</h2></div><span class="st-badge st-neutral" id="haleChatState">LOCKED</span></div>
+            <form id="haleConnectForm" class="st-hale-access"><label for="haleToken">Independent Officer authentication token</label><input id="haleToken" type="password" autocomplete="off" spellcheck="false" placeholder="Paste token from OPEN_HALE_TOKEN.bat" required><button class="st-button" type="submit">Connect to Officer ↗</button></form>
+            <p class="st-footnote" id="haleConnection" role="status">Hale runs on localhost port 3041. Start him separately and enter his own Owner token. Your governance token will not work here.</p>
+            <div id="haleConversation" class="st-hale-conversation" aria-live="polite"><p class="st-empty">Private conversation will appear after successful Officer authentication. Messages are signed in Hale's own audit log.</p></div>
+            <form id="haleChatForm"><label for="haleMessage">Your private message to Hale</label><textarea id="haleMessage" rows="3" disabled placeholder="Connect to the Officer service first"></textarea><button id="haleSend" class="st-button" type="submit" disabled>Send securely ↗</button></form>
+          </section>
+          <section class="st-panel st-section st-security-history"><div class="st-section-head"><div><p class="st-kicker">SIGNED PRIVATE RECORDS</p><h2>Active &amp; completed work</h2></div><button type="button" class="st-button st-button-secondary" id="haleRunCheck" disabled>Run Owner check</button></div><div id="haleActivity"><p class="st-empty">Independent activity records will appear once connected. No fabricated findings are shown.</p></div><p class="st-footnote">Scheduled checks are retrospective and randomly timed. A digest check does not verify that an underlying claim is true.</p></section>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

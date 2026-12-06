@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {patch}=require('../../scripts/patchStep5Readiness');
+const {patch}=require('./fixtures/legacy-releases/step6b/scripts/patchStep5Readiness');
 const source=[
   "require('./governanceRuntime').attach(app);",
   "require('./hermesMessaging').attach(app);",
